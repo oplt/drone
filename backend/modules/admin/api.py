@@ -7,10 +7,12 @@ from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import Session
-from backend.infrastructure.jobs import enqueue_task
 from backend.core.logging.diagnostics import build_diagnostics_bundle, list_latest_runtime_logs
 from backend.core.logging.paths import runtime_log_root
+from backend.infrastructure.jobs import enqueue_task
+from backend.modules.compute.api import admin_router as compute_admin_router
 from backend.modules.deliverables.models import ExportJob
+from backend.modules.governance.api import router as governance_admin_router
 from backend.modules.identity.dependencies import require_admin
 from backend.modules.identity.models import User, UserRole
 from backend.modules.mapping.models import MappingJob
@@ -19,6 +21,8 @@ from backend.modules.organizations.models import Organization
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/admin", tags=["admin"], dependencies=[Depends(require_admin)])
+router.include_router(compute_admin_router)
+router.include_router(governance_admin_router)
 
 
 async def _get_db():

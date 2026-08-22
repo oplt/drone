@@ -2,10 +2,12 @@ import { useState } from "react";
 import { Box, Paper, Tab, Tabs, Typography } from "@mui/material";
 
 import { AdminDiagnosticsTab } from "../components/AdminDiagnosticsTab";
+import { AdminAuditTab } from "../components/AdminAuditTab";
 import { AdminExportJobsTab } from "../components/AdminExportJobsTab";
 import { AdminMappingJobsTab } from "../components/AdminMappingJobsTab";
 import { AdminOrgsTab } from "../components/AdminOrgsTab";
 import { AdminUsersTab } from "../components/AdminUsersTab";
+import { AdminUsageTab } from "../components/AdminUsageTab";
 import { AdminWorkerHealthTab } from "../components/AdminWorkerHealthTab";
 import { ADMIN_TABS } from "../adminTypes";
 
@@ -32,10 +34,12 @@ export default function AdminPage() {
       <Paper variant="outlined" sx={{ p: 2, overflow: "auto" }}>
         {tab === 0 && <AdminUsersTab />}
         {tab === 1 && <AdminOrgsTab />}
-        {tab === 2 && <AdminMappingJobsTab />}
-        {tab === 3 && <AdminExportJobsTab />}
-        {tab === 4 && <AdminWorkerHealthTab />}
-        {tab === 5 && <AdminDiagnosticsTab />}
+        {tab === 2 && <AdminUsageTab />}
+        {tab === 3 && <AdminAuditTab />}
+        {tab === 4 && <AdminMappingJobsTab />}
+        {tab === 5 && <AdminExportJobsTab />}
+        {tab === 6 && <AdminWorkerHealthTab />}
+        {tab === 7 && <AdminDiagnosticsTab />}
       </Paper>
     </Box>
   );

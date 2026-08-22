@@ -76,6 +76,10 @@ export type VisionAnnotation = {
   y2: number;
   confidence: number | null;
   source: "manual" | "auto" | "imported";
+  proposal_state?: "proposed" | "accepted" | "edited" | null;
+  proposal_model_version_id?: string | null;
+  proposal_model_checksum?: string | null;
+  proposal_generated_at?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -225,4 +229,118 @@ export type VisionModelVersion = {
   classes: string[];
   metrics: Record<string, unknown>;
   created_at: string;
+};
+
+export type VisionPrelabelJob = {
+  id: string;
+  image_id: string;
+  model_version_id: string;
+  status: "queued" | "running" | "completed" | "failed";
+  expected_revision: number;
+  confidence_threshold: number;
+  max_proposals: number;
+  proposal_count: number;
+  error: string | null;
+  created_at: string;
+  started_at: string | null;
+  finished_at: string | null;
+};
+
+export type ActiveLearningReason = {
+  code: string;
+  contribution: number;
+  value: number | string | boolean | null;
+  explanation: string;
+};
+
+export type ActiveLearningCandidate = {
+  id: string;
+  source_observation_id: string;
+  source_evidence_id: string | null;
+  source_run_id: string;
+  model_version: string;
+  observation_class: string;
+  field_id: number;
+  score: number;
+  reasons: ActiveLearningReason[];
+  evidence: {
+    preview_url?: string | null;
+    source_video_id?: string | null;
+    frame_index?: number | null;
+    timestamp_seconds?: number | null;
+  };
+  review_state: "pending" | "accepted" | "dismissed";
+  duplicate_count: number;
+  dismissal_reason: string | null;
+  accepted_dataset_id: string | null;
+  accepted_image_id: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ActiveLearningCandidatePage = {
+  items: ActiveLearningCandidate[];
+  total: number;
+  offset: number;
+  limit: number;
+};
+
+export type CandidateMaterialization = {
+  dataset_id: string;
+  dataset_version: number;
+  added: number;
+  duplicates: number;
+  candidate_ids: string[];
+  labeling_url: string;
+};
+
+export type TrainingEpochMetric = {
+  attempt: number;
+  epoch: number;
+  train_loss: number | null;
+  val_loss: number | null;
+  precision: number | null;
+  recall: number | null;
+  map50: number | null;
+  map50_95: number | null;
+  epoch_duration_seconds: number | null;
+  learning_rate: number | null;
+  gpu_utilization: number | null;
+  gpu_memory_mb: number | null;
+  recorded_at: string;
+};
+
+export type TrainingMetricSeries = {
+  run_id: string;
+  series: TrainingEpochMetric[];
+};
+
+export type ReleaseGate = {
+  model_version_id: string;
+  eligible: boolean;
+  policy_version: string;
+  checks: Array<{ code: string; passed: boolean; explanation: string }>;
+  failed_reasons: string[];
+  reviewer: {
+    approved: boolean;
+    leakage_reviewed: boolean;
+    note: string;
+    reviewed_by_user_id: number | null;
+    reviewed_at: string;
+  } | null;
+  production_model_version_id: string | null;
+};
+
+export type ModelDriftFeedback = {
+  model_version: string;
+  observation_count: number;
+  confirmation_rate: number | null;
+  rejection_rate: number | null;
+  relabel_rate: number | null;
+  active_learning_candidate_rate: number | null;
+  confidence_distribution: Array<{ label: string; count: number }>;
+  class_distribution: Array<{ label: string; count: number }>;
+  field_distribution: Array<{ label: string; count: number }>;
+  crop_distribution: Array<{ label: string; count: number }>;
+  environment_distribution: Array<{ label: string; count: number }>;
 };

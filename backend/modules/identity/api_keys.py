@@ -11,7 +11,9 @@ from sqlalchemy import select
 
 from backend.core.database.session import Session
 from backend.core.pagination import Page, clamp_page_limit, decode_offset_cursor, page_from_offset
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.governance.audit_service import record_operational_audit
+from backend.modules.governance.policy import Capability, require_capability
+from backend.modules.identity.dependencies import OrgUser
 from backend.modules.identity.models import ApiKey
 
 logger = logging.getLogger(__name__)
@@ -47,7 +49,7 @@ async def list_api_keys(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     cursor: str | None = Query(default=None),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.API_KEY_MANAGE)),
 ):
     """List all API keys for the authenticated user's org. Never exposes key_hash."""
     async with Session() as db:
@@ -74,7 +76,7 @@ async def list_api_keys(
 @router.post("", response_model=ApiKeyCreated, status_code=201)
 async def create_api_key(
     body: ApiKeyCreate,
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.API_KEY_MANAGE)),
 ):
     """
     Create a new API key for the org. The raw key is returned exactly once —
@@ -102,6 +104,17 @@ async def create_api_key(
             created_by_user_id=org_user.user.id,
         )
         db.add(api_key)
+        await db.flush()
+        record_operational_audit(
+            db,
+            org_id=org_user.org_id,
+            actor_user_id=org_user.user.id,
+            action="api_key.created",
+            resource_type="api_key",
+            resource_id=api_key.id,
+            source="identity",
+            metadata={"name": body.name, "scopes": body.scopes},
+        )
         await db.commit()
         await db.refresh(api_key)
 
@@ -122,7 +135,7 @@ async def create_api_key(
 @router.delete("/{key_id}", status_code=204)
 async def revoke_api_key(
     key_id: int,
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.API_KEY_MANAGE)),
 ):
     """Revoke an API key. The key is soft-deleted (revoked=True)."""
     async with Session() as db:
@@ -137,6 +150,15 @@ async def revoke_api_key(
             raise HTTPException(status_code=404, detail="API key not found")
 
         api_key.revoked = True
+        record_operational_audit(
+            db,
+            org_id=org_user.org_id,
+            actor_user_id=org_user.user.id,
+            action="api_key.revoked",
+            resource_type="api_key",
+            resource_id=api_key.id,
+            source="identity",
+        )
         await db.commit()
 
     logger.info(

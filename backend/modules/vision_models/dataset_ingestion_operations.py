@@ -73,9 +73,7 @@ class DatasetIngestionOperations:
         images = await repo.all_dataset_images(dataset.id)
         mutate = dataset.status != "locked"
         if mutate:
-            cluster_summary = apply_dataset_near_duplicate_clustering(
-                images, mutate_selection=True
-            )
+            cluster_summary = apply_dataset_near_duplicate_clustering(images, mutate_selection=True)
             split_summary = assign_deterministic_splits(images)
         else:
             cluster_ids = sorted(
@@ -100,9 +98,7 @@ class DatasetIngestionOperations:
             }
             split_summary = {
                 "held_boundary_frames": int(prior_split.get("held_boundary_frames", 0) or 0),
-                "nearest_cross_split_similarity_count": count_cross_split_near_duplicates(
-                    images
-                ),
+                "nearest_cross_split_similarity_count": count_cross_split_near_duplicates(images),
             }
         selected = [image for image in images if image.selected]
         dataset.image_count = len(images)
@@ -110,9 +106,7 @@ class DatasetIngestionOperations:
         dataset.labeled_count = sum(
             image.annotation_status in {"labeled", "reviewed"} for image in images
         )
-        dataset.reviewed_count = sum(
-            image.annotation_status == "reviewed" for image in images
-        )
+        dataset.reviewed_count = sum(image.annotation_status == "reviewed" for image in images)
         dataset.train_count = sum(image.split == "train" for image in selected)
         dataset.val_count = sum(image.split == "val" for image in selected)
         dataset.test_count = sum(image.split == "test" for image in selected)
@@ -138,9 +132,7 @@ class DatasetIngestionOperations:
             and (image.metadata_json.get("quality") or {}).get("rejection_reasons")
             and not image.selected
         )
-        leakage_count = int(
-            split_summary.get("nearest_cross_split_similarity_count", 0) or 0
-        )
+        leakage_count = int(split_summary.get("nearest_cross_split_similarity_count", 0) or 0)
         split_leakage_risk = leakage_count > 0
         dataset.curation_summary = {
             "policy_version": "vision-data-quality.v1",
@@ -199,9 +191,7 @@ class DatasetIngestionOperations:
         existing_hashes = set(
             (
                 await db.scalars(
-                    select(DatasetImage.sha256).where(
-                        DatasetImage.dataset_id == dataset.id
-                    )
+                    select(DatasetImage.sha256).where(DatasetImage.dataset_id == dataset.id)
                 )
             ).all()
         )
@@ -237,9 +227,7 @@ class DatasetIngestionOperations:
                 self.storage.resolve_uri(prepared.thumbnail_uri).unlink(missing_ok=True)
                 continue
             existing_hashes.add(prepared.sha256)
-            quality_reasons = prepared.metadata.get("quality", {}).get(
-                "rejection_reasons", []
-            )
+            quality_reasons = prepared.metadata.get("quality", {}).get("rejection_reasons", [])
             image_id = str(uuid4())
             storage_object = self._register_storage_object(
                 db,
@@ -272,9 +260,7 @@ class DatasetIngestionOperations:
                 metadata_json=prepared.metadata,
             )
             if quality_reasons:
-                rejected.append(
-                    f"{filename}: {', '.join(quality_reasons)} (kept but excluded)"
-                )
+                rejected.append(f"{filename}: {', '.join(quality_reasons)} (kept but excluded)")
             db.add(image)
             added.append(image)
         await self._refresh_dataset(db, dataset)
@@ -303,9 +289,7 @@ class DatasetIngestionOperations:
         height, width = image.shape[:2]
         thumb_width = min(360, width)
         thumb_height = max(1, round(height * thumb_width / width))
-        thumbnail = cv2.resize(
-            image, (thumb_width, thumb_height), interpolation=cv2.INTER_AREA
-        )
+        thumbnail = cv2.resize(image, (thumb_width, thumb_height), interpolation=cv2.INTER_AREA)
         target.parent.mkdir(parents=True, exist_ok=True)
         if not cv2.imwrite(str(target), thumbnail, [cv2.IMWRITE_JPEG_QUALITY, 82]):
             raise DatasetServiceError("Thumbnail could not be written")
@@ -322,9 +306,7 @@ class DatasetIngestionOperations:
         if dataset is None:
             raise VisionNotFound("Dataset not found")
         self._assert_mutable(dataset)
-        video = await video_analysis_port.get_source_for_user(
-            db, payload.video_id, user
-        )
+        video = await video_analysis_port.get_source_for_user(db, payload.video_id, user)
         if video is None:
             raise VisionNotFound("Video not found")
         imported = await db.scalar(
@@ -367,9 +349,7 @@ class DatasetIngestionOperations:
             timeout_s=900,
         )
         telemetry_samples = (
-            await list_mission_telemetry_for_georef(
-                db, mission_id=video.mission_id
-            )
+            await list_mission_telemetry_for_georef(db, mission_id=video.mission_id)
             if video.mission_id
             else []
         )

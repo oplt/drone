@@ -55,9 +55,7 @@ class VisionProjectCreate(BaseModel):
     @classmethod
     def detection_only(cls, value: object) -> object:
         if value == "instance_segmentation":
-            raise ValueError(
-                "instance_segmentation is not supported; create a detection project"
-            )
+            raise ValueError("instance_segmentation is not supported; create a detection project")
         return value
 
     @field_validator("name", "crop")
@@ -163,6 +161,10 @@ class AnnotationOut(BaseModel):
     y2: float
     confidence: float | None
     source: str
+    proposal_state: str | None = None
+    proposal_model_version_id: str | None = None
+    proposal_model_checksum: str | None = None
+    proposal_generated_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
     model_config = {"from_attributes": True}
@@ -172,6 +174,28 @@ class AnnotationReplace(BaseModel):
     annotations: list[AnnotationIn] = Field(max_length=2000)
     reviewed: bool = True
     expected_revision: int = Field(ge=0)
+
+
+class PrelabelRequest(BaseModel):
+    model_version_id: str
+    confidence_threshold: float = Field(default=0.35, ge=0.05, le=0.99)
+    max_proposals: int = Field(default=200, ge=1, le=1000)
+
+
+class PrelabelJobOut(BaseModel):
+    id: str
+    image_id: str
+    model_version_id: str
+    status: str
+    expected_revision: int
+    confidence_threshold: float
+    max_proposals: int
+    proposal_count: int
+    error: str | None
+    created_at: datetime
+    started_at: datetime | None
+    finished_at: datetime | None
+    model_config = {"from_attributes": True}
 
 
 class DatasetImageOut(BaseModel):

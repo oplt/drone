@@ -15,21 +15,25 @@ from backend.core.database.session import Session
 from backend.modules.vision_models.config import vision_settings
 from backend.modules.vision_models.lifecycle import append_training_status_event
 from backend.modules.vision_models.models import (
-    DatasetImage,
-    DatasetVersion,
     ModelVersion,
     TrainingRun,
     VisionModel,
     VisionProject,
     VisionStorageObject,
 )
+
+# Kept as an injectable seam for existing worker characterization tests.
 from backend.modules.vision_models.service.dataset_service import build_yolo_dataset
+from backend.modules.vision_models.service.materialization import (
+    materialize_training_dataset,
+)
 from backend.modules.vision_models.service.storage import VisionStorage, vision_storage
 from backend.modules.vision_models.service.trainers import (
     Trainer,
     TrainerRequest,
     UltralyticsTrainer,
 )
+from backend.modules.vision_models.training_metrics import persist_epoch_metrics
 
 logger = logging.getLogger(__name__)
 
@@ -125,6 +129,13 @@ async def training_checkpoint(
         )
         if metrics:
             run.metrics = {**run.metrics, "training": metrics}
+            await persist_epoch_metrics(
+                db,
+                run_id=run.id,
+                attempt=attempt,
+                epoch=epoch,
+                metrics=metrics,
+            )
         await append_training_status_event(
             db,
             run,
@@ -135,9 +146,7 @@ async def training_checkpoint(
         await db.commit()
 
 
-async def heartbeat_training_run(
-    run_id: str, *, lease_owner: str, attempt: int
-) -> None:
+async def heartbeat_training_run(run_id: str, *, lease_owner: str, attempt: int) -> None:
     now = datetime.now(UTC)
     async with Session() as db:
         result = await db.execute(
@@ -170,9 +179,7 @@ async def _heartbeat_loop(
             )
             return
         except TimeoutError:
-            await heartbeat_training_run(
-                run_id, lease_owner=lease_owner, attempt=attempt
-            )
+            await heartbeat_training_run(run_id, lease_owner=lease_owner, attempt=attempt)
 
 
 class VisionTrainingService:
@@ -185,9 +192,7 @@ class VisionTrainingService:
         self.trainer = trainer or UltralyticsTrainer()
         self.storage = storage
 
-    async def run(
-        self, run_id: str, *, lease_owner: str | None = None
-    ) -> dict[str, str]:
+    async def run(self, run_id: str, *, lease_owner: str | None = None) -> dict[str, str]:
         owner = lease_owner or str(uuid4())
         attempt = await claim_training_run(run_id, owner)
         if attempt is None:
@@ -238,17 +243,13 @@ class VisionTrainingService:
                 await db.commit()
             raise
 
-    async def _run(
-        self, run_id: str, *, lease_owner: str, attempt: int
-    ) -> dict[str, str]:
+    async def _run(self, run_id: str, *, lease_owner: str, attempt: int) -> dict[str, str]:
         async with Session() as db:
             query = (
                 select(TrainingRun)
                 .options(
                     selectinload(TrainingRun.project).selectinload(VisionProject.classes),
-                    selectinload(TrainingRun.dataset)
-                    .selectinload(DatasetVersion.images)
-                    .selectinload(DatasetImage.annotations),
+                    selectinload(TrainingRun.dataset),
                     selectinload(TrainingRun.model_version),
                 )
                 .where(TrainingRun.id == run_id)
@@ -256,26 +257,26 @@ class VisionTrainingService:
             run = (await db.execute(query)).scalar_one_or_none()
             if run is None:
                 raise ValueError("Training run not found")
-            if (
-                run.status != "running"
-                or run.lease_owner != lease_owner
-                or run.attempt != attempt
-            ):
+            if run.status != "running" or run.lease_owner != lease_owner or run.attempt != attempt:
                 return {"run_id": run.id, "status": run.status}
 
             project = run.project
             dataset = run.dataset
             classes = sorted(project.classes, key=lambda item: item.class_index)
-            selected = [image for image in dataset.images if image.selected]
             run_root = self.storage.project_path(project.id, "training", run.id)
             data_root = run_root / "dataset"
-            data_config = build_yolo_dataset(
+            (
+                data_config,
+                materialized_images,
+                materialization_pages,
+            ) = await materialize_training_dataset(
+                db,
                 project_id=project.id,
                 dataset=dataset,
-                images=selected,
                 classes=classes,
                 output_dir=data_root,
                 storage=self.storage,
+                builder=build_yolo_dataset,
             )
             request = TrainerRequest(
                 base_model=run.base_model,
@@ -291,6 +292,9 @@ class VisionTrainingService:
             run.config = {
                 **(getattr(run, "config", None) or {}),
                 "dataloader_workers": request.dataloader_workers,
+                "materialized_images": materialized_images,
+                "materialization_pages": materialization_pages,
+                "dataset_manifest_checksum": dataset.manifest_checksum,
             }
             await db.flush()
             loop = asyncio.get_running_loop()
@@ -321,9 +325,7 @@ class VisionTrainingService:
                     )
                 )
                 try:
-                    result = await asyncio.to_thread(
-                        self.trainer.train, request, progress_callback
-                    )
+                    result = await asyncio.to_thread(self.trainer.train, request, progress_callback)
                 finally:
                     heartbeat_stopped.set()
                     await heartbeat_task

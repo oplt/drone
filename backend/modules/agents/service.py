@@ -224,6 +224,9 @@ class MissionAgentService:
                 llm_task=definition.llm_task,
                 prompt_text=system_prompt,
                 mission_runtime_id=context.mission_runtime_id,
+                org_id=context.org_id,
+                user_id=context.user_id,
+                input_snapshot=prompt_context,
             )
         return result
 

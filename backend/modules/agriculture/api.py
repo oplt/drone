@@ -22,6 +22,7 @@ from backend.modules.agriculture.routers import (
     media,
     ops,
     planning,
+    recommendations,
 )
 
 # Re-export route handlers and helpers that tests import from this module.
@@ -67,6 +68,7 @@ router.include_router(lifecycle.router)
 router.include_router(evidence.router)
 router.include_router(exports.router)
 router.include_router(intervention_zones.router)
+router.include_router(recommendations.router)
 
 __all__ = [
     "AGRICULTURE_SCHEMA_VERSION",

@@ -5,7 +5,12 @@ from typing import Any
 from fastapi import HTTPException
 
 from backend.modules.property_patrol import repository as property_patrol_repository
-from backend.modules.property_patrol.models import PropertyPatrolIncident, PropertyPatrolRun, PropertyPatrolSite, PropertyPatrolTemplate
+from backend.modules.property_patrol.models import (
+    PropertyPatrolIncident,
+    PropertyPatrolRun,
+    PropertyPatrolSite,
+    PropertyPatrolTemplate,
+)
 from backend.modules.property_patrol.schemas import (
     PropertyPatrolSiteCreate,
     PropertyPatrolSiteUpdate,
@@ -15,11 +20,11 @@ from backend.modules.property_patrol.services.geometry import polygon_from_geojs
 
 
 async def get_site(db: Any, site_id: int, user: Any) -> PropertyPatrolSite:
-    return await property_patrol_repository.get_site(db, site_id)
+    return await property_patrol_repository.get_site(db, site_id, user=user)
 
 
-async def get_template(db: Any, template_id: int) -> PropertyPatrolTemplate:
-    return await property_patrol_repository.get_template(db, template_id)
+async def get_template(db: Any, template_id: int, user: Any) -> PropertyPatrolTemplate:
+    return await property_patrol_repository.get_template(db, template_id, user=user)
 
 
 def validate_site_payload(payload: PropertyPatrolSiteCreate | PropertyPatrolSiteUpdate) -> None:
@@ -32,7 +37,9 @@ def validate_site_payload(payload: PropertyPatrolSiteCreate | PropertyPatrolSite
             polygon_from_geojson(poly, name=f"{key}[{idx}]")
 
 
-def template_from_preview(site: PropertyPatrolSite, payload: RoutePreviewIn) -> PropertyPatrolTemplate:
+def template_from_preview(
+    site: PropertyPatrolSite, payload: RoutePreviewIn
+) -> PropertyPatrolTemplate:
     return PropertyPatrolTemplate(
         site_id=site.id,
         name="route-preview",
@@ -52,10 +59,10 @@ def template_from_preview(site: PropertyPatrolSite, payload: RoutePreviewIn) -> 
 
 
 async def resolve_template_for_preview(
-    db: Any, site: PropertyPatrolSite, payload: RoutePreviewIn
+    db: Any, site: PropertyPatrolSite, payload: RoutePreviewIn, user: Any
 ) -> PropertyPatrolTemplate:
     if payload.template_id is not None:
-        template = await get_template(db, payload.template_id)
+        template = await get_template(db, payload.template_id, user)
         if template.site_id != site.id:
             raise HTTPException(
                 status_code=400,
@@ -66,11 +73,11 @@ async def resolve_template_for_preview(
 
 
 async def mission_command(
-    mission_run_id: int, command: str, db: Any
+    mission_run_id: int, command: str, db: Any, user: Any
 ) -> PropertyPatrolRun:
     from backend.modules.property_patrol.services.dispatch import dispatch_service
 
-    run = await property_patrol_repository.get_run(db, mission_run_id)
+    run = await property_patrol_repository.get_run(db, mission_run_id, user=user)
     try:
         dispatch_service.operator_transition(run, command)
     except ValueError as exc:
@@ -81,12 +88,12 @@ async def mission_command(
 
 
 async def incident_status(
-    incident_id: int, status: str, db: Any
+    incident_id: int, status: str, db: Any, user: Any
 ) -> PropertyPatrolIncident:
     import logging
 
     logger = logging.getLogger(__name__)
-    incident = await property_patrol_repository.get_incident(db, incident_id)
+    incident = await property_patrol_repository.get_incident(db, incident_id, user=user)
     incident.status = status
     await db.commit()
     await db.refresh(incident)

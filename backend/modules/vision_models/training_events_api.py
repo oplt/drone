@@ -1,5 +1,7 @@
 """Tenant-scoped lifecycle stream for vision training projects."""
 
+from contextlib import suppress
+
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
@@ -26,10 +28,8 @@ async def stream_training_events(
         raise HTTPException(status_code=404, detail="Vision project not found")
     cursor = after_id
     if last_event_id:
-        try:
+        with suppress(ValueError):
             cursor = max(cursor, int(last_event_id))
-        except ValueError:
-            pass
     return StreamingResponse(
         workflow_event_stream(
             request,

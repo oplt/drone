@@ -167,7 +167,13 @@ from backend.modules.agriculture.temporal_schemas import (
     AgricultureComparisonOut,
 )
 from backend.modules.alerts.models import OperationalAlert
+from backend.modules.compute.quota_service import (
+    assert_concurrent_analysis_quota,
+    enforce_metered_api_quota,
+)
+from backend.modules.governance.policy import Capability, require_capability
 from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.identity.models import User
 from backend.modules.video_analysis.contracts import video_analysis_port
 from backend.observability.instruments import observed_span
 from backend.shared.json_responses import orjson_response
@@ -209,8 +215,18 @@ async def register_spectral_bands(flight_id: str, payload: list[SpectralBandIn],
         duplicate = await db.scalar(select(AgricultureSpectralBand).where(AgricultureSpectralBand.media_id == item.media_id, AgricultureSpectralBand.band_name == item.band_name))
         if duplicate is not None:
             raise HTTPException(status_code=409, detail=f"Band already registered: {item.media_id}/{item.band_name}")
-        if item.calibration_id is not None and await db.get(AgricultureSensorCalibration, item.calibration_id) is None:
-            raise HTTPException(status_code=422, detail=f"Calibration not found: {item.calibration_id}")
+        if item.calibration_id is not None:
+            calibration = await db.scalar(
+                select(AgricultureSensorCalibration).where(
+                    AgricultureSensorCalibration.id == item.calibration_id,
+                    AgricultureSensorCalibration.org_id == flight.org_id,
+                )
+            )
+            if calibration is None:
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Calibration not found: {item.calibration_id}",
+                )
         values = item.model_dump(mode="json")
         values["metadata_json"] = values.pop("metadata")
         band = AgricultureSpectralBand(flight_id=flight.id, **values)
@@ -346,6 +362,9 @@ async def create_analysis_run(flight_id: str, payload: AnalysisRunIn, db: AsyncS
         if valid_calibrations != calibration_ids or not calibration_ids:
             raise HTTPException(status_code=409, detail={"code": "AGRICULTURE_CALIBRATION_GATE_BLOCKED", "message": "Non-RGB analysis requires current tenant-owned sensor calibration artifacts.", "sensor_inventory": sorted(sensors), "valid_calibration_ids": sorted(valid_calibrations)})
     await _common.enforce_rate_limit(key=f"agriculture:analysis:{org_user.user.id}:{flight_id}", limit=settings.agriculture_rate_analysis_runs_per_window, window_seconds=settings.agriculture_rate_window_seconds)
+    if flight.org_id is not None:
+        await enforce_metered_api_quota(db, org_id=flight.org_id, operation="analysis.create", job_id=flight.id)
+        await assert_concurrent_analysis_quota(db, flight.org_id)
     with observed_span("agriculture.analysis_create", flight_id=flight.id, field_id=flight.field_id, mission_id=flight.mission_id):
         run = await agriculture_service.create_analysis_run(
             db,
@@ -936,10 +955,14 @@ async def approve_inspection_action(action_id: str, payload: ApprovalIn, db: Asy
 
 
 @router.put("/inspection-actions/{action_id}/assignment", response_model=InspectionActionOut)
-async def assign_inspection_action(action_id: str, payload: InspectionActionAssignmentIn, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
+async def assign_inspection_action(action_id: str, payload: InspectionActionAssignmentIn, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_capability(Capability.REVIEWER_ASSIGN))):
     action = await db.get(AgricultureInspectionAction, action_id)
     if action is None or await agriculture_repository.get_run(db, run_id=action.run_id, user=org_user.user) is None:
         raise HTTPException(status_code=404, detail="Inspection action not found")
+    if payload.assigned_to_user_id is not None:
+        assignee = await db.get(User, payload.assigned_to_user_id)
+        if assignee is None or assignee.org_id != org_user.org_id:
+            raise HTTPException(status_code=404, detail="Assignee not found")
     action.assigned_to_user_id = payload.assigned_to_user_id
     action.due_at = payload.due_at
     await db.commit(); await db.refresh(action)
@@ -1324,10 +1347,14 @@ async def review_observation(observation_id: str, payload: ReviewIn, db: AsyncSe
 
 
 @router.put("/observations/{observation_id}/assignment", response_model=AgricultureObservationOut)
-async def assign_observation(observation_id: str, payload: ObservationAssignmentIn, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
+async def assign_observation(observation_id: str, payload: ObservationAssignmentIn, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_capability(Capability.REVIEWER_ASSIGN))):
     observation = await agriculture_repository.get_observation(db, observation_id=observation_id, user=org_user.user)
     if observation is None:
         raise HTTPException(status_code=404, detail="Agriculture observation not found")
+    if payload.assigned_to_user_id is not None:
+        assignee = await db.get(User, payload.assigned_to_user_id)
+        if assignee is None or assignee.org_id != org_user.org_id:
+            raise HTTPException(status_code=404, detail="Assignee not found")
     previous = {"assigned_to_user_id": observation.assigned_to_user_id, "review_due_at": observation.review_due_at.isoformat() if observation.review_due_at else None}
     observation.assigned_to_user_id = payload.assigned_to_user_id
     observation.review_due_at = payload.review_due_at
@@ -1565,7 +1592,15 @@ async def export_dataset(payload: DatasetExportIn, db: AsyncSession = Depends(ge
 @router.get("/datasets/{export_id}/download")
 async def download_dataset(export_id: str, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
     export = await db.get(AgricultureDatasetExport, export_id)
-    if export is None or (getattr(org_user.user, "org_id", None) is not None and export.org_id != getattr(org_user.user, "org_id", None)): raise HTTPException(status_code=404, detail="Dataset export not found")
+    user_org_id = getattr(org_user.user, "org_id", None)
+    visible = export is not None and (
+        export.org_id == user_org_id
+        if user_org_id is not None
+        else export.org_id is None and export.created_by_user_id == org_user.user.id
+    )
+    if not visible:
+        raise HTTPException(status_code=404, detail="Dataset export not found")
+    assert export is not None
     items = list((await db.scalars(select(AgricultureDatasetItem).where(AgricultureDatasetItem.export_id == export.id).order_by(AgricultureDatasetItem.id.asc()))).all())
     return orjson_response(
         {"dataset": export.manifest, "checksum": export.checksum, "items": [item.payload for item in items]},

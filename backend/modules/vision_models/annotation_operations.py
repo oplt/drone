@@ -24,6 +24,18 @@ from backend.modules.vision_models.service.dataset_service import (
 from backend.modules.vision_models.service.storage import VisionStorageError
 
 
+def _same_annotation(annotation: Annotation, item) -> bool:
+    return annotation.class_id == item.class_id and all(
+        abs(float(current) - float(updated)) < 1e-6
+        for current, updated in (
+            (annotation.x1, item.x1),
+            (annotation.y1, item.y1),
+            (annotation.x2, item.x2),
+            (annotation.y2, item.y2),
+        )
+    )
+
+
 class AnnotationOperations:
     async def list_images(
         self,
@@ -55,16 +67,12 @@ class AnnotationOperations:
         if image is None:
             raise VisionNotFound("Dataset image not found")
         uri = image.thumbnail_uri if thumbnail else image.storage_uri
-        storage_object = (
-            image.thumbnail_storage_object if thumbnail else image.storage_object
-        )
+        storage_object = image.thumbnail_storage_object if thumbnail else image.storage_object
         if not uri and storage_object is None:
             raise VisionNotFound("Image artifact is unavailable")
         try:
             path = self.storage.resolve_registered(
-                backend_key=(
-                    storage_object.backend_key if storage_object is not None else None
-                ),
+                backend_key=(storage_object.backend_key if storage_object is not None else None),
                 legacy_uri=uri,
             )
         except VisionStorageError as exc:
@@ -88,18 +96,13 @@ class AnnotationOperations:
         class_ids = set(
             (
                 await db.scalars(
-                    select(VisionClass.id).where(
-                        VisionClass.project_id == image.dataset.project_id
-                    )
+                    select(VisionClass.id).where(VisionClass.project_id == image.dataset.project_id)
                 )
             ).all()
         )
         if any(item.class_id not in class_ids for item in payload.annotations):
             raise VisionValidationError("Annotation class does not belong to this project")
-        if any(
-            item.x2 > image.width or item.y2 > image.height
-            for item in payload.annotations
-        ):
+        if any(item.x2 > image.width or item.y2 > image.height for item in payload.annotations):
             raise VisionValidationError(
                 "Annotation coordinates must stay within the original image bounds"
             )
@@ -114,6 +117,7 @@ class AnnotationOperations:
                 current_revision=current.annotation_revision if current is not None else -1,
             )
         image.annotation_revision = claimed_revision
+        prior_by_id = {annotation.id: annotation for annotation in image.annotations}
         image.annotations.clear()
         image.annotations.extend(
             Annotation(
@@ -123,18 +127,50 @@ class AnnotationOperations:
                 y1=item.y1,
                 x2=item.x2,
                 y2=item.y2,
-                confidence=item.confidence,
-                source=item.source,
+                confidence=(
+                    prior_by_id[item.id].confidence
+                    if item.id in prior_by_id and prior_by_id[item.id].proposal_state is not None
+                    else item.confidence
+                ),
+                source=(
+                    "auto"
+                    if item.id in prior_by_id
+                    and prior_by_id[item.id].proposal_state in {"proposed", "accepted"}
+                    and _same_annotation(prior_by_id[item.id], item)
+                    else item.source
+                ),
+                proposal_state=(
+                    "accepted"
+                    if payload.reviewed
+                    and item.id in prior_by_id
+                    and prior_by_id[item.id].proposal_state in {"proposed", "accepted"}
+                    and _same_annotation(prior_by_id[item.id], item)
+                    else "proposed"
+                    if not payload.reviewed
+                    and item.id in prior_by_id
+                    and prior_by_id[item.id].proposal_state == "proposed"
+                    and _same_annotation(prior_by_id[item.id], item)
+                    else "edited"
+                    if item.id in prior_by_id and prior_by_id[item.id].proposal_state is not None
+                    else None
+                ),
+                proposal_model_version_id=(
+                    prior_by_id[item.id].proposal_model_version_id
+                    if item.id in prior_by_id
+                    else None
+                ),
+                proposal_model_checksum=(
+                    prior_by_id[item.id].proposal_model_checksum if item.id in prior_by_id else None
+                ),
+                proposal_generated_at=(
+                    prior_by_id[item.id].proposal_generated_at if item.id in prior_by_id else None
+                ),
                 created_by_user_id=user.id,
             )
             for item in payload.annotations
         )
         image.annotation_status = (
-            "reviewed"
-            if payload.reviewed
-            else "labeled"
-            if payload.annotations
-            else "unlabeled"
+            "reviewed" if payload.reviewed else "labeled" if payload.annotations else "unlabeled"
         )
         await self._refresh_dataset(db, image.dataset)
         await db.commit()

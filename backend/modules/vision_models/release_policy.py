@@ -5,7 +5,7 @@ from typing import Any
 
 from backend.modules.agriculture.inference_profiles import resolve_inference_profile
 
-POLICY_VERSION = "vision-release-policy.v2"
+POLICY_VERSION = "vision-release-policy.v3"
 KNOWN_CAPABILITIES = {
     "object_detection",
     "stand_count",
@@ -163,6 +163,8 @@ def evaluate_release(
     small_object_mode: bool | None = None,
     tracking_enabled: bool | None = None,
     tracker_type: str | None = None,
+    reviewer_approved: bool | None = None,
+    leakage_unresolved: bool | None = None,
 ) -> ReleasePolicyResult:
     """Evaluate the bounded, server-owned policy used by every promotion."""
     reasons: list[str] = []
@@ -192,6 +194,10 @@ def evaluate_release(
         reasons.append("dataset version lineage is invalid")
     if test_count is not None and int(test_count) <= 0:
         reasons.append("evaluation test set must be non-empty")
+    if reviewer_approved is False:
+        reasons.append("reviewer approval is required")
+    if leakage_unresolved is True:
+        reasons.append("dataset split leakage must be resolved")
     if not isinstance(summary, dict) or map50 is None:
         reasons.append("evaluation result with map50 is required")
     elif map50 < policy.min_map50:
@@ -232,8 +238,7 @@ def evaluate_release(
         and (production_map50 - map50) > policy.max_map50_regression
     ):
         reasons.append(
-            "map50 regression exceeds "
-            f"{policy.max_map50_regression:g} versus current production"
+            f"map50 regression exceeds {policy.max_map50_regression:g} versus current production"
         )
 
     contract = build_inference_contract(

@@ -39,7 +39,8 @@ def test_ultralytics_trainer_passes_dataloader_workers_to_train(
     captured: dict[str, object] = {}
 
     class FakeModel:
-        def add_callback(self, *_args: object, **_kwargs: object) -> None:
+        def add_callback(self, name: str, _callback: object) -> None:
+            captured.setdefault("callbacks", []).append(name)
             return None
 
         def train(self, **kwargs: object) -> None:
@@ -94,3 +95,4 @@ def test_ultralytics_trainer_passes_dataloader_workers_to_train(
     )
 
     assert captured["workers"] == 3
+    assert "on_fit_epoch_end" in captured["callbacks"]

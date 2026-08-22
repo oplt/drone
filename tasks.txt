@@ -1091,7 +1091,7 @@ Requirements:
 # Backend architectural work. Do one stage first and generalize the pattern.
 # --------------------------------------------------------------------
 
-[ ] TASK 6.1 — Add server-sent events (SSE) for analysis/training lifecycle events
+[x] TASK 6.1 — Add server-sent events (SSE) for analysis/training lifecycle events
 Priority: P1
 Complexity: M/L
 Dependencies: TASK 1.1, TASK 2.5
@@ -1124,7 +1124,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.2 — Replace agriculture process-run self-polling with completion-triggered wakeup
+[x] TASK 6.2 — Replace agriculture process-run self-polling with completion-triggered wakeup
 Priority: P1
 Complexity: L
 Dependencies: TASK 6.1 or equivalent event/continuation mechanism
@@ -1148,7 +1148,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.3 — Convert geospatial aggregation into a real Celery stage
+[x] TASK 6.3 — Convert geospatial aggregation into a real Celery stage
 Priority: P1
 Complexity: L
 Dependencies: TASK 0.2
@@ -1175,7 +1175,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.4 — Convert RGB inference coordination into a real stage boundary
+[x] TASK 6.4 — Convert RGB inference coordination into a real stage boundary
 Priority: P1
 Complexity: L/XL
 Dependencies: TASK 6.3
@@ -1196,7 +1196,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.5 — Convert segmentation into a real stage boundary
+[x] TASK 6.5 — Convert segmentation into a real stage boundary
 Priority: P2
 Complexity: L
 Dependencies: TASK 6.3
@@ -1206,7 +1206,7 @@ input fingerprint -> execution -> persisted result -> output fingerprint -> cont
 
 ------------------------------------------------------------
 
-[ ] TASK 6.6 — Convert temporal comparison into a real stage boundary
+[x] TASK 6.6 — Convert temporal comparison into a real stage boundary
 Priority: P2
 Complexity: L
 Dependencies: TASK 6.3
@@ -1218,7 +1218,7 @@ Requirements:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.7 — Convert sensor fusion into a real stage boundary
+[x] TASK 6.7 — Convert sensor fusion into a real stage boundary
 Priority: P2
 Complexity: L
 Dependencies: TASK 6.3
@@ -1229,7 +1229,7 @@ Requirements:
 
 ------------------------------------------------------------
 
-[ ] TASK 6.8 — Convert agriculture exports into a real stage boundary
+[x] TASK 6.8 — Convert agriculture exports into a real stage boundary
 Priority: P2
 Complexity: M/L
 Dependencies: TASK 6.3
@@ -1239,7 +1239,7 @@ Keep export CPU/storage work away from orchestration/API workers.
 
 ------------------------------------------------------------
 
-[ ] TASK 6.9 — Add stage-level horizontal-scaling documentation
+[x] TASK 6.9 — Add stage-level horizontal-scaling documentation
 Priority: P2
 Complexity: S
 Dependencies: TASK 6.3
@@ -1258,7 +1258,7 @@ Document:
 # Builds the self-improving ML loop.
 # --------------------------------------------------------------------
 
-[ ] TASK 7.1 — Add model-assisted pre-labeling
+[x] TASK 7.1 — Add model-assisted pre-labeling
 Priority: P1
 Complexity: M/L
 Dependencies: existing labeling workspace and model registry
@@ -1284,7 +1284,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.2 — Add hard-example / active-learning candidate scoring
+[x] TASK 7.2 — Add hard-example / active-learning candidate scoring
 Priority: P1
 Complexity: L
 Dependencies: TASK 7.1
@@ -1314,7 +1314,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.3 — Add “Needs labeling from production” queue
+[x] TASK 7.3 — Add “Needs labeling from production” queue
 Priority: P1
 Complexity: M
 Dependencies: TASK 7.2
@@ -1335,7 +1335,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.4 — Add one-click candidate -> dataset vNext workflow
+[x] TASK 7.4 — Add one-click candidate -> dataset vNext workflow
 Priority: P1
 Complexity: M/L
 Dependencies: TASK 7.3
@@ -1355,7 +1355,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.5 — Add training-metric time series persistence/API
+[x] TASK 7.5 — Add training-metric time series persistence/API
 Priority: P2
 Complexity: M/L
 Dependencies: TASK 2.6
@@ -1377,7 +1377,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.6 — Build detailed training-run charts
+[x] TASK 7.6 — Build detailed training-run charts
 Priority: P2
 Complexity: M
 Dependencies: TASK 7.5
@@ -1396,7 +1396,7 @@ Rules:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.7 — Add explicit model release gate
+[x] TASK 7.7 — Add explicit model release gate
 Priority: P1
 Complexity: L
 Dependencies: existing evaluation/deployment flow
@@ -1418,7 +1418,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 7.8 — Add production model drift/feedback dashboard
+[x] TASK 7.8 — Add production model drift/feedback dashboard
 Priority: P2
 Complexity: L
 Dependencies: TASK 7.2, TASK 7.7
@@ -1437,7 +1437,7 @@ Detect when a production model needs retraining.
 
 ------------------------------------------------------------
 
-[ ] TASK 7.9 — Optimize large dataset materialization
+[x] TASK 7.9 — Optimize large dataset materialization
 Priority: P2
 Complexity: L
 Dependencies: baseline shows issue
@@ -1461,7 +1461,7 @@ Acceptance criteria:
 # Hard infrastructure work. Implement only when deployment scale requires it.
 # --------------------------------------------------------------------
 
-[ ] TASK 8.1 — Add GPU inventory abstraction
+[x] TASK 8.1 — Add GPU inventory abstraction
 Priority: P1 at scale
 Complexity: L
 Dependencies: demonstrated multi-GPU need
@@ -1480,7 +1480,7 @@ Make GPU resources visible to scheduler/ops.
 
 ------------------------------------------------------------
 
-[ ] TASK 8.2 — Add GPU lease/reservation model
+[x] TASK 8.2 — Add GPU lease/reservation model
 Priority: P1 at scale
 Complexity: XL
 Dependencies: TASK 8.1
@@ -1509,7 +1509,7 @@ Use cases:
 
 ------------------------------------------------------------
 
-[ ] TASK 8.3 — Add inference-vs-training GPU priority policy
+[x] TASK 8.3 — Add inference-vs-training GPU priority policy
 Priority: P1 at scale
 Complexity: L/XL
 Dependencies: TASK 8.2
@@ -1524,7 +1524,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 8.4 — Add per-organization compute quotas
+[x] TASK 8.4 — Add per-organization compute quotas
 Priority: P1 commercial/scale
 Complexity: L
 Dependencies: organization model, TASK 8.2
@@ -1544,7 +1544,7 @@ Requirements:
 
 ------------------------------------------------------------
 
-[ ] TASK 8.5 — Add fair-share scheduling between organizations
+[x] TASK 8.5 — Add fair-share scheduling between organizations
 Priority: P2 scale
 Complexity: XL
 Dependencies: TASK 8.4
@@ -1564,7 +1564,7 @@ Do not implement until real shared-resource contention exists.
 # Extend existing enterprise foundations instead of replacing them.
 # --------------------------------------------------------------------
 
-[ ] TASK 9.1 — Audit existing organization scoping across all critical models
+[x] TASK 9.1 — Audit existing organization scoping across all critical models
 Priority: P1/P2
 Complexity: M
 Dependencies: none
@@ -1588,7 +1588,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 9.2 — Extend coarse RBAC with capability/action policies
+[x] TASK 9.2 — Extend coarse RBAC with capability/action policies
 Priority: P2
 Complexity: L
 Dependencies: TASK 9.1
@@ -1611,7 +1611,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 9.3 — Build unified operational audit search
+[x] TASK 9.3 — Build unified operational audit search
 Priority: P2
 Complexity: L
 Dependencies: existing auth/model/agriculture audit data
@@ -1637,7 +1637,7 @@ Filters:
 
 ------------------------------------------------------------
 
-[ ] TASK 9.4 — Add organization usage dashboard
+[x] TASK 9.4 — Add organization usage dashboard
 Priority: P2 commercial
 Complexity: M/L
 Dependencies: TASK 8.4 or usage metrics
@@ -1681,7 +1681,7 @@ Potential units:
 # Strategic cross-product differentiation.
 # --------------------------------------------------------------------
 
-[ ] TASK 10.1 — Define unified governance object model
+[x] TASK 10.1 — Define unified governance object model
 Priority: P1 strategic
 Complexity: L
 Dependencies: stable agriculture review/action model
@@ -1705,7 +1705,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 10.2 — Add policy-driven human approval before sensitive agent tool calls
+[x] TASK 10.2 — Add policy-driven human approval before sensitive agent tool calls
 Priority: P1 strategic
 Complexity: L
 Dependencies: existing agent/tool infrastructure
@@ -1729,7 +1729,7 @@ Acceptance criteria:
 
 ------------------------------------------------------------
 
-[ ] TASK 10.3 — Allow verified agriculture findings to trigger agent recommendations
+[x] TASK 10.3 — Allow verified agriculture findings to trigger agent recommendations
 Priority: P1 strategic
 Complexity: L
 Dependencies: TASK 4.8, TASK 10.1
@@ -1750,7 +1750,7 @@ Agent recommendation must reference:
 
 ------------------------------------------------------------
 
-[ ] TASK 10.4 — Build agent evaluation datasets and review queues
+[x] TASK 10.4 — Build agent evaluation datasets and review queues
 Priority: P1 strategic
 Complexity: XL
 Dependencies: stable agent execution logging
@@ -1775,7 +1775,7 @@ Create:
 
 ------------------------------------------------------------
 
-[ ] TASK 10.5 — Add reusable cross-domain approval/review UI patterns
+[x] TASK 10.5 — Add reusable cross-domain approval/review UI patterns
 Priority: P2 strategic
 Complexity: L
 Dependencies: TASK 10.1

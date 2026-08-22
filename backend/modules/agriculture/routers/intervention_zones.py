@@ -21,6 +21,7 @@ from backend.modules.agriculture.intervention_service import (
 from backend.modules.agriculture.p5_models import AgricultureGovernanceAudit
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
+from backend.modules.governance.policy import Capability, require_capability
 from backend.modules.identity.dependencies import OrgUser, require_org_user
 
 router = APIRouter()
@@ -121,7 +122,7 @@ async def review_intervention_zone(
     zone_id: str,
     payload: InterventionZoneApprovalIn,
     db: AsyncSession = Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.INTERVENTION_APPROVE)),
 ):
     zone = await _owned_zone(zone_id, org_user, db, for_update=True)
     try:

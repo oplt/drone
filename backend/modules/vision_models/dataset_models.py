@@ -122,9 +122,7 @@ class DatasetVersion(Base):
     val_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     test_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     manifest_checksum: Mapped[str | None] = mapped_column(String(64), nullable=True)
-    curation_summary: Mapped[dict[str, Any]] = mapped_column(
-        JSON, nullable=False, default=dict
-    )
+    curation_summary: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     locked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -234,6 +232,10 @@ class Annotation(Base):
         CheckConstraint(
             "source IN ('manual', 'auto', 'imported')", name="ck_vision_annotation_source"
         ),
+        CheckConstraint(
+            "proposal_state IS NULL OR proposal_state IN ('proposed', 'accepted', 'edited')",
+            name="ck_vision_annotation_proposal_state",
+        ),
         CheckConstraint("x1 >= 0 AND x1 < x2", name="ck_vision_annotation_x"),
         CheckConstraint("y1 >= 0 AND y1 < y2", name="ck_vision_annotation_y"),
     )
@@ -252,6 +254,14 @@ class Annotation(Base):
     y2: Mapped[float] = mapped_column(Float, nullable=False)
     confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
     source: Mapped[str] = mapped_column(String(16), nullable=False, default="manual")
+    proposal_state: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    proposal_model_version_id: Mapped[str | None] = mapped_column(
+        ForeignKey("vision_model_versions.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    proposal_model_checksum: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    proposal_generated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     segmentation: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     created_by_user_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True

@@ -33,7 +33,7 @@ async def list_sites(
     page_limit = clamp_page_limit(limit)
     page_offset = decode_offset_cursor(cursor) if cursor else offset
     rows = await property_patrol_repository.list_sites(
-        db, limit=page_limit + 1, offset=page_offset
+        db, user=user, limit=page_limit + 1, offset=page_offset
     )
     return page_from_offset(
         [PropertyPatrolSiteOut.model_validate(row) for row in rows],
@@ -62,7 +62,11 @@ async def create_site(
 
 
 @router.get("/sites/{site_id}", response_model=PropertyPatrolSiteOut)
-async def get_site_route(site_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)):
+async def get_site_route(
+    site_id: int,
+    user=Depends(require_user),
+    db: AsyncSession = Depends(get_db),
+):
     return await get_site(db, site_id, user)
 
 

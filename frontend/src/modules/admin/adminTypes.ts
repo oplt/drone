@@ -10,6 +10,8 @@ export const ADMIN_ROLES = [
 export const ADMIN_TABS = [
   "Users",
   "Organizations",
+  "Usage",
+  "Audit",
   "Mapping Jobs",
   "Export Jobs",
   "Worker Health",
@@ -73,4 +75,46 @@ export type AdminWorkerHealthResponse = {
   active_tasks?: Record<string, number>;
   reserved_tasks?: Record<string, number>;
   total_active?: number;
+};
+
+export type AdminComputeUsage = {
+  org_id: number;
+  organization_name?: string | null;
+  active_analyses: number;
+  active_training_jobs: number;
+  analyses_this_month: number;
+  media_processed_this_month: number;
+  gpu_minutes_today: number;
+  gpu_minutes_this_month: number;
+  training_minutes_this_month: number;
+  storage_bytes: number;
+  exports_this_month: number;
+  api_requests_this_minute: number;
+  api_requests_this_month: number;
+  queued_requests: number;
+};
+
+export type AdminComputeOverview = {
+  usage: AdminComputeUsage[];
+  page: number;
+  page_size: number;
+  total_organizations: number;
+};
+
+export type OperationalAuditEvent = {
+  id: string;
+  org_id: number | null;
+  actor_user_id: number | null;
+  action: string;
+  resource_type: string;
+  resource_id: string | null;
+  outcome: "success" | "failure" | "denied";
+  source: string;
+  metadata: Record<string, unknown>;
+  occurred_at: string;
+};
+
+export type OperationalAuditResponse = {
+  events: OperationalAuditEvent[];
+  limit: number;
 };

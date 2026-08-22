@@ -13,6 +13,7 @@ import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
 import SportsEsportsRoundedIcon from "@mui/icons-material/SportsEsportsRounded";
 import VideocamRoundedIcon from "@mui/icons-material/VideocamRounded";
 import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
+import GavelRoundedIcon from "@mui/icons-material/GavelRounded";
 import WarehouseRoundedIcon from "@mui/icons-material/WarehouseRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
 import {
@@ -149,6 +150,12 @@ export const dashboardNavigationSections: DashboardNavSection[] = [
         icon: <ContentCopyRoundedIcon />,
         path: "/dashboard/templates",
         capability: "ai.automations",
+      },
+      {
+        text: "Governance Queue",
+        icon: <GavelRoundedIcon />,
+        path: "/dashboard/governance",
+        capability: "ai.governance",
       },
     ],
   },

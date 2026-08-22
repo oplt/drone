@@ -9,7 +9,11 @@ from backend.core.config.runtime import setup_logging
 from backend.core.database.session import Session
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
+from backend.modules.compute.quota_service import ComputeQuotaExceeded
+from backend.modules.compute.scheduler_service import GpuCapacityUnavailable
+from backend.modules.compute.worker_runtime import managed_gpu_lease, training_org_id
 from backend.modules.vision_models.config import vision_settings
+from backend.modules.vision_models.models import TrainingRun
 from backend.modules.vision_models.repository import VisionRepository
 from backend.modules.vision_models.service.training_service import (
     VisionTrainingService,
@@ -38,9 +42,35 @@ def _run_on_worker_loop(coro: Coroutine[Any, Any, Any]) -> Any:
 )
 def train_vision_model(self, run_id: str) -> dict[str, str]:
     logger.info("Starting vision training task run_id=%s", run_id)
-    result = _run_on_worker_loop(
-        VisionTrainingService().run(run_id, lease_owner=str(self.request.id))
-    )
+    owner = str(self.request.id)
+
+    async def run_with_gpu() -> dict[str, str]:
+        org_id = await training_org_id(run_id)
+        async with managed_gpu_lease(
+            job_id=run_id,
+            org_id=org_id,
+            workload_type="training",
+            lease_owner=owner,
+        ) as grant:
+            if grant is not None:
+                async with Session() as db:
+                    run = await db.get(TrainingRun, run_id)
+                    if run is not None and run.status == "queued":
+                        run.device = grant.device_id
+                        await db.commit()
+            return await VisionTrainingService().run(
+                run_id,
+                lease_owner=owner,
+            )
+
+    try:
+        result = _run_on_worker_loop(run_with_gpu())
+    except (GpuCapacityUnavailable, ComputeQuotaExceeded) as exc:
+        raise self.retry(
+            exc=exc,
+            countdown=min(int(exc.retry_after_seconds), 3600),
+            max_retries=None,
+        ) from exc
     logger.info("Finished vision training task run_id=%s", run_id)
     return result
 

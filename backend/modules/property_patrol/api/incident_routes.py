@@ -30,7 +30,7 @@ async def list_incidents(
     page_limit = clamp_page_limit(limit)
     page_offset = decode_offset_cursor(cursor) if cursor else offset
     rows = await property_patrol_repository.list_incidents(
-        db, site_id=site_id, limit=page_limit + 1, offset=page_offset
+        db, user=user, site_id=site_id, limit=page_limit + 1, offset=page_offset
     )
     return page_from_offset(
         [IncidentOut.model_validate(row) for row in rows],
@@ -43,6 +43,7 @@ async def list_incidents(
 async def create_incident(
     payload: IncidentCreate, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
+    await property_patrol_repository.get_site(db, payload.site_id, user=user)
     incident = PropertyPatrolIncident(**payload.model_dump(mode="json"))
     db.add(incident)
     await db.commit()
@@ -55,7 +56,7 @@ async def create_incident(
 async def get_incident(
     incident_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await property_patrol_repository.get_incident(db, incident_id)
+    return await property_patrol_repository.get_incident(db, incident_id, user=user)
 
 
 @router.patch("/incidents/{incident_id}", response_model=IncidentOut)
@@ -65,7 +66,7 @@ async def update_incident(
     user=Depends(require_user),
     db: AsyncSession = Depends(get_db),
 ):
-    incident = await property_patrol_repository.get_incident(db, incident_id)
+    incident = await property_patrol_repository.get_incident(db, incident_id, user=user)
     for key, value in payload.model_dump(exclude_unset=True).items():
         setattr(incident, key, value)
     await db.commit()
@@ -77,18 +78,18 @@ async def update_incident(
 async def acknowledge_incident(
     incident_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await incident_status(incident_id, "acknowledged", db)
+    return await incident_status(incident_id, "acknowledged", db, user)
 
 
 @router.post("/incidents/{incident_id}/mark-false-positive", response_model=IncidentOut)
 async def false_positive_incident(
     incident_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await incident_status(incident_id, "false_positive", db)
+    return await incident_status(incident_id, "false_positive", db, user)
 
 
 @router.post("/incidents/{incident_id}/close", response_model=IncidentOut)
 async def close_incident(
     incident_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await incident_status(incident_id, "closed", db)
+    return await incident_status(incident_id, "closed", db, user)

@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 from backend.core.config.runtime import settings
 from backend.core.database.session import get_db
 from backend.core.rate_limit import enforce_rate_limit
+from backend.modules.governance.policy import Capability, require_capability
 from backend.modules.identity.dependencies import (
     OrgUser,
     require_org_user,
@@ -50,7 +51,7 @@ async def create_training_run(
     project_id: str,
     payload: TrainingRunCreate,
     db=Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.TRAINING_START)),
 ) -> TrainingRunOut:
     await enforce_rate_limit(
         key=f"vision:training:{org_user.user.id}",
@@ -129,7 +130,7 @@ async def deploy_model(
     version_id: str,
     payload: ReleaseActionRequest | None = None,
     db=Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.MODEL_DEPLOY)),
 ) -> ModelVersionOut:
     try:
         return await application.deploy_model(
@@ -148,7 +149,7 @@ async def archive_model(
     version_id: str,
     payload: ReleaseActionRequest | None = None,
     db=Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.MODEL_DEPLOY)),
 ) -> ModelVersionOut:
     try:
         return await application.archive_model(
@@ -167,7 +168,7 @@ async def rollback_model(
     version_id: str,
     payload: ReleaseActionRequest | None = None,
     db=Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.MODEL_DEPLOY)),
 ) -> ModelVersionOut:
     try:
         return await application.rollback_model(

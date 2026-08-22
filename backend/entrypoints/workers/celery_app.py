@@ -34,9 +34,7 @@ CELERY_AGRICULTURE_INFERENCE_SOFT_TIME_LIMIT_SECONDS = (
 )
 CELERY_WORKER_MAX_TASKS_PER_CHILD = settings.celery_worker_max_tasks_per_child
 CELERY_DEFAULT_TASK_TIME_LIMIT_SECONDS = settings.celery_default_task_time_limit_seconds
-CELERY_DEFAULT_TASK_SOFT_TIME_LIMIT_SECONDS = (
-    settings.celery_default_task_soft_time_limit_seconds
-)
+CELERY_DEFAULT_TASK_SOFT_TIME_LIMIT_SECONDS = settings.celery_default_task_soft_time_limit_seconds
 CELERY_PHOTOGRAMMETRY_TIME_LIMIT_SECONDS = settings.celery_photogrammetry_time_limit_seconds
 CELERY_PHOTOGRAMMETRY_SOFT_TIME_LIMIT_SECONDS = (
     settings.celery_photogrammetry_soft_time_limit_seconds
@@ -73,6 +71,7 @@ celery_app.conf.update(
         Queue(CELERY_WAREHOUSE_MAPPING_QUEUE),
         Queue(CELERY_VIDEO_ANALYSIS_QUEUE),
         Queue(CELERY_VISION_TRAINING_QUEUE),
+        Queue("scheduling"),
         *(Queue(name) for name in CELERY_AGRICULTURE_QUEUES.values()),
     ),
     task_routes={
@@ -81,16 +80,12 @@ celery_app.conf.update(
         "warehouse_mapping.extract_structure": {"queue": CELERY_WAREHOUSE_MAPPING_QUEUE},
         "video_analysis.process_job": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
         "video_analysis.reconcile_stale_jobs": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
-        "video_analysis.reconcile_staged_storage_objects": {
-            "queue": CELERY_VIDEO_ANALYSIS_QUEUE
-        },
+        "video_analysis.reconcile_staged_storage_objects": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
         "vision_models.train": {"queue": CELERY_VISION_TRAINING_QUEUE},
-        "vision_models.reconcile_stale_training_runs": {
-            "queue": CELERY_VISION_TRAINING_QUEUE
-        },
-        "vision_models.reconcile_staged_storage_objects": {
-            "queue": CELERY_VISION_TRAINING_QUEUE
-        },
+        "vision_models.prelabel_image": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
+        "vision_models.reconcile_stale_training_runs": {"queue": CELERY_VISION_TRAINING_QUEUE},
+        "vision_models.reconcile_staged_storage_objects": {"queue": CELERY_VISION_TRAINING_QUEUE},
+        "compute.heartbeat_and_reconcile": {"queue": "scheduling"},
         "agriculture.process_run": {"queue": CELERY_AGRICULTURE_INFERENCE_QUEUE},
         "agriculture.video_inference_completed": {"queue": CELERY_AGRICULTURE_INFERENCE_QUEUE},
         "agriculture.reconcile_waiting_dependencies": {"queue": CELERY_AGRICULTURE_INFERENCE_QUEUE},
@@ -175,6 +170,10 @@ celery_app.conf.beat_schedule = {
         "task": "vision_models.reconcile_staged_storage_objects",
         "schedule": 300.0,
     },
+    "heartbeat-and-reconcile-compute": {
+        "task": "compute.heartbeat_and_reconcile",
+        "schedule": 30.0,
+    },
 }
 celery_app.conf.timezone = "UTC"
 
@@ -189,6 +188,7 @@ from backend.entrypoints.workers import (  # noqa: E402, F401
     agents_tasks,
     agriculture_stage_tasks,
     agriculture_tasks,
+    compute_tasks,
     deliverable_tasks,
     export_tasks,
     irrigation_tasks,
@@ -197,6 +197,7 @@ from backend.entrypoints.workers import (  # noqa: E402, F401
     scheduling_tasks,
     video_analysis_tasks,
     vision_models_tasks,
+    vision_prelabel_tasks,
     warehouse_mapping_tasks,
     webhook_tasks,
 )

@@ -53,9 +53,7 @@ class ProjectOperations:
         projects = await VisionRepository(db).list_projects(user)
         return await self._project_outputs(db, projects)
 
-    async def get_project(
-        self, db: AsyncSession, project_id: str, user: User
-    ) -> VisionProjectOut:
+    async def get_project(self, db: AsyncSession, project_id: str, user: User) -> VisionProjectOut:
         project = await VisionRepository(db).get_project(project_id, user)
         if project is None:
             raise VisionNotFound("Vision project not found")
@@ -137,9 +135,7 @@ class ProjectOperations:
             if source is None or source.project_id != project.id:
                 raise VisionNotFound("Source dataset not found")
         latest = await db.scalar(
-            select(func.max(DatasetVersion.version)).where(
-                DatasetVersion.project_id == project.id
-            )
+            select(func.max(DatasetVersion.version)).where(DatasetVersion.project_id == project.id)
         )
         dataset = DatasetVersion(project_id=project.id, version=int(latest or 0) + 1)
         db.add(dataset)
@@ -209,9 +205,7 @@ class ProjectOperations:
             for item in await VisionRepository(db).list_datasets(project_id, user)
         ]
 
-    async def get_dataset(
-        self, db: AsyncSession, dataset_id: str, user: User
-    ) -> DatasetOut:
+    async def get_dataset(self, db: AsyncSession, dataset_id: str, user: User) -> DatasetOut:
         dataset = await VisionRepository(db).get_dataset(dataset_id, user)
         if dataset is None:
             raise VisionNotFound("Dataset not found")

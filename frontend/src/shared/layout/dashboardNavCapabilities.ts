@@ -17,6 +17,7 @@ export type DashboardNavCapability =
   | "ai.datasets"
   | "ai.video_analysis"
   | "ai.automations"
+  | "ai.governance"
   | "admin.system"
   | "admin.panel"
   | "settings.account"
@@ -36,6 +37,7 @@ const ALL_CAPABILITIES: DashboardNavCapability[] = [
   "ai.datasets",
   "ai.video_analysis",
   "ai.automations",
+  "ai.governance",
   "admin.system",
   "admin.panel",
   "settings.account",
@@ -77,6 +79,7 @@ const OPERATOR_CAPABILITIES: DashboardNavCapability[] = [
 const OPS_MANAGER_CAPABILITIES: DashboardNavCapability[] = [
   ...OPERATOR_CAPABILITIES,
   "ai.datasets",
+  "ai.governance",
 ];
 
 const ORG_ADMIN_CAPABILITIES: DashboardNavCapability[] = [

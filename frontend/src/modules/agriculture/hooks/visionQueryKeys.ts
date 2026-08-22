@@ -13,4 +13,11 @@ export const visionKeys = {
   training: (runId: string) => ["vision", "training", runId] as const,
   evaluation: (versionId: string) =>
     ["vision", "evaluation", versionId] as const,
+  trainingMetrics: (runId: string) =>
+    ["vision", "training-metrics", runId] as const,
+  activeLearning: (filters: object) =>
+    ["vision", "active-learning", filters] as const,
+  releaseGate: (versionId: string) =>
+    ["vision", "release-gate", versionId] as const,
+  drift: (modelVersion: string) => ["vision", "drift", modelVersion] as const,
 };

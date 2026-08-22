@@ -41,9 +41,7 @@ async def list_production_model_releases(
             select(ModelVersion)
             .join(VisionModel)
             .join(VisionProject)
-            .options(
-                selectinload(ModelVersion.model).selectinload(VisionModel.project)
-            )
+            .options(selectinload(ModelVersion.model).selectinload(VisionModel.project))
             .where(
                 ModelVersion.id.in_(ids),
                 ModelVersion.status == "production",

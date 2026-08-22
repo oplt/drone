@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import suppress
 from time import time
 
 from celery import Task
@@ -16,6 +17,7 @@ from backend.modules.agriculture.dependency_events import (
 from backend.modules.agriculture.stage_checkpoints import checkpoint_stage
 from backend.modules.agriculture.stage_executor import execute_stage, queue_for_stage
 from backend.modules.agriculture.stage_failures import record_stage_failure
+from backend.modules.compute.worker_runtime import agriculture_run_org_id, managed_gpu_lease
 from backend.observability import prometheus_metrics
 from backend.observability.instruments import observed_span
 
@@ -43,7 +45,8 @@ class AgricultureStageTask(Task):
         if stage_name is None:
             return
         terminal = status == "dead_letter"
-        try:
+        # Failure reporting must never mask the original Celery exception.
+        with suppress(Exception):
             _worker_loop.run(
                 record_stage_failure(
                     run_id,
@@ -55,9 +58,6 @@ class AgricultureStageTask(Task):
                     retryable=not terminal,
                 )
             )
-        except Exception:
-            # Failure reporting must never mask the original Celery exception.
-            pass
 
     def on_retry(self, exc, task_id, args, kwargs, einfo):
         run_id = kwargs.get("run_id") or (args[0] if args else None)
@@ -103,9 +103,10 @@ def _run_stage(
     prometheus_metrics.agriculture_queue_age_seconds.labels(queue=queue_name).observe(
         queue_age_seconds
     )
-    with observed_span("agriculture.stage", run_id=run_id, stage=stage_name):
-        return _worker_loop.run(
-            execute_stage(
+
+    async def execute_with_optional_gpu() -> dict[str, str]:
+        if stage_name != "segmentation":
+            return await execute_stage(
                 run_id,
                 stage_name,
                 input_checksum,
@@ -115,7 +116,26 @@ def _run_stage(
                 export_id=export_id,
                 queue_age_seconds=queue_age_seconds,
             )
-        )
+        org_id = await agriculture_run_org_id(run_id)
+        async with managed_gpu_lease(
+            job_id=f"{run_id}:{stage_name}",
+            org_id=org_id,
+            workload_type="segmentation",
+            lease_owner=str(task.request.id or "inline"),
+        ):
+            return await execute_stage(
+                run_id,
+                stage_name,
+                input_checksum,
+                task_id=str(task.request.id or "inline"),
+                queue_name=queue_name,
+                cluster_radius_m=cluster_radius_m,
+                export_id=export_id,
+                queue_age_seconds=queue_age_seconds,
+            )
+
+    with observed_span("agriculture.stage", run_id=run_id, stage=stage_name):
+        return _worker_loop.run(execute_with_optional_gpu())
 
 
 def _stage_task(name: str, *, time_limit: int, soft_time_limit: int):

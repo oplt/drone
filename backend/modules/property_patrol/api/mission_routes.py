@@ -35,7 +35,7 @@ async def route_preview(
     payload: RoutePreviewIn, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
     site = await get_site(db, payload.site_id, user)
-    template = await resolve_template_for_preview(db, site, payload)
+    template = await resolve_template_for_preview(db, site, payload, user)
     waypoints, stats = route_planner.generate(site=site, template=template)
     validation = policy_engine.validate_route(site=site, template=template, waypoints=waypoints)
     logger.info(
@@ -50,7 +50,7 @@ async def validate_mission(
     payload: MissionValidateIn, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
     site = await get_site(db, payload.site_id, user)
-    template = await resolve_template_for_preview(db, site, payload)
+    template = await resolve_template_for_preview(db, site, payload, user)
     waypoints = (
         [wp.model_dump() for wp in payload.route_waypoints]
         if payload.route_waypoints
@@ -67,7 +67,7 @@ async def start_mission(
     payload: MissionStartIn, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
     site = await get_site(db, payload.site_id, user)
-    template = await resolve_template_for_preview(db, site, payload)
+    template = await resolve_template_for_preview(db, site, payload, user)
     waypoints, _stats = route_planner.generate(site=site, template=template)
     run, validation = await dispatch_service.create_validated_run(
         db=db,
@@ -99,7 +99,7 @@ async def list_missions(
     page_limit = clamp_page_limit(limit)
     page_offset = decode_offset_cursor(cursor) if cursor else offset
     rows = await property_patrol_repository.list_runs(
-        db, site_id=site_id, limit=page_limit + 1, offset=page_offset
+        db, user=user, site_id=site_id, limit=page_limit + 1, offset=page_offset
     )
     return page_from_offset(
         [MissionRunOut.model_validate(row) for row in rows],
@@ -112,14 +112,14 @@ async def list_missions(
 async def get_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await property_patrol_repository.get_run(db, mission_run_id)
+    return await property_patrol_repository.get_run(db, mission_run_id, user=user)
 
 
 @router.post("/missions/{mission_run_id}/approve", response_model=MissionRunOut)
 async def approve_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    run = await property_patrol_repository.get_run(db, mission_run_id)
+    run = await property_patrol_repository.get_run(db, mission_run_id, user=user)
     preflight = await dispatch_service.dispatch_after_preflight(db=db, run=run)
     if not preflight.ok:
         await db.commit()
@@ -133,25 +133,25 @@ async def approve_mission(
 async def pause_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await mission_command(mission_run_id, "pause", db)
+    return await mission_command(mission_run_id, "pause", db, user)
 
 
 @router.post("/missions/{mission_run_id}/resume", response_model=MissionRunOut)
 async def resume_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await mission_command(mission_run_id, "resume", db)
+    return await mission_command(mission_run_id, "resume", db, user)
 
 
 @router.post("/missions/{mission_run_id}/abort", response_model=MissionRunOut)
 async def abort_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await mission_command(mission_run_id, "abort", db)
+    return await mission_command(mission_run_id, "abort", db, user)
 
 
 @router.post("/missions/{mission_run_id}/return-home", response_model=MissionRunOut)
 async def return_home_mission(
     mission_run_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await mission_command(mission_run_id, "return-home", db)
+    return await mission_command(mission_run_id, "return-home", db, user)

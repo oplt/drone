@@ -148,8 +148,13 @@ class AgentRunRepository:
         llm_task: str,
         prompt_text: str,
         mission_runtime_id: int | None,
+        org_id: int | None,
+        user_id: int | None,
+        input_snapshot: dict[str, object] | None = None,
     ) -> AgentRun:
         row = AgentRun(
+            org_id=org_id,
+            user_id=user_id,
             mission_runtime_id=mission_runtime_id,
             agent_id=result.agent_id.value,
             phase=result.phase.value,
@@ -158,6 +163,10 @@ class AgentRunRepository:
             model=result.model,
             prompt_version=result.prompt_version,
             prompt_hash=prompt_hash(prompt_text),
+            prompt_snapshot=prompt_text[:_MAX_PROMPT_TOTAL],
+            input_snapshot=redact_audit_value(
+                _bounded_prompt_value(input_snapshot or {})
+            ),
             response_preview=(result.text or "")[:500] or None,
             structured_result=redact_audit_value(result.structured),
             latency_ms=result.latency_ms,
@@ -173,11 +182,14 @@ class AgentRunRepository:
         db: AsyncSession,
         *,
         mission_runtime_id: int,
+        org_id: int | None,
+        user_id: int,
         limit: int = 20,
     ) -> list[AgentRun]:
+        scope = AgentRun.org_id == org_id if org_id is not None else AgentRun.user_id == user_id
         result = await db.execute(
             select(AgentRun)
-            .where(AgentRun.mission_runtime_id == mission_runtime_id)
+            .where(AgentRun.mission_runtime_id == mission_runtime_id, scope)
             .order_by(AgentRun.created_at.desc())
             .limit(limit)
         )

@@ -7,6 +7,9 @@ from backend.core.database.session import Session
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
+from backend.modules.compute.quota_service import ComputeQuotaExceeded
+from backend.modules.compute.scheduler_service import GpuCapacityUnavailable
+from backend.modules.compute.worker_runtime import managed_gpu_lease, video_job_org_id
 from backend.modules.video_analysis.repository import VideoAnalysisRepository
 from backend.modules.video_analysis.service.pipeline import run_video_analysis_job
 
@@ -29,7 +32,19 @@ _worker_loop = WorkerLoopState()
 def process_video_analysis_job(self, job_id: str) -> dict[str, str]:
     logger.info("Starting video analysis task job_id=%s", job_id)
     try:
-        result = _worker_loop.run(run_video_analysis_job(job_id))
+        owner = str(self.request.id)
+
+        async def run_with_gpu() -> dict[str, str]:
+            org_id = await video_job_org_id(job_id)
+            async with managed_gpu_lease(
+                job_id=job_id,
+                org_id=org_id,
+                workload_type="inference",
+                lease_owner=owner,
+            ):
+                return await run_video_analysis_job(job_id)
+
+        result = _worker_loop.run(run_with_gpu())
         if result.get("status") in {"completed", "failed", "cancelled"}:
             celery_app.send_task(
                 "agriculture.video_inference_completed",
@@ -39,6 +54,12 @@ def process_video_analysis_job(self, job_id: str) -> dict[str, str]:
         logger.info("Completed video analysis task job_id=%s", job_id)
         return result
     except Exception as exc:
+        if isinstance(exc, (GpuCapacityUnavailable, ComputeQuotaExceeded)):
+            raise self.retry(
+                exc=exc,
+                countdown=min(int(exc.retry_after_seconds), 3600),
+                max_retries=None,
+            ) from exc
         logger.exception("Video analysis task failed job_id=%s", job_id)
         if self.request.retries >= self.max_retries:
             celery_app.send_task(

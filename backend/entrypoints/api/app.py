@@ -33,6 +33,7 @@ from backend.modules.deliverables.share_api import (
 from backend.modules.fields.api import router as fields_router
 from backend.modules.fleet.api import router as fleet_router
 from backend.modules.geofences.api import router as geofence_router
+from backend.modules.governance.workflow_api import router as governance_workflow_router
 from backend.modules.identity.api import router as auth_router
 from backend.modules.identity.api_keys import router as apikeys_router
 from backend.modules.integrations.api import router as integrations_router
@@ -54,12 +55,8 @@ from backend.modules.property_patrol.api import router as property_patrol_router
 from backend.modules.settings.api import router as settings_router
 from backend.modules.settings.repository import SettingsRepository
 from backend.modules.settings.service import get_runtime_settings
-from backend.modules.telemetry.api import (
-    router as telemetry_control_router,
-)
-from backend.modules.telemetry.api import (
-    runtime_router,
-)
+from backend.modules.telemetry.api import router as telemetry_control_router
+from backend.modules.telemetry.api import runtime_router
 from backend.modules.telemetry.websocket_api import router as websockets_router
 from backend.modules.vehicle_runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
 from backend.modules.video_analysis.api import router as video_analysis_router
@@ -213,6 +210,7 @@ app.include_router(auth_router)
 app.include_router(agriculture_router)
 app.include_router(agriculture_field_context_router)
 app.include_router(agriculture_governance_router)
+app.include_router(governance_workflow_router)
 app.include_router(admin_router)
 app.include_router(missions_router)
 app.include_router(websockets_router)

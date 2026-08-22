@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import math
 import time
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -108,11 +109,7 @@ def _result_metrics(result: Any, class_names: list[str]) -> dict[str, object]:
     confusion_matrix = getattr(getattr(result, "confusion_matrix", None), "matrix", None)
     matrix = confusion_matrix.tolist() if hasattr(confusion_matrix, "tolist") else None
     raw_per_image = getattr(result, "per_image_stats", None)
-    per_image = (
-        raw_per_image
-        if isinstance(raw_per_image, list)
-        else _per_image_metrics(box)
-    )
+    per_image = raw_per_image if isinstance(raw_per_image, list) else _per_image_metrics(box)
     return {
         "summary": summary,
         "per_class": per_class,
@@ -141,8 +138,16 @@ class UltralyticsTrainer:
         device_label = f"cuda:{device}" if isinstance(device, int) else str(device)
         base_weights = ensure_model_file(request.base_model)
         model = YOLO(str(base_weights))
+        epoch_started_at = time.monotonic()
 
-        def on_train_epoch_end(trainer: Any) -> None:
+        def on_train_epoch_start(_trainer: Any) -> None:
+            nonlocal epoch_started_at
+            epoch_started_at = time.monotonic()
+            if torch.cuda.is_available():
+                with suppress(AttributeError, RuntimeError):
+                    torch.cuda.reset_peak_memory_stats()
+
+        def on_fit_epoch_end(trainer: Any) -> None:
             epoch = int(getattr(trainer, "epoch", 0)) + 1
             raw_metrics = getattr(trainer, "metrics", {}) or {}
             progress_metrics = {
@@ -150,9 +155,32 @@ class UltralyticsTrainer:
                 for key, raw_value in raw_metrics.items()
                 if (value := _number(raw_value)) is not None
             }
+            train_losses = trainer.label_loss_items(getattr(trainer, "tloss", None))
+            for key, raw_value in (train_losses or {}).items():
+                if (value := _number(raw_value)) is not None:
+                    progress_metrics[str(key)] = value
+            for key, raw_value in (getattr(trainer, "lr", {}) or {}).items():
+                if (value := _number(raw_value)) is not None:
+                    progress_metrics[str(key)] = value
+            progress_metrics["epoch_duration_seconds"] = max(
+                0.0, time.monotonic() - epoch_started_at
+            )
+            optimizer = getattr(trainer, "optimizer", None)
+            groups = getattr(optimizer, "param_groups", None)
+            if groups:
+                learning_rate = _number(groups[0].get("lr"))
+                if learning_rate is not None:
+                    progress_metrics["learning_rate"] = learning_rate
+            if torch.cuda.is_available():
+                progress_metrics["gpu_memory_mb"] = float(
+                    torch.cuda.max_memory_allocated() / (1024 * 1024)
+                )
+                with suppress(AttributeError, RuntimeError):
+                    progress_metrics["gpu_utilization"] = float(torch.cuda.utilization())
             progress_callback(epoch, request.epochs, progress_metrics)
 
-        model.add_callback("on_train_epoch_end", on_train_epoch_end)
+        model.add_callback("on_train_epoch_start", on_train_epoch_start)
+        model.add_callback("on_fit_epoch_end", on_fit_epoch_end)
         train_dir = request.output_dir / "training"
         model.train(
             data=str(request.data_config),

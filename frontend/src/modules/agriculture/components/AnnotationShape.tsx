@@ -63,6 +63,7 @@ export const AnnotationShape = memo(function AnnotationShape({
         fill={selected ? `${color}22` : undefined}
         stroke={color}
         strokeWidth={selected ? 3 : 2}
+        dash={annotation.proposal_state === "proposed" ? [8, 5] : undefined}
         draggable={editable}
         onClick={onSelect}
         onTap={onSelect}
@@ -75,7 +76,16 @@ export const AnnotationShape = memo(function AnnotationShape({
       />
       <Label x={canvasBox.x1} y={Math.max(0, canvasBox.y1 - 23)} listening={false}>
         <Tag fill={color} cornerRadius={3} />
-        <Text text={label.replaceAll("_", " ")} fill="#fff" fontSize={12} padding={5} />
+        <Text
+          text={`${label.replaceAll("_", " ")}${
+            annotation.proposal_state === "proposed"
+              ? ` · suggested${annotation.confidence == null ? "" : ` ${Math.round(annotation.confidence * 100)}%`}`
+              : ""
+          }`}
+          fill="#fff"
+          fontSize={12}
+          padding={5}
+        />
       </Label>
     </>
   );

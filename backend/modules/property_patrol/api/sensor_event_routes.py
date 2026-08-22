@@ -171,7 +171,7 @@ async def list_sensor_events(
     page_limit = clamp_page_limit(limit)
     page_offset = decode_offset_cursor(cursor) if cursor else offset
     rows = await property_patrol_repository.list_sensor_events(
-        db, site_id=site_id, limit=page_limit + 1, offset=page_offset
+        db, user=user, site_id=site_id, limit=page_limit + 1, offset=page_offset
     )
     return page_from_offset(
         [SensorEventOut.model_validate(row) for row in rows],

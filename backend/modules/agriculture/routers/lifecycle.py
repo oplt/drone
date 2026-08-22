@@ -1,5 +1,7 @@
 """Tenant-scoped lifecycle stream for agriculture analysis runs."""
 
+from contextlib import suppress
+
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -29,10 +31,8 @@ async def stream_analysis_run_events(
     flight = await _common._owned_flight(run.flight_id, org_user, db)
     cursor = after_id
     if last_event_id:
-        try:
+        with suppress(ValueError):
             cursor = max(cursor, int(last_event_id))
-        except ValueError:
-            pass
     return StreamingResponse(
         workflow_event_stream(
             request,

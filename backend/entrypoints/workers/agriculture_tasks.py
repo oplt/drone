@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from time import monotonic, time
 
@@ -291,10 +292,8 @@ async def _cleanup_retention() -> dict[str, int]:
             ).all()
         )
         for row in rows:
-            try:
+            with suppress(FileNotFoundError, ValueError):
                 agriculture_storage.delete(row.storage_key)
-            except (FileNotFoundError, ValueError):
-                pass
             row.retention_status = "expired"
             deleted += 1
         upload_rows = list(
@@ -310,10 +309,8 @@ async def _cleanup_retention() -> dict[str, int]:
             ).all()
         )
         for row in upload_rows:
-            try:
+            with suppress(FileNotFoundError, ValueError):
                 agriculture_storage.delete(row.temporary_key)
-            except (FileNotFoundError, ValueError):
-                pass
             row.status = "expired"
         export_rows = list(
             (
@@ -329,10 +326,8 @@ async def _cleanup_retention() -> dict[str, int]:
         )
         for row in export_rows:
             if row.storage_key:
-                try:
+                with suppress(FileNotFoundError, ValueError):
                     agriculture_storage.delete(row.storage_key)
-                except (FileNotFoundError, ValueError):
-                    pass
             row.status = "expired"
         event_cutoff = now - timedelta(
             days=max(1, settings.workflow_event_retention_days)

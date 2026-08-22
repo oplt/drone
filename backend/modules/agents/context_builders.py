@@ -2,9 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import false, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.core.authz.visibility import org_or_owner_visibility
+from backend.modules.missions.flight_models import Flight
 from backend.modules.missions.runtime_models import MissionRuntime
 from backend.modules.patrol.models import PatrolDetection, PatrolIncident
 from backend.modules.property_patrol.models import PropertyPatrolIncident, PropertyPatrolSite
@@ -24,13 +26,29 @@ async def build_patrol_incident_context(
     db: AsyncSession,
     *,
     incident_id: int,
+    org_id: int | None = None,
+    user_id: int | None = None,
 ) -> dict[str, Any]:
-    incident = await db.get(PatrolIncident, incident_id)
+    statement = (
+        select(PatrolIncident)
+        .join(Flight, Flight.id == PatrolIncident.flight_id)
+        .where(PatrolIncident.id == incident_id)
+    )
+    if user_id is not None:
+        statement = statement.where(
+            Flight.org_id == org_id if org_id is not None else false()
+        )
+    incident = await db.scalar(statement)
     if incident is None:
         raise ValueError(f"Patrol incident {incident_id} not found")
     detection = None
     if incident.last_detection_id is not None:
-        detection = await db.get(PatrolDetection, incident.last_detection_id)
+        detection = await db.scalar(
+            select(PatrolDetection).where(
+                PatrolDetection.id == incident.last_detection_id,
+                PatrolDetection.flight_id == incident.flight_id,
+            )
+        )
     return {
         "incident": {
             "id": incident.id,
@@ -59,8 +77,24 @@ async def build_property_patrol_incident_context(
     db: AsyncSession,
     *,
     incident_id: int,
+    org_id: int | None = None,
+    user_id: int | None = None,
 ) -> dict[str, Any]:
-    incident = await db.get(PropertyPatrolIncident, incident_id)
+    statement = (
+        select(PropertyPatrolIncident)
+        .join(PropertyPatrolSite, PropertyPatrolSite.id == PropertyPatrolIncident.site_id)
+        .where(PropertyPatrolIncident.id == incident_id)
+    )
+    if user_id is not None:
+        statement = statement.where(
+            org_or_owner_visibility(
+                org_column=PropertyPatrolSite.org_id,
+                owner_column=PropertyPatrolSite.owner_id,
+                user_org_id=org_id,
+                user_id=user_id,
+            )
+        )
+    incident = await db.scalar(statement)
     if incident is None:
         raise ValueError(f"Property patrol incident {incident_id} not found")
     site = await db.get(PropertyPatrolSite, incident.site_id)
@@ -89,8 +123,20 @@ async def build_warehouse_scan_context(
     warehouse_map_id: int,
     capture_result: dict[str, Any] | None = None,
     client_flight_id: str | None = None,
+    org_id: int | None = None,
+    user_id: int | None = None,
 ) -> dict[str, Any]:
-    warehouse_map = await db.get(WarehouseMap, warehouse_map_id)
+    statement = select(WarehouseMap).where(WarehouseMap.id == warehouse_map_id)
+    if user_id is not None:
+        statement = statement.where(
+            org_or_owner_visibility(
+                org_column=WarehouseMap.org_id,
+                owner_column=WarehouseMap.owner_id,
+                user_org_id=org_id,
+                user_id=user_id,
+            )
+        )
+    warehouse_map = await db.scalar(statement)
     if warehouse_map is None:
         raise ValueError(f"Warehouse map {warehouse_map_id} not found")
 
@@ -124,8 +170,24 @@ async def build_warehouse_inspection_context(
     db: AsyncSession,
     *,
     inspection_mission_id: int,
+    org_id: int | None = None,
+    user_id: int | None = None,
 ) -> dict[str, Any]:
-    mission = await db.get(WarehouseInspectionMission, inspection_mission_id)
+    statement = (
+        select(WarehouseInspectionMission)
+        .join(WarehouseMap, WarehouseMap.id == WarehouseInspectionMission.warehouse_map_id)
+        .where(WarehouseInspectionMission.id == inspection_mission_id)
+    )
+    if user_id is not None:
+        statement = statement.where(
+            org_or_owner_visibility(
+                org_column=WarehouseMap.org_id,
+                owner_column=WarehouseMap.owner_id,
+                user_org_id=org_id,
+                user_id=user_id,
+            )
+        )
+    mission = await db.scalar(statement)
     if mission is None:
         raise ValueError(f"Inspection mission {inspection_mission_id} not found")
     results = (
@@ -167,14 +229,32 @@ async def build_field_survey_context(
     mission_runtime_id: int | None = None,
     client_flight_id: str | None = None,
     extra: dict[str, Any] | None = None,
+    org_id: int | None = None,
+    user_id: int | None = None,
 ) -> dict[str, Any]:
     runtime = None
     if mission_runtime_id is not None:
-        runtime = await db.get(MissionRuntime, mission_runtime_id)
+        statement = select(MissionRuntime).where(MissionRuntime.id == mission_runtime_id)
+        if user_id is not None:
+            statement = statement.where(
+                MissionRuntime.org_id == org_id
+                if org_id is not None
+                else MissionRuntime.user_id == user_id
+            )
+        runtime = await db.scalar(statement)
     elif client_flight_id:
-        runtime = await db.scalar(
-            select(MissionRuntime).where(MissionRuntime.client_flight_id == client_flight_id)
+        statement = select(MissionRuntime).where(
+            MissionRuntime.client_flight_id == client_flight_id
         )
+        if user_id is not None:
+            statement = statement.where(
+                MissionRuntime.org_id == org_id
+                if org_id is not None
+                else MissionRuntime.user_id == user_id
+            )
+        runtime = await db.scalar(statement)
+    if (mission_runtime_id is not None or client_flight_id) and runtime is None:
+        raise ValueError("Mission runtime not found")
     payload: dict[str, Any] = {}
     if runtime is not None:
         payload["mission_runtime"] = {

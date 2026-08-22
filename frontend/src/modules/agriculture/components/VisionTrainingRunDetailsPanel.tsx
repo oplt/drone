@@ -20,6 +20,7 @@ import {
   formatTrainingDurationSeconds,
   formatTrainingMetricNumber,
 } from "../trainingRunPresentation";
+import { VisionTrainingCharts } from "./VisionTrainingCharts";
 
 function MetricTile({
   label,
@@ -75,7 +76,12 @@ export function VisionTrainingRunDetailsPanel({
         spacing={2}
       >
         <Box>
-          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            flexWrap="wrap"
+          >
             <Typography variant="h5">
               {presentation.modelLabel} · {presentation.presetLabel}
             </Typography>
@@ -142,7 +148,8 @@ export function VisionTrainingRunDetailsPanel({
 
       {run.status === "cancelling" ? (
         <Alert severity="info">
-          Cancellation requested. The worker is finishing its bounded current step.
+          Cancellation requested. The worker is finishing its bounded current
+          step.
         </Alert>
       ) : null}
       {run.error ? <Alert severity="error">{run.error}</Alert> : null}
@@ -199,6 +206,7 @@ export function VisionTrainingRunDetailsPanel({
           <MetricTile label="Evaluation" value={metrics.evaluationStatus} />
         </Grid>
       </Grid>
+      <VisionTrainingCharts runId={run.id} />
     </Stack>
   );
 }

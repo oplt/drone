@@ -32,7 +32,7 @@ async def list_templates(
     page_limit = clamp_page_limit(limit)
     page_offset = decode_offset_cursor(cursor) if cursor else offset
     rows = await property_patrol_repository.list_templates(
-        db, site_id=site_id, limit=page_limit + 1, offset=page_offset
+        db, user=user, site_id=site_id, limit=page_limit + 1, offset=page_offset
     )
     return page_from_offset(
         [PatrolTemplateOut.model_validate(row) for row in rows],
@@ -57,7 +57,7 @@ async def create_template(
 async def get_template_route(
     template_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    return await get_template(db, template_id)
+    return await get_template(db, template_id, user)
 
 
 @router.patch("/templates/{template_id}", response_model=PatrolTemplateOut)
@@ -67,7 +67,7 @@ async def update_template(
     user=Depends(require_user),
     db: AsyncSession = Depends(get_db),
 ):
-    template = await get_template(db, template_id)
+    template = await get_template(db, template_id, user)
     for key, value in payload.model_dump(exclude_unset=True).items():
         setattr(template, key, value)
     await db.commit()
@@ -79,6 +79,6 @@ async def update_template(
 async def delete_template(
     template_id: int, user=Depends(require_user), db: AsyncSession = Depends(get_db)
 ):
-    template = await get_template(db, template_id)
+    template = await get_template(db, template_id, user)
     await db.delete(template)
     await db.commit()

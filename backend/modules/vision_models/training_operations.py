@@ -5,7 +5,7 @@ import logging
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sqlalchemy import func, select, update
+from sqlalchemy import select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -13,6 +13,7 @@ from backend.infrastructure.runtime.blocking import run_blocking
 from backend.modules.agriculture.capabilities import (
     agriculture_capability_release_service,
 )
+from backend.modules.governance.audit_service import record_operational_audit
 from backend.modules.identity.dependencies import ORG_WRITE_ROLES
 from backend.modules.identity.models import User
 from backend.modules.vision_models.application_base import (
@@ -22,14 +23,18 @@ from backend.modules.vision_models.application_base import (
     VisionValidationError,
     VisionWorkerUnavailable,
 )
+from backend.modules.vision_models.compute_admission import assert_training_submission_quota
 from backend.modules.vision_models.config import vision_settings
 from backend.modules.vision_models.lifecycle import append_training_status_event
 from backend.modules.vision_models.models import (
     DatasetVersion,
     ModelVersion,
     TrainingRun,
-    VisionProject,
     VisionStorageObject,
+)
+from backend.modules.vision_models.release_governance_context import (
+    release_review_audit,
+    release_review_context,
 )
 from backend.modules.vision_models.release_policy import evaluate_release
 from backend.modules.vision_models.release_read_port import model_release_from_orm
@@ -69,12 +74,14 @@ class TrainingOperations:
         if any(image.annotation_status != "reviewed" for image in selected):
             raise VisionValidationError("Review every selected image before training")
         curation = getattr(dataset, "curation_summary", None) or {}
-        quality_flags = (
-            curation.get("quality_flags", {}) if isinstance(curation, dict) else {}
-        )
+        quality_flags = curation.get("quality_flags", {}) if isinstance(curation, dict) else {}
         split_leakage_risk = bool(
             (curation.get("split_leakage_risk") if isinstance(curation, dict) else False)
-            or (quality_flags.get("split_leakage_risk") if isinstance(quality_flags, dict) else False)
+            or (
+                quality_flags.get("split_leakage_risk")
+                if isinstance(quality_flags, dict)
+                else False
+            )
         )
         if vision_settings.vision_require_curation_quality and (
             split_leakage_risk
@@ -94,19 +101,10 @@ class TrainingOperations:
         }
         if any(count == 0 for count in split_counts.values()):
             raise VisionValidationError("Dataset requires train, validation, and test images")
-        active = await db.scalar(
-            select(func.count())
-            .select_from(TrainingRun)
-            .join(VisionProject)
-            .where(
-                VisionRepository.project_visible_to(user),
-                TrainingRun.status.in_(("queued", "running", "cancelling")),
-            )
-        )
-        if int(active or 0) >= vision_settings.vision_max_active_training_runs_per_org:
-            raise VisionConflict("The organization already has an active training run")
+        await assert_training_submission_quota(db, user=user, org_id=project.org_id)
         preset = PRESETS[payload.preset]
-        if dataset.status != "locked":
+        dataset_was_unlocked = dataset.status != "locked"
+        if dataset_was_unlocked:
             dataset.status = "locked"
             dataset.locked_at = datetime.now(UTC)
         await self._refresh_dataset(db, dataset)
@@ -139,6 +137,27 @@ class TrainingOperations:
         try:
             if not run.id:
                 await db.flush()
+            if dataset_was_unlocked:
+                record_operational_audit(
+                    db,
+                    org_id=project.org_id,
+                    actor_user_id=user.id,
+                    action="dataset.frozen",
+                    resource_type="vision_dataset",
+                    resource_id=dataset.id,
+                    source="vision_models",
+                    metadata={"project_id": project.id},
+                )
+            record_operational_audit(
+                db,
+                org_id=project.org_id,
+                actor_user_id=user.id,
+                action="training.requested",
+                resource_type="vision_training_run",
+                resource_id=run.id,
+                source="vision_models",
+                metadata={"project_id": project.id, "dataset_id": dataset.id},
+            )
             await append_training_status_event(
                 db, run, "training.queued", "queued", project=project
             )
@@ -175,9 +194,7 @@ class TrainingOperations:
         )
         return self.training_output(run)
 
-    async def get_training_run(
-        self, db: AsyncSession, run_id: str, user: User
-    ) -> TrainingRunOut:
+    async def get_training_run(self, db: AsyncSession, run_id: str, user: User) -> TrainingRunOut:
         run = await VisionRepository(db).get_training_run(run_id, user)
         if run is None:
             raise VisionNotFound("Training run not found")
@@ -210,15 +227,11 @@ class TrainingOperations:
             self.queue.revoke(run.queue_task_id)
         event_type = "training.cancelled" if was_queued else "training.cancelling"
         project = await repo.get_project(run.project_id, user)
-        await append_training_status_event(
-            db, run, event_type, run.status, project=project
-        )
+        await append_training_status_event(db, run, event_type, run.status, project=project)
         await db.commit()
         return self.training_output(run)
 
-    async def list_models(
-        self, db: AsyncSession, user: User
-    ) -> list[ModelVersionOut]:
+    async def list_models(self, db: AsyncSession, user: User) -> list[ModelVersionOut]:
         versions = await VisionRepository(db).list_model_versions(user)
         return [self.model_output(version) for version in versions]
 
@@ -278,12 +291,13 @@ class TrainingOperations:
             .with_for_update()
         )
         dataset = await db.get(DatasetVersion, version.dataset_id)
+        release_review, leakage_unresolved = await release_review_context(
+            db, version=version, dataset=dataset
+        )
         artifact_verified = await self._verify_weights_checksum(
             version.weights_uri, version.checksum
         )
-        production_summary = (
-            previous.metrics.get("summary", {}) if previous is not None else {}
-        )
+        production_summary = previous.metrics.get("summary", {}) if previous is not None else {}
         production_map50 = production_summary.get("map50")
         capability_id = version.model.project.capability_id
         policy = evaluate_release(
@@ -296,19 +310,17 @@ class TrainingOperations:
             training_run_id=version.training_run_id,
             dataset_id=version.dataset_id,
             dataset_version=dataset.version if dataset is not None else None,
-            dataset_manifest_checksum=(
-                dataset.manifest_checksum if dataset is not None else None
-            ),
+            dataset_manifest_checksum=(dataset.manifest_checksum if dataset is not None else None),
             test_count=dataset.test_count if dataset is not None else None,
             artifact_verified=artifact_verified,
             production_map50=(
-                float(production_map50)
-                if isinstance(production_map50, (int, float))
-                else None
+                float(production_map50) if isinstance(production_map50, (int, float)) else None
             ),
             max_map50_regression=vision_settings.vision_max_map50_regression,
             task_type=version.model.task_type,
             classes=version.classes,
+            reviewer_approved=bool(release_review and release_review.approved),
+            leakage_unresolved=leakage_unresolved,
         )
         if not policy.eligible and not override:
             raise VisionValidationError("; ".join(policy.reasons))
@@ -341,6 +353,7 @@ class TrainingOperations:
             "classes": list(version.classes or []),
             "inference_contract": policy.inference_contract,
             "at": datetime.now(UTC).isoformat(),
+            "reviewer_approval": release_review_audit(release_review),
         }
         version.metrics = {
             **version.metrics,
@@ -350,6 +363,20 @@ class TrainingOperations:
             ],
         }
         version.status = "production"
+        record_operational_audit(
+            db,
+            org_id=user.org_id,
+            actor_user_id=user.id,
+            action="model.deployed" if action == "deploy" else "model.rolled_back",
+            resource_type="vision_model_version",
+            resource_id=version.id,
+            source="vision_models",
+            metadata={
+                "model_id": version.model_id,
+                "policy_version": policy.policy_version,
+                "override": override,
+            },
+        )
         try:
             await agriculture_capability_release_service.activate_for_model_version(
                 db,
@@ -430,9 +457,7 @@ class TrainingOperations:
     async def rollback_model(
         self, db: AsyncSession, version_id: str, user: User, *, reason: str | None = None
     ) -> ModelVersionOut:
-        current = await VisionRepository(db).get_model_version(
-            version_id, user, for_update=True
-        )
+        current = await VisionRepository(db).get_model_version(version_id, user, for_update=True)
         if current is None:
             raise VisionNotFound("Model version not found")
         audits = current.metrics.get("deployment_audit", [])
@@ -510,13 +535,8 @@ class TrainingOperations:
             artifacts=[
                 {
                     "name": name,
-                    "url": (
-                        f"/vision/model-versions/{version.id}/"
-                        f"evaluation-artifacts/{name}"
-                    ),
-                    "media_type": (
-                        "image/jpeg" if name.startswith("val_batch") else "image/png"
-                    ),
+                    "url": (f"/vision/model-versions/{version.id}/evaluation-artifacts/{name}"),
+                    "media_type": ("image/jpeg" if name.startswith("val_batch") else "image/png"),
                 }
                 for name in sorted(version.evaluation_artifacts)
             ],
@@ -541,9 +561,7 @@ class TrainingOperations:
                 storage_object = await db.get(VisionStorageObject, storage_object_id)
         try:
             path = self.storage.resolve_registered(
-                backend_key=(
-                    storage_object.backend_key if storage_object is not None else None
-                ),
+                backend_key=(storage_object.backend_key if storage_object is not None else None),
                 legacy_uri=uri,
             )
         except VisionStorageError as exc:
@@ -573,9 +591,7 @@ class TrainingOperations:
                 else None
             )
             path = self.storage.resolve_registered(
-                backend_key=(
-                    storage_object.backend_key if storage_object is not None else None
-                ),
+                backend_key=(storage_object.backend_key if storage_object is not None else None),
                 legacy_uri=version.weights_uri,
             )
         except VisionStorageError as exc:

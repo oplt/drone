@@ -34,6 +34,7 @@ from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.routers.common import (
     AGRICULTURE_SCHEMA_VERSION,
 )
+from backend.modules.compute.quota_service import enforce_metered_api_quota, get_quota, record_usage
 
 router = APIRouter()
 
@@ -185,13 +186,16 @@ async def restore_media(media_id: str, payload: MediaLifecycleIn, db: AsyncSessi
 @router.post("/flights/{flight_id}/uploads", response_model=dict[str, Any], status_code=201)
 async def initiate_upload(flight_id: str, payload: ResumableUploadIn, db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
     flight = await _common._owned_flight(flight_id, org_user, db)
+    if flight.org_id is not None:
+        await enforce_metered_api_quota(db, org_id=flight.org_id, operation="media.upload", job_id=flight.id)
     await _common.enforce_rate_limit(key=f"agriculture:upload-init:{org_user.user.id}:{flight_id}", limit=settings.agriculture_rate_media_per_window, window_seconds=settings.agriculture_rate_window_seconds)
     if payload.total_bytes > settings.agriculture_max_media_bytes:
         raise HTTPException(status_code=413, detail="Agriculture media exceeds configured quota")
     upload_id = new_id()
     tenant = str(flight.org_id) if flight.org_id is not None else "public"
     current_usage = agriculture_storage.usage_bytes(f"org/{tenant}")
-    if current_usage + payload.total_bytes > settings.agriculture_org_storage_quota_bytes:
+    storage_limit = (await get_quota(db, flight.org_id)).storage_bytes if flight.org_id is not None else settings.agriculture_org_storage_quota_bytes
+    if current_usage + payload.total_bytes > storage_limit:
         raise HTTPException(status_code=413, detail={"code": "AGRICULTURE_STORAGE_QUOTA_EXCEEDED", "message": "Organization agriculture storage quota exceeded"})
     from backend.observability import prometheus_metrics
     prometheus_metrics.agriculture_storage_bytes.labels(tenant=tenant, backend=str(getattr(settings, "storage_backend", "local")).lower()).set(current_usage)
@@ -288,6 +292,8 @@ async def complete_upload(flight_id: str, upload_id: str, db: AsyncSession = Dep
     session.status = "completed"
     session.completed_at = datetime.now(UTC)
     flight.input_manifest = {**(flight.input_manifest or {}), "media_ids": [*(flight.input_manifest or {}).get("media_ids", []), manifest.id]}
+    if flight.org_id is not None:
+        await record_usage(db, org_id=flight.org_id, dimension="storage_bytes", amount=agriculture_storage.usage_bytes(f"org/{flight.org_id}"), idempotency_key=f"agriculture-storage:{session.id}:completed", job_id=session.id)
     await db.commit()
     _common.emit_audit_event(event_name="agriculture_upload_completed", action="complete", resource_type="agriculture_upload", result="success", actor_type="user", actor_id=str(org_user.user.id), resource_id=session.id, extra={"flight_id": flight.id, "media_id": manifest.id, "checksum": actual_checksum})
     return {"id": manifest.id, "upload_id": session.id, "status": "completed", "flight_id": flight.id, "checksum": actual_checksum, "signed_url": agriculture_storage.sign(manifest.storage_key)}
@@ -309,4 +315,3 @@ async def retry_upload(flight_id: str, upload_id: str, db: AsyncSession = Depend
     session.expires_at = datetime.now(UTC) + timedelta(seconds=max(60, settings.agriculture_upload_session_ttl_seconds))
     await db.commit()
     return {"id": session.id, "status": session.status, "upload_offset": session.received_bytes, "total_bytes": session.total_bytes, "chunk_bytes": settings.agriculture_upload_chunk_bytes, "expires_at": session.expires_at, "retryable": True}
-

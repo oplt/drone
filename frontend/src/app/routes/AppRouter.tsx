@@ -77,6 +77,9 @@ const VideoAnalysisPage = lazyWithStaleChunkReload(
 const ObservabilityPage = lazyWithStaleChunkReload(
   () => import("../../modules/observability"),
 );
+const GovernancePage = lazyWithStaleChunkReload(
+  () => import("../../modules/governance"),
+);
 const MapProviders = lazy(() => import("../providers/MapProviders"));
 
 function renderMapRoute(element: ReactElement) {
@@ -226,6 +229,7 @@ export function AppRouter() {
             path="observability"
             element={renderLazyRoute(<ObservabilityPage />)}
           />
+          <Route path="governance" element={renderLazyRoute(<GovernancePage />)} />
           <Route
             path="missions/:flightId/timeline"
             element={renderLazyRoute(<MissionTimeline />)}

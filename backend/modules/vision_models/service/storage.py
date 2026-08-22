@@ -49,9 +49,7 @@ class VisionStorage:
             raise VisionStorageError("Invalid vision storage key")
         return self._within_root(*relative.parts)
 
-    def resolve_registered(
-        self, *, backend_key: str | None, legacy_uri: str | None
-    ) -> Path:
+    def resolve_registered(self, *, backend_key: str | None, legacy_uri: str | None) -> Path:
         if backend_key:
             return self.resolve_backend_key(backend_key)
         if legacy_uri:

@@ -4,13 +4,22 @@ import type { VisionImage } from "../visionTypes";
 const MAX_LOCAL_DRAFT_BYTES = 512 * 1024;
 
 export function imageDrafts(image: VisionImage): AnnotationDraft[] {
-  return image.annotations.map(({ id, class_id, x1, y1, x2, y2 }) => ({
+  return image.annotations.map(({
+    id, class_id, x1, y1, x2, y2, source, confidence, proposal_state,
+    proposal_model_version_id, proposal_model_checksum, proposal_generated_at,
+  }) => ({
     id,
     class_id,
     x1,
     y1,
     x2,
     y2,
+    source,
+    confidence,
+    proposal_state,
+    proposal_model_version_id,
+    proposal_model_checksum,
+    proposal_generated_at,
   }));
 }
 

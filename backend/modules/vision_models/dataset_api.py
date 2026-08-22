@@ -12,6 +12,7 @@ from backend.modules.vision_models.application import (
     VisionConflict,
     VisionNotFound,
     VisionValidationError,
+    VisionWorkerUnavailable,
 )
 from backend.modules.vision_models.schemas import (
     AnnotationImportOut,
@@ -22,10 +23,42 @@ from backend.modules.vision_models.schemas import (
     ExtractFramesRequest,
     ImageSelectionPatch,
     ImageUploadResult,
+    PrelabelJobOut,
+    PrelabelRequest,
 )
 from backend.observability.instruments import observed_span
 
 router = APIRouter()
+
+
+@router.post("/images/{image_id}/prelabels", response_model=PrelabelJobOut, status_code=202)
+async def create_prelabels(
+    image_id: str,
+    payload: PrelabelRequest,
+    db=Depends(get_db),
+    org_user: OrgUser = Depends(require_org_user),
+) -> PrelabelJobOut:
+    try:
+        return await application.create_prelabel_job(db, image_id, payload, org_user.user)
+    except (
+        VisionConflict,
+        VisionNotFound,
+        VisionValidationError,
+        VisionWorkerUnavailable,
+    ) as exc:
+        raise http_error(exc) from exc
+
+
+@router.get("/prelabel-jobs/{job_id}", response_model=PrelabelJobOut)
+async def get_prelabel_job(
+    job_id: str,
+    db=Depends(get_db),
+    org_user: OrgUser = Depends(require_org_user),
+) -> PrelabelJobOut:
+    try:
+        return await application.get_prelabel_job(db, job_id, org_user.user)
+    except VisionNotFound as exc:
+        raise http_error(exc) from exc
 
 
 @router.post("/datasets/{dataset_id}/images", response_model=ImageUploadResult)

@@ -117,9 +117,7 @@ class TrainingRun(Base):
 
 class VisionModel(Base):
     __tablename__ = "vision_models"
-    __table_args__ = (
-        UniqueConstraint("project_id", "name", name="uq_vision_model_project_name"),
-    )
+    __table_args__ = (UniqueConstraint("project_id", "name", name="uq_vision_model_project_name"),)
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
     org_id: Mapped[int | None] = mapped_column(
@@ -174,9 +172,7 @@ class ModelVersion(Base):
     weights_uri: Mapped[str] = mapped_column(Text, nullable=False)
     classes: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
     metrics: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
-    evaluation_artifacts: Mapped[dict[str, Any]] = mapped_column(
-        JSON, nullable=False, default=dict
-    )
+    evaluation_artifacts: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False, default=dict)
     checksum: Mapped[str] = mapped_column(String(64), nullable=False)
     storage_object_id: Mapped[str | None] = mapped_column(
         ForeignKey("vision_storage_objects.id", ondelete="SET NULL"),

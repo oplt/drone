@@ -134,9 +134,7 @@ def count_cross_split_near_duplicates(images: list[DatasetImage]) -> int:
         and image.split in {"train", "val", "test"}
         and getattr(image, "perceptual_hash", None)
     ]
-    buckets: dict[str, deque[DatasetImage]] = defaultdict(
-        lambda: deque(maxlen=HASH_BUCKET_LIMIT)
-    )
+    buckets: dict[str, deque[DatasetImage]] = defaultdict(lambda: deque(maxlen=HASH_BUCKET_LIMIT))
     for image in assigned:
         buckets[image.perceptual_hash[:HASH_PREFIX_LENGTH]].append(image)
 
@@ -154,10 +152,7 @@ def count_cross_split_near_duplicates(images: list[DatasetImage]) -> int:
         for right in sorted(candidates.values(), key=lambda item: item.id):
             if right.id <= left.id or left.split == right.split:
                 continue
-            if (
-                hash_distance(left.perceptual_hash, right.perceptual_hash)
-                > MAX_HASH_DISTANCE
-            ):
+            if hash_distance(left.perceptual_hash, right.perceptual_hash) > MAX_HASH_DISTANCE:
                 continue
             pair = (left.id, right.id)
             if pair in seen:
@@ -200,10 +195,7 @@ def apply_dataset_near_duplicate_clustering(
                 break
         for previous in candidates.values():
             comparison_count += 1
-            if (
-                hash_distance(perceptual_hash, previous.perceptual_hash)
-                <= MAX_HASH_DISTANCE
-            ):
+            if hash_distance(perceptual_hash, previous.perceptual_hash) <= MAX_HASH_DISTANCE:
                 match = previous
                 break
         if match is None:
@@ -251,9 +243,7 @@ def source_distribution(images: list[DatasetImage]) -> dict[str, Any]:
             by_split[image.split][image.source_group] += 1
     return {
         "by_source_group": dict(sorted(by_source_group.items())),
-        "by_split": {
-            split: dict(sorted(groups.items())) for split, groups in by_split.items()
-        },
+        "by_split": {split: dict(sorted(groups.items())) for split, groups in by_split.items()},
     }
 
 
@@ -406,9 +396,7 @@ def build_yolo_dataset(
             continue
         source = storage.resolve_registered(
             backend_key=(
-                image.storage_object.backend_key
-                if image.storage_object is not None
-                else None
+                image.storage_object.backend_key if image.storage_object is not None else None
             ),
             legacy_uri=image.storage_uri,
         )

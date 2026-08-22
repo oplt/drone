@@ -107,7 +107,21 @@ export function LabelingClassPanel({
           const visionClass = classes.find((item) => item.id === annotation.class_id);
           return (
             <ListItemButton key={annotation.id} selected={annotation.id === selectedId} onClick={() => selectAnnotation(annotation.id)}>
-              <ListItemText primary={`#${index + 1} ${visionClass?.name.replaceAll("_", " ") ?? "Unknown"}`} />
+              <ListItemText
+                primary={`#${index + 1} ${visionClass?.name.replaceAll("_", " ") ?? "Unknown"}`}
+                secondary={
+                  annotation.proposal_state === "proposed"
+                    ? `Suggested${annotation.confidence == null ? "" : ` · ${Math.round(annotation.confidence * 100)}% confidence`}`
+                    : annotation.proposal_state === "edited"
+                      ? "Edited model suggestion"
+                      : annotation.proposal_state === "accepted"
+                        ? "Accepted model suggestion"
+                        : undefined
+                }
+              />
+              {annotation.proposal_state === "proposed" ? (
+                <Chip size="small" variant="outlined" color="warning" label="Review" />
+              ) : null}
             </ListItemButton>
           );
         })}

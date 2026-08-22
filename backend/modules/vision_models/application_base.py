@@ -79,6 +79,10 @@ class VisionApplicationBase:
             "y2": annotation.y2,
             "confidence": annotation.confidence,
             "source": annotation.source,
+            "proposal_state": annotation.proposal_state,
+            "proposal_model_version_id": annotation.proposal_model_version_id,
+            "proposal_model_checksum": annotation.proposal_model_checksum,
+            "proposal_generated_at": annotation.proposal_generated_at,
             "created_at": annotation.created_at,
             "updated_at": annotation.updated_at,
         }

@@ -25,6 +25,8 @@ from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.schemas import ExportIn, ExportOut
 from backend.modules.agriculture.stage_operations import stage_input_checksum
+from backend.modules.compute.quota_service import assert_usage_quota, enforce_metered_api_quota
+from backend.modules.governance.policy import Capability, require_capability
 from backend.modules.identity.dependencies import OrgUser, require_org_user
 
 router = APIRouter()
@@ -35,12 +37,25 @@ async def create_agriculture_export(
     run_id: str,
     payload: ExportIn,
     db: AsyncSession = Depends(get_db),
-    org_user: OrgUser = Depends(require_org_user),
+    org_user: OrgUser = Depends(require_capability(Capability.ACTION_EXPORT)),
 ):
     run = await agriculture_repository.get_run(db, run_id=run_id, user=org_user.user)
     if run is None:
         raise HTTPException(status_code=404, detail="Agriculture analysis run not found")
     flight = await _common._owned_flight(run.flight_id, org_user, db)
+    if flight.org_id is not None:
+        await enforce_metered_api_quota(
+            db,
+            org_id=flight.org_id,
+            operation="export.create",
+            job_id=run.id,
+        )
+        await assert_usage_quota(
+            db,
+            org_id=flight.org_id,
+            dimension="export_count",
+            projected_amount=1,
+        )
     day_start = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
     count = (
         select(func.count())

@@ -81,12 +81,15 @@ def _run_dict(r: ScheduledRun) -> dict:
 async def _get_template_or_404(
     db: AsyncSession, template_id: int, org_id: int | None
 ) -> MissionTemplate:
-    q = await db.execute(select(MissionTemplate).where(MissionTemplate.id == template_id))
+    q = await db.execute(
+        select(MissionTemplate).where(
+            MissionTemplate.id == template_id,
+            MissionTemplate.org_id == org_id,
+        )
+    )
     tmpl = q.scalar_one_or_none()
     if tmpl is None:
         raise HTTPException(status_code=404, detail="Template not found")
-    if tmpl.org_id != org_id:
-        raise HTTPException(status_code=403, detail="Access denied")
     return tmpl
 
 

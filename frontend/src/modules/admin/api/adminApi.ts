@@ -69,6 +69,38 @@ export async function fetchAdminWorkerHealth<T = unknown>(
   return httpRequest<T>("/admin/worker-health", { token });
 }
 
+export async function fetchAdminComputeOverview<T = unknown>(): Promise<T> {
+  return httpRequest<T>("/admin/compute/overview?page_size=200");
+}
+
+export type OperationalAuditFilters = {
+  orgId?: string;
+  userId?: string;
+  action?: string;
+  resourceType?: string;
+  outcome?: string;
+  occurredFrom?: string;
+  occurredTo?: string;
+};
+
+export async function fetchOperationalAudit<T = unknown>(
+  filters: OperationalAuditFilters,
+): Promise<T> {
+  const params = new URLSearchParams({ limit: "200" });
+  if (filters.orgId) params.set("org_id", filters.orgId);
+  if (filters.userId) params.set("user_id", filters.userId);
+  if (filters.action) params.set("action", filters.action);
+  if (filters.resourceType) params.set("resource_type", filters.resourceType);
+  if (filters.outcome) params.set("outcome", filters.outcome);
+  if (filters.occurredFrom) {
+    params.set("occurred_from", new Date(filters.occurredFrom).toISOString());
+  }
+  if (filters.occurredTo) {
+    params.set("occurred_to", new Date(filters.occurredTo).toISOString());
+  }
+  return httpRequest<T>(`/admin/governance/audit?${params.toString()}`);
+}
+
 export async function fetchAdminRuntimeLogs(
   token?: string | null,
 ): Promise<AdminRuntimeLogsResponse> {

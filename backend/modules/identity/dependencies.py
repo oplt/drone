@@ -26,7 +26,7 @@ class OrgUser:
     org_id: int | None
 
 
-async def _touch_api_key_last_used(key_id: int) -> None:
+async def _touch_api_key_last_used(key_id: int, org_id: int) -> None:
     """Best-effort last_used_at update in its own transaction.
 
     Avoids holding row locks on the request session when downstream handlers
@@ -38,6 +38,17 @@ async def _touch_api_key_last_used(key_id: int) -> None:
                 update(ApiKey)
                 .where(ApiKey.id == key_id)
                 .values(last_used_at=datetime.now(UTC))
+            )
+            from backend.modules.governance.audit_service import record_operational_audit
+
+            record_operational_audit(
+                db,
+                org_id=org_id,
+                actor_user_id=None,
+                action="api_key.used",
+                resource_type="api_key",
+                resource_id=key_id,
+                source="api_key_auth",
             )
             await db.commit()
     except Exception:
@@ -97,8 +108,6 @@ async def _resolve_api_key(authorization: str, db: AsyncSession) -> User | None:
     if api_key.expires_at and api_key.expires_at < datetime.now(UTC):
         raise HTTPException(status_code=401, detail="API key expired")
 
-    asyncio.create_task(_touch_api_key_last_used(int(api_key.id)))
-
     # Resolve the org owner as the auth identity for this key
     if api_key.org_id is None:
         raise HTTPException(status_code=401, detail="API key has no associated organisation")
@@ -111,6 +120,10 @@ async def _resolve_api_key(authorization: str, db: AsyncSession) -> User | None:
     user = user_q.scalar_one_or_none()
     if user is None:
         raise HTTPException(status_code=401, detail="Organisation owner not found")
+
+    asyncio.create_task(
+        _touch_api_key_last_used(int(api_key.id), int(api_key.org_id))
+    ).add_done_callback(lambda _task: None)
 
     return user
 
@@ -133,10 +146,9 @@ async def resolve_user_from_request(
     # --- JWT / cookie path ---
     token_candidates: list[tuple[str, str]] = []
     bearer = _bearer_token(authorization)
-    if bearer and not bearer.startswith("sk-"):
+    if bearer and not bearer.startswith("sk-") and bearer != "1":
         # Frontend session_present marker is "1" — not a JWT.
-        if bearer != "1":
-            token_candidates.append(("authorization", bearer))
+        token_candidates.append(("authorization", bearer))
     if access_token:
         token_candidates.append(("cookie", access_token))
 

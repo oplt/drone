@@ -72,10 +72,36 @@ const evaluation: ModelEvaluation = {
   artifacts: [],
 };
 
+function seedGovernance(client: QueryClient) {
+  client.setQueryData(visionKeys.releaseGate(version.id), {
+    model_version_id: version.id,
+    eligible: false,
+    policy_version: "vision-release-policy.v3",
+    checks: [],
+    failed_reasons: ["reviewer approval is required"],
+    reviewer: null,
+    production_model_version_id: null,
+  });
+  client.setQueryData(visionKeys.drift(version.id), {
+    model_version: version.id,
+    observation_count: 0,
+    confirmation_rate: null,
+    rejection_rate: null,
+    relabel_rate: null,
+    active_learning_candidate_rate: null,
+    confidence_distribution: [],
+    class_distribution: [],
+    field_distribution: [],
+    crop_distribution: [],
+    environment_distribution: [],
+  });
+}
+
 describe("vision evaluation dashboard", () => {
   it("renders persisted summary and per-class metrics", () => {
     const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
     client.setQueryData(visionKeys.evaluation(version.id), evaluation);
+    seedGovernance(client);
     render(
       <QueryClientProvider client={client}>
         <EvaluationDashboard version={version} allVersions={[version]} />
@@ -90,6 +116,7 @@ describe("vision evaluation dashboard", () => {
   it("shows deployment replacement guardrails", () => {
     const client = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity } } });
     client.setQueryData(visionKeys.evaluation(version.id), evaluation);
+    seedGovernance(client);
     const production: VisionModelVersion = {
       ...version,
       id: "version-3",

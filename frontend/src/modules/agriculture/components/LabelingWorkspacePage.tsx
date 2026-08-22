@@ -23,6 +23,7 @@ import {
 } from "../hooks/useVisionModels";
 import { resolveVisionMediaUrl } from "../visionApi";
 import { AgricultureAccessibilityBoundary } from "./AgricultureAccessibilityBoundary";
+import { ModelAssistedPrelabelControls } from "./ModelAssistedPrelabelControls";
 
 const PAGE_SIZE = 200;
 
@@ -45,10 +46,7 @@ export function LabelingWorkspacePage() {
   const images = useVisionImages(datasetId, pageOffset);
   const projects = useVisionProjects();
   const project = projects.data?.find((item) => item.id === dataset.data?.project_id);
-  const activeClassId =
-    project?.classes.some((item) => item.id === preferredClassId)
-      ? preferredClassId
-      : project?.classes[0]?.id ?? null;
+  const activeClassId = project?.classes.find((item) => item.id === preferredClassId)?.id ?? project?.classes[0]?.id ?? null;
   const activeImage = images.data?.items[activeIndex] ?? null;
   const labeling = useLabelingPersistence({ activeImage, datasetId, pageOffset });
   const reloadServerAnnotations = useCallback(async () => {
@@ -291,6 +289,7 @@ export function LabelingWorkspacePage() {
             selectImage={(index) => void labeling.awaitSaves().then((saved) => saved && setActiveIndex(index))}
           />
           <Stack flex={1} minWidth={0}>
+            <ModelAssistedPrelabelControls imageId={activeImage.id} projectId={project.id} disabled={labeling.saveState !== "saved"} onComplete={reloadServerAnnotations} />
             <LabelingToolbar tool={tool} zoom={zoom} canvas={canvasRef} setTool={setTool} />
             <Box flex={1} minHeight={0}>
               <AnnotationCanvas
