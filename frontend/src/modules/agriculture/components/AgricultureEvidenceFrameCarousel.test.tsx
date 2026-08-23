@@ -29,6 +29,25 @@ describe("AgricultureEvidenceFrameCarousel", () => {
           { evidence_id: "ev-1", media_id: "media-1", source_kind: "rgb_stills", content_type: "image/jpeg", checksum: "one", signed_url: "/one.jpg", frame_index: 1, timestamp_seconds: null, timestamp_source: null, source_video_id: null },
           { evidence_id: "ev-2", media_id: "media-2", source_kind: "rgb_video", content_type: "video/mp4", checksum: "two", signed_url: "/two.mp4", frame_index: 42, timestamp_seconds: 8.25, timestamp_source: "canonical_video_detection", source_video_id: "video-2" },
         ],
+        finding_provenance: {
+          version: "finding_provenance.v1",
+          flight_id: "flight-1",
+          run_id: "run-1",
+          media_id: "media-2",
+          source_video_id: "video-2",
+          timestamp_seconds: 8.25,
+          frame_index: 42,
+          geolocation: { georef_status: "resolved", geometry: {} },
+          model_version: "weed-v3",
+          model_checksum: "abc123",
+          inference_profile: {},
+          aggregation_version: "agriculture-aggregation.v1",
+          reviewer_decision: {
+            review_state: "unreviewed",
+            review_label: null,
+            reviewed_at: null,
+          },
+        },
       },
     });
     render(
@@ -41,6 +60,9 @@ describe("AgricultureEvidenceFrameCarousel", () => {
     expect(screen.getByRole("button", { name: /8.250s frame 42/i })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/canonical_video_detection/i)).toBeInTheDocument();
     expect(captureVideo).toHaveBeenCalledWith({ videoId: "video-2", timestampSeconds: 8.25 });
+    expect(screen.getByLabelText("Finding provenance citation")).toHaveTextContent(
+      /Flight flight-1/,
+    );
   });
 
   it("keeps image-only evidence usable", () => {

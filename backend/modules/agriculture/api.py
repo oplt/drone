@@ -14,6 +14,7 @@ from backend.modules.agriculture.routers import (
     analysis,
     evidence,
     exports,
+    field_evolution,
     fields,
     flights,
     intervention_zones,
@@ -21,6 +22,7 @@ from backend.modules.agriculture.routers import (
     live,
     media,
     ops,
+    phase11,
     planning,
     recommendations,
 )
@@ -59,6 +61,7 @@ router = APIRouter(
 
 router.include_router(ops.router)
 router.include_router(fields.router)
+router.include_router(field_evolution.router)
 router.include_router(planning.router)
 router.include_router(flights.router)
 router.include_router(live.router)
@@ -69,6 +72,7 @@ router.include_router(evidence.router)
 router.include_router(exports.router)
 router.include_router(intervention_zones.router)
 router.include_router(recommendations.router)
+router.include_router(phase11.router)
 
 __all__ = [
     "AGRICULTURE_SCHEMA_VERSION",

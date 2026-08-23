@@ -50,6 +50,11 @@ def test_agriculture_routes_are_registered():
     assert "/agriculture/comparisons/{comparison_id}" in paths
     assert "/agriculture/comparisons/{comparison_id}/layers/{layer}" in paths
     assert "/agriculture/comparisons/{comparison_id}/trends" in paths
+    assert "/agriculture/fields/{field_id}/evolution" in paths
+    assert "/agriculture/solution-packs" in paths
+    assert "/agriculture/fields/{field_id}/outcome-learning" in paths
+    assert "/agriculture/sync" in paths
+    assert "/agriculture/fields/{field_id}/closed-loop" in paths
 
 
 def test_agriculture_v1_openapi_contract_has_filters_examples_and_queued_statuses():

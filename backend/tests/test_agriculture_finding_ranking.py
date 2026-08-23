@@ -60,6 +60,7 @@ def test_rank_findings_bounds_and_excludes_merged():
     assert len(ranked) == 2
     assert ranked[0]["rank"] == 1
     assert ranked[0]["finding_id"] == "a"
+    assert ranked[0]["finding_provenance"]["version"] == "finding_provenance.v1"
     assert all(item["finding_id"] != "c" for item in ranked)
     assert all(item["finding_id"] != "d" for item in ranked)
 

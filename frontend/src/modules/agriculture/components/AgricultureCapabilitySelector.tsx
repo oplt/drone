@@ -8,6 +8,12 @@ import {
   Typography,
 } from "@mui/material";
 import type { AgricultureAnalysisReadiness } from "../types";
+import {
+  useAgricultureFlight,
+  useAgricultureProfile,
+  useAgricultureSolutionPacks,
+} from "../hooks";
+import { capabilitiesInPack } from "../workflows/phase11/types";
 
 export function AgricultureCapabilitySelector({
   readiness,
@@ -28,11 +34,22 @@ export function AgricultureCapabilitySelector({
   onRetry: () => void;
   onStart: () => void;
 }) {
+  const flight = useAgricultureFlight(readiness?.flight_id ?? null);
+  const profile = useAgricultureProfile(flight.data?.field_id ?? null);
+  const packs = useAgricultureSolutionPacks();
+  const packId = String(profile.data?.metadata?.solution_pack_id ?? "");
+  const pack = packs.data?.find((item) => item.id === packId) ?? null;
+  const visible = capabilitiesInPack(readiness?.capabilities ?? [], pack);
   return (
     <Stack spacing={1} component="fieldset" sx={{ border: 0, p: 0, m: 0 }}>
       <Typography component="legend" variant="subtitle2">
         Available post-flight analyses
       </Typography>
+      {pack ? (
+        <Typography variant="caption" color="text.secondary">
+          Showing {pack.label}. Other capabilities stay hidden for this field.
+        </Typography>
+      ) : null}
       {loading ? (
         <CircularProgress size={18} aria-label="Checking analysis readiness" />
       ) : null}
@@ -51,7 +68,7 @@ export function AgricultureCapabilitySelector({
             {item.label}: {item.message}
           </Alert>
         ))}
-      {readiness?.capabilities.map((capability) => (
+      {visible.map((capability) => (
         <FormControlLabel
           key={capability.id}
           disabled={!capability.available || pending}

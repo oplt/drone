@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  createAgricultureRunRefetchInterval,
+  agricultureAnalysisPollOptions,
   isAgricultureQualityTerminal,
 } from "../analysisLifecycle";
 import {
@@ -34,6 +34,7 @@ import {
   updateAgricultureInspectionRoute,
 } from "../../api";
 import { agricultureKeys, agriculturePollInterval } from "../queryKeys";
+import { invalidateAgricultureMutation } from "../invalidation";
 
 export function useAgricultureReport(runId: string | null) {
   return useQuery({
@@ -53,6 +54,7 @@ export function useAgricultureAnalysisQuality(runId: string | null) {
       isAgricultureQualityTerminal(query.state.data?.status)
         ? false
         : agriculturePollInterval(3000),
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -70,7 +72,7 @@ export function useAgricultureFusionResults(runId: string | null) {
     queryKey: agricultureKeys.fusion(runId),
     queryFn: () => listAgricultureFusionResults(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -80,7 +82,7 @@ export function useAgricultureCropRisks(runId: string | null) {
     queryKey: agricultureKeys.cropRisks(runId),
     queryFn: () => listAgricultureCropRisks(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -90,7 +92,7 @@ export function useAgricultureGrowthStage(runId: string | null) {
     queryKey: agricultureKeys.stage(runId),
     queryFn: () => getAgricultureGrowthStage(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -100,7 +102,7 @@ export function useAgricultureInspectionActions(runId: string | null) {
     queryKey: agricultureKeys.actions(runId),
     queryFn: () => listAgricultureInspectionActions(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -110,7 +112,7 @@ export function useAgricultureFindings(runId: string | null, limit = 25) {
     queryKey: [...agricultureKeys.findings(runId), limit],
     queryFn: () => listAgricultureFindings(runId as string, { limit }),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -133,8 +135,9 @@ export function useMergeAgricultureFindings() {
       payload: { primary_observation_id: string; member_observation_ids: string[]; reason?: string };
     }) => mergeAgricultureFindings(runId, payload),
     onSuccess: (_result, variables) => {
-      void client.invalidateQueries({ queryKey: agricultureKeys.findings(variables.runId) });
-      void client.invalidateQueries({ queryKey: agricultureKeys.observations(variables.runId) });
+      invalidateAgricultureMutation(client, "mergeFindings", {
+        runId: variables.runId,
+      });
     },
   });
 }
@@ -151,8 +154,9 @@ export function useSplitAgricultureFinding() {
       payload: { parts: Array<Record<string, unknown>>; reason?: string };
     }) => splitAgricultureFinding(observationId, payload),
     onSuccess: (_result, variables) => {
-      void client.invalidateQueries({ queryKey: agricultureKeys.findings(variables.runId) });
-      void client.invalidateQueries({ queryKey: agricultureKeys.observations(variables.runId) });
+      invalidateAgricultureMutation(client, "splitFinding", {
+        runId: variables.runId,
+      });
     },
   });
 }
@@ -198,6 +202,7 @@ export function useAgricultureExports(runId: string | null) {
       query.state.data?.some((item) => ["queued", "running"].includes(item.status))
         ? agriculturePollInterval(2000)
         : false,
+    refetchIntervalInBackground: false,
   });
 }
 

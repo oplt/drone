@@ -83,3 +83,72 @@ export type AgricultureFieldOverview = {
     coverage_summary: Record<string, unknown>;
   } | null;
 };
+
+export type FieldEvolutionPoint = {
+  flight_id: string;
+  created_at: string | null;
+  area_m2: number;
+  count: number;
+  run_id: string | null;
+  model_versions: Record<string, unknown>;
+};
+
+export type FieldEvolutionFamily = {
+  family: string;
+  label: string;
+  state: string;
+  narrative: string;
+  series: FieldEvolutionPoint[];
+  net_area_delta_m2: number;
+  net_area_delta_pct: number | null;
+  last_pair_status: string | null;
+  confidence: number;
+  observation_types: string[];
+  uncertainty: Record<string, unknown>;
+  provenance: Record<string, unknown>;
+};
+
+export type FieldInterventionOutcome = {
+  zone_id: string;
+  name: string;
+  category: string;
+  family: string | null;
+  approved_at: string | null;
+  source_flight_id: string;
+  follow_up_flight_id: string | null;
+  before_area_m2: number;
+  after_area_m2: number | null;
+  delta_area_m2: number | null;
+  outcome: string;
+  confidence: number;
+  uncertainty: Record<string, unknown>;
+  provenance: Record<string, unknown>;
+};
+
+export type FieldEvolutionGap = {
+  current_flight_id: string;
+  reference_flight_id: string;
+  status: string;
+  blockers: string[];
+  warnings: string[];
+  reason: string | null;
+};
+
+export type FieldEvolution = {
+  field_id: number;
+  methodology_version: string;
+  crop_context: {
+    crop_type?: string | null;
+    variety?: string | null;
+    growth_stage?: string | null;
+    season?: string | null;
+    complete?: boolean;
+    reasons?: string[];
+  };
+  comparable_flight_count: number;
+  families: FieldEvolutionFamily[];
+  intervention_outcomes: FieldInterventionOutcome[];
+  gaps: FieldEvolutionGap[];
+  provenance: Record<string, unknown>;
+  uncertainty: Record<string, unknown>;
+};

@@ -249,9 +249,10 @@ async def test_deploy_authorized_override_accepted(monkeypatch):
         execute=AsyncMock(return_value=None),
         get=AsyncMock(
             return_value=SimpleNamespace(
-                version=1, test_count=3, manifest_checksum="c" * 64
+                version=1, test_count=3, manifest_checksum="c" * 64, status="locked"
             )
         ),
+        add=Mock(),
         commit=AsyncMock(return_value=None),
     )
 
@@ -263,6 +264,7 @@ async def test_deploy_authorized_override_accepted(monkeypatch):
         reason="Authorized emergency hotfix",
     )
     assert result.status == "production"
+    assert version.metrics["reproducibility_fingerprint"]["artifact_checksum"] == "a" * 64
     audit = version.metrics["deployment_audit"][-1]
     assert audit["override"] is True
     assert audit["failed_checks"]

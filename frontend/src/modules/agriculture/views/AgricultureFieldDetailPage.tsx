@@ -14,7 +14,7 @@ import { AgricultureAccessibilityBoundary } from "../components/AgricultureAcces
 import { AgricultureFieldProfile } from "../components/AgricultureFieldProfile";
 import { AgricultureFieldBoundaryEditor } from "../components/AgricultureFieldBoundaryEditor";
 import { AgricultureFlightPlanner } from "../components/AgricultureFlightPlanner";
-import { AgricultureTemporalWorkspace } from "../components/AgricultureTemporalWorkspace";
+import { AgriculturePhase11Workspace } from "../components/AgriculturePhase11Workspace";
 import { useAgricultureFieldFlights, useAgricultureFields, useAgricultureProfile } from "../hooks";
 import { FeatureState } from "../../../shared/ui/FeatureState";
 
@@ -135,17 +135,11 @@ export default function AgricultureFieldDetailPage() {
               </Stack>
             ) : null}
 
-            {tab === 2 && latestFlight ? (
-              <AgricultureTemporalWorkspace
+            {tab === 2 ? (
+              <AgriculturePhase11Workspace
                 fieldId={fieldId}
-                currentFlightId={latestFlight.id}
+                currentFlightId={latestFlight?.id}
               />
-            ) : null}
-
-            {tab === 2 && !latestFlight ? (
-              <Alert severity="info">
-                Compare needs at least two flights. Record another flight first.
-              </Alert>
             ) : null}
           </Stack>
         </FeatureState>

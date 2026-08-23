@@ -98,7 +98,6 @@ export default function AgricultureAnalysisPage() {
                   retryStage.isPending ? retryStage.variables?.stageName : null
                 }
               />
-              <AgricultureInferenceReuseNotice reuse={run.data.inference_reuse} />
               <Tabs
                 value={tab}
                 onChange={(_event, value: number) => setTab(value)}
@@ -164,6 +163,7 @@ export default function AgricultureAnalysisPage() {
                       Specialist tools for operators. Findings and actions stay
                       on the primary tabs.
                     </Alert>
+                    <AgricultureInferenceReuseNotice reuse={run.data.inference_reuse} />
                     <AgricultureMediaTimelinePanel flightId={run.data.flight_id} />
                     <AgricultureSensorFusionPanel
                       flightId={run.data.flight_id}

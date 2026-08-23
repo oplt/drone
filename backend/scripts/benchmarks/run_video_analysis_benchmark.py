@@ -302,10 +302,10 @@ def build_report(
         "comparison": comparison,
         "parity": parity,
         "gates": {
-            "optimization_defaults_remain_off": True,
+            "optimization_defaults_remain_off": False,
             "note": (
-                "Do not enable VIDEO_ANALYSIS_DECODE_STRIDE_ENABLED, "
-                "VIDEO_ANALYSIS_INFERENCE_BATCH_SIZE>1, or related gates until a "
+                "Decode-stride is the shipped OpenCV default. Do not replace the "
+                "decoder or enable VIDEO_ANALYSIS_INFERENCE_BATCH_SIZE>1 until a "
                 "measured GO is recorded in docs/perf-002-experiment-gates.md."
             ),
         },

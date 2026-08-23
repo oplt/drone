@@ -37,6 +37,10 @@ from backend.modules.vision_models.release_governance_context import (
     release_review_context,
 )
 from backend.modules.vision_models.release_policy import evaluate_release
+from backend.modules.vision_models.reproducibility import (
+    build_model_lineage,
+    build_reproducibility_fingerprint,
+)
 from backend.modules.vision_models.release_read_port import model_release_from_orm
 from backend.modules.vision_models.repository import VisionRepository
 from backend.modules.vision_models.schemas import (
@@ -243,6 +247,21 @@ class TrainingOperations:
             raise VisionNotFound("Vision model not found")
         return [self.model_output(version) for version in versions]
 
+    async def get_model_lineage(
+        self, db: AsyncSession, version_id: str, user: User
+    ) -> dict[str, object]:
+        repo = VisionRepository(db)
+        version = await repo.get_model_version(version_id, user)
+        if version is None:
+            raise VisionNotFound("Model version not found")
+        dataset = await db.get(DatasetVersion, version.dataset_id)
+        training_run = await db.get(TrainingRun, version.training_run_id)
+        return build_model_lineage(
+            version=version,
+            dataset=dataset,
+            training_run=training_run,
+        )
+
     async def _verify_weights_checksum(self, weights_uri: str, expected: str) -> bool:
         try:
             path = self.storage.resolve_uri(weights_uri)
@@ -311,6 +330,7 @@ class TrainingOperations:
             dataset_id=version.dataset_id,
             dataset_version=dataset.version if dataset is not None else None,
             dataset_manifest_checksum=(dataset.manifest_checksum if dataset is not None else None),
+            dataset_locked=(dataset.status == "locked" if dataset is not None else False),
             test_count=dataset.test_count if dataset is not None else None,
             artifact_verified=artifact_verified,
             production_map50=(
@@ -355,8 +375,16 @@ class TrainingOperations:
             "at": datetime.now(UTC).isoformat(),
             "reviewer_approval": release_review_audit(release_review),
         }
+        training_run = await db.get(TrainingRun, version.training_run_id)
+        reproducibility_fingerprint = build_reproducibility_fingerprint(
+            version=version,
+            dataset=dataset,
+            training_run=training_run,
+            policy_version=policy.policy_version,
+        )
         version.metrics = {
             **version.metrics,
+            "reproducibility_fingerprint": reproducibility_fingerprint,
             "deployment_audit": [
                 *version.metrics.get("deployment_audit", []),
                 audit,

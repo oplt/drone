@@ -3,11 +3,16 @@ import {
   Card,
   CardContent,
   Grid,
+  MenuItem,
   TextField,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-import { usePatchAgricultureProfile } from "../hooks";
+import {
+  useAssignAgricultureSolutionPack,
+  useAgricultureSolutionPacks,
+  usePatchAgricultureProfile,
+} from "../hooks";
 import type { AgricultureFieldProfile as FieldProfile } from "../types";
 
 export function AgricultureFieldProfile({
@@ -43,6 +48,9 @@ export function AgricultureFieldProfile({
     notes: value.notes ?? "",
   });
   const save = usePatchAgricultureProfile();
+  const packs = useAgricultureSolutionPacks();
+  const assignPack = useAssignAgricultureSolutionPack();
+  const packId = String(value.metadata?.solution_pack_id ?? "");
   const set = (key: keyof typeof draft, next: string) =>
     setDraft((current) => ({ ...current, [key]: next }));
   return (
@@ -55,6 +63,28 @@ export function AgricultureFieldProfile({
         <Typography id="agriculture-field-profile-heading" variant="h6">
           Agriculture field profile
         </Typography>
+        <TextField
+          select
+          size="small"
+          fullWidth
+          sx={{ mt: 1.5 }}
+          label="Solution pack"
+          value={packId}
+          onChange={(event) =>
+            assignPack.mutate({
+              fieldId,
+              packId: event.target.value || null,
+            })
+          }
+          disabled={assignPack.isPending}
+        >
+          <MenuItem value="">All capabilities</MenuItem>
+          {(packs.data ?? []).map((pack) => (
+            <MenuItem key={pack.id} value={pack.id}>
+              {pack.label}
+            </MenuItem>
+          ))}
+        </TextField>
         <Grid container spacing={1.5} sx={{ mt: 0.5 }}>
           {(
             [

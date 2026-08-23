@@ -152,6 +152,7 @@ def evaluate_release(
     dataset_id: str | None = None,
     dataset_version: int | None = None,
     dataset_manifest_checksum: str | None = None,
+    dataset_locked: bool | None = None,
     test_count: int | None = None,
     artifact_verified: bool | None = None,
     production_map50: float | None = None,
@@ -192,6 +193,8 @@ def evaluate_release(
         reasons.append("dataset lineage is required")
     if dataset_version is not None and int(dataset_version) <= 0:
         reasons.append("dataset version lineage is invalid")
+    if dataset_locked is False:
+        reasons.append("training dataset must be locked before deployment")
     if test_count is not None and int(test_count) <= 0:
         reasons.append("evaluation test set must be non-empty")
     if reviewer_approved is False:

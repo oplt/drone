@@ -85,14 +85,48 @@ export function readAgricultureRunStatus(
   )?.status;
 }
 
+export const AGRICULTURE_SSE_FALLBACK_POLL_MS = 30_000;
+
+export function agricultureSseConnectionOpen(
+  queryClient: QueryClient,
+  runId: string | null,
+): boolean {
+  if (!runId) {
+    return false;
+  }
+  return (
+    queryClient.getQueryData<string>(agricultureKeys.eventsConnection(runId)) ===
+    "open"
+  );
+}
+
 export function createAgricultureRunRefetchInterval(
   queryClient: QueryClient,
   runId: string | null,
   intervalMs: number,
 ): () => number | false {
-  return () =>
-    agricultureRunPollInterval(
+  return () => {
+    const pollMs = agricultureSseConnectionOpen(queryClient, runId)
+      ? Math.max(intervalMs, AGRICULTURE_SSE_FALLBACK_POLL_MS)
+      : intervalMs;
+    return agricultureRunPollInterval(
       readAgricultureRunStatus(queryClient, runId),
-      intervalMs,
+      pollMs,
     );
+  };
+}
+
+export function agricultureAnalysisPollOptions(
+  queryClient: QueryClient,
+  runId: string | null,
+  intervalMs: number,
+) {
+  return {
+    refetchInterval: createAgricultureRunRefetchInterval(
+      queryClient,
+      runId,
+      intervalMs,
+    ),
+    refetchIntervalInBackground: false as const,
+  };
 }

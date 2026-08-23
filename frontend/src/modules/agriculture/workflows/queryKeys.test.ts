@@ -23,6 +23,16 @@ describe("agriculture invalidation keys", () => {
     ]);
   });
 
+  it("targets alert queries without invalidating agriculture globally", () => {
+    expect(agricultureKeys.alerts("active")).toEqual([
+      "agriculture",
+      "alerts",
+      "active",
+    ]);
+    expect(agricultureInvalidationKeys.alerts()).toEqual(["agriculture", "alerts"]);
+    expect(agricultureInvalidationKeys.alerts()).not.toEqual(agricultureKeys.all);
+  });
+
   it("pauses polling for inactive or hidden workflows", () => {
     expect(agriculturePollInterval(3000, false)).toBe(false);
     const visibility = vi

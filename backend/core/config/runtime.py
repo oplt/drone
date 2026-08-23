@@ -741,7 +741,7 @@ class RuntimeSettings(BaseSettings):
     video_analysis_heartbeat_interval_seconds: int = 20
     video_analysis_crop_min_confidence: float = Field(default=0.75, ge=0.0, le=1.0)
     video_analysis_staged_object_max_age_minutes: int = Field(default=30, ge=1)
-    video_analysis_decode_stride_enabled: bool = False
+    video_analysis_decode_stride_enabled: bool = True
     video_analysis_decoder: str = "opencv_sequential"
     video_analysis_inference_batch_size: int | None = Field(default=None, ge=1, le=32)
     video_analysis_inference_prefetch_size: int | None = Field(default=None, ge=1, le=32)

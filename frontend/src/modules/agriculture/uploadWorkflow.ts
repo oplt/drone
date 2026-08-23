@@ -5,6 +5,7 @@ import {
   uploadAgricultureChunk,
 } from "./api";
 import type { AgricultureUploadSession } from "./types";
+import { invalidateAgricultureMutation } from "./workflows/invalidation";
 
 const STORAGE_PREFIX = "agriculture-upload-session:";
 
@@ -69,7 +70,7 @@ export function useAgricultureMediaUpload(flightId: string) {
       return result;
     },
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ["agriculture", "media-inventory", flightId] });
+      invalidateAgricultureMutation(client, "uploadMedia", { flightId });
     },
   });
 }

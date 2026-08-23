@@ -6,7 +6,11 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from backend.modules.vision_models.config import VisionRuntimeSettings
+from backend.modules.vision_models.config import (
+    GPU_DATALOADER_WORKERS,
+    VisionRuntimeSettings,
+    resolve_dataloader_workers,
+)
 from backend.modules.vision_models.service.trainers.base import TrainerRequest
 from backend.modules.vision_models.service.trainers.ultralytics import UltralyticsTrainer
 
@@ -14,6 +18,13 @@ from backend.modules.vision_models.service.trainers.ultralytics import Ultralyti
 def test_vision_training_dataloader_workers_default() -> None:
     settings = VisionRuntimeSettings(_env_file=None)
     assert settings.vision_training_dataloader_workers == 0
+    assert resolve_dataloader_workers(0, cuda_available=False) == 0
+    assert (
+        resolve_dataloader_workers(0, cuda_available=True) == GPU_DATALOADER_WORKERS
+    )
+    assert resolve_dataloader_workers(4, cuda_available=True) == 4
+    assert settings.resolved_dataloader_workers(cuda_available=True) == 2
+    assert settings.resolved_dataloader_workers(cuda_available=False) == 0
 
 
 def test_vision_training_dataloader_workers_from_env(

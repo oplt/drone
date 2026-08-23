@@ -42,13 +42,13 @@ python3 backend/scripts/benchmarks/run_vision_training_dataloader_benchmark.py \
 - Threshold: `15.0%` epoch-time improvement or materially higher GPU occupancy
 - Recommend opt-in on GPU training host: **yes**
 - Suggested env for that host: `VISION_TRAINING_DATALOADER_WORKERS=2`
-- Code default stays: `0` (set env on vision-training worker only)
-- Notes: Smallest worker count meeting adoption threshold on this host
+- Code default stays: `0` on CPU; CUDA training hosts resolve to `2` unless `VISION_TRAINING_DATALOADER_WORKERS` is set
+- Notes: Smallest worker count meeting adoption threshold on this host. Field default remains `0` so CPU/macOS/Windows workers are unchanged.
 
 ## Guidance
 
 - **CPU / macOS / Windows / low RAM**: keep `0`.
-- **Linux + NVIDIA GPU**: benchmark locally; if workers `2` saves ~15%+ epoch time with stable runs, set env on the vision-training worker only.
+- **Linux + NVIDIA GPU**: workers resolve to `2` at train time when the Field/env default is `0`. Override with `VISION_TRAINING_DATALOADER_WORKERS` on the vision-training worker if a live benchmark prefers a different count.
 - Workers `4` rarely beats `2` unless CPU and RAM headroom are large.
 - Record live JSON alongside this doc after hardware changes.
 

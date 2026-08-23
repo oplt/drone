@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.modules.agents.models import AgentRun
 from backend.modules.agents.repository import prompt_hash
+from backend.modules.agriculture.finding_provenance import assemble_finding_provenance
 from backend.modules.agriculture.models import (
     AgricultureFlight,
     AgricultureObservation,
@@ -116,6 +117,14 @@ class VerifiedAgricultureRecommendationService:
                 "geometry": row.geometry_geojson,
                 "model_version": row.model_version,
                 "uncertainty": row.uncertainty,
+                "finding_provenance": assemble_finding_provenance(
+                    observation=row,
+                    canonical_rows=[
+                        evidence
+                        for evidence in evidence_rows
+                        if evidence.observation_id == row.id
+                    ],
+                ),
             }
             for row in observations
         ]

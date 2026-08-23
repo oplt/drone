@@ -404,6 +404,8 @@ def build_yolo_dataset(
         shutil.copy2(source, target_image)
         label_rows: list[str] = []
         for annotation in image.annotations:
+            if getattr(annotation, "proposal_state", None) == "proposed":
+                continue
             index = class_index.get(annotation.class_id)
             if index is None:
                 raise DatasetServiceError("Annotation references an unknown class")

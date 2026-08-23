@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.core.config.runtime import settings
 from backend.core.database.session import get_db
 from backend.core.pagination import decode_offset_cursor, encode_offset_cursor
+from backend.modules.agriculture.active_learning_bridge import enqueue_review_for_active_learning
 from backend.modules.agriculture.analysis_orchestration import (
     AgricultureAnalysisReadinessError,
     agriculture_analysis_orchestration,
@@ -381,24 +382,12 @@ async def create_analysis_run(flight_id: str, payload: AnalysisRunIn, db: AsyncS
     await append_analysis_status_event(db, run, flight, "run.queued", "queued")
     await db.commit(); await db.refresh(run)
     try:
-        await agriculture_analysis_orchestration.ensure_video_jobs(
-            db,
-            run=run,
-            flight=flight,
-            user=org_user.user,
-        )
-    except Exception as exc:
+        agriculture_analysis_queue.enqueue(run_id=run.id)
+    except AgricultureAnalysisQueueError as exc:
         run.status = "failed"
-        run.error = str(exc)[:4000]
-        run.finished_at = datetime.now(UTC)
+        run.error = str(exc)
         await db.commit()
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "code": "VIDEO_INFERENCE_SUBMISSION_FAILED",
-                "message": "Required video inference could not be submitted.",
-            },
-        ) from exc
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     _common.emit_audit_event(event_name="agriculture_analysis_requested", action="enqueue", resource_type="agriculture_analysis_run", result="success", actor_type="user", actor_id=str(org_user.user.id), resource_id=run.id, extra={"flight_id": flight.id, "input_checksum": run.input_checksum})
     return run
 
@@ -450,27 +439,9 @@ async def process_analysis_run(run_id: str, payload: AnalysisProcessIn, db: Asyn
             stage.dead_letter = False
             stage.dead_letter_at = None
             stage.retryable = True
+        run.counters = {**(run.counters or {}), "resubmit_video_jobs": True}
         await db.commit()
     flight = await _common._owned_flight(run.flight_id, org_user, db)
-    try:
-        await agriculture_analysis_orchestration.ensure_video_jobs(
-            db,
-            run=run,
-            flight=flight,
-            user=org_user.user,
-            force=payload.force,
-        )
-    except Exception as exc:
-        run.status = "failed"
-        run.error = str(exc)[:4000]
-        await db.commit()
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "code": "VIDEO_INFERENCE_SUBMISSION_FAILED",
-                "message": "Required video inference could not be submitted.",
-            },
-        ) from exc
     try:
         await append_analysis_status_event(db, run, flight, "run.queued", "process")
         await db.commit()
@@ -528,27 +499,9 @@ async def replay_analysis_run(run_id: str, db: AsyncSession = Depends(get_db), o
         **(run.audit_json or {}),
         "replay": {"requested_at": datetime.now(UTC).isoformat(), "requested_by": org_user.user.id},
     }
+    run.counters = {**(run.counters or {}), "resubmit_video_jobs": True}
     await db.commit()
     flight = await _common._owned_flight(run.flight_id, org_user, db)
-    try:
-        await agriculture_analysis_orchestration.ensure_video_jobs(
-            db,
-            run=run,
-            flight=flight,
-            user=org_user.user,
-            force=True,
-        )
-    except Exception as exc:
-        run.status = "failed"
-        run.error = str(exc)[:4000]
-        await db.commit()
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "code": "VIDEO_INFERENCE_SUBMISSION_FAILED",
-                "message": "Required video inference could not be resubmitted.",
-            },
-        ) from exc
     try:
         agriculture_analysis_queue.replay(run_id=run.id)
     except AgricultureAnalysisQueueError as exc:
@@ -1271,7 +1224,7 @@ async def list_spatial_layers(run_id: str, db: AsyncSession = Depends(get_db), o
 
 
 @router.get("/analysis-runs/{run_id}/spatial/viewport")
-async def get_spatial_viewport(run_id: str, layer: str = "all", bbox: str | None = Query(default=None), zoom: int = Query(12, ge=0, le=24), min_severity: float = Query(0, ge=0, le=1), min_confidence: float = Query(0, ge=0, le=1), max_features: int = Query(2000, ge=50, le=5000), offset: int = Query(0, ge=0), page_size: int = Query(10000, ge=1, le=10000), db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
+async def get_spatial_viewport(run_id: str, layer: str = "all", bbox: str | None = Query(default=None), zoom: int = Query(12, ge=0, le=24), min_severity: float = Query(0, ge=0, le=1), min_confidence: float = Query(0, ge=0, le=1), max_features: int = Query(2000, ge=50, le=5000), offset: int = Query(0, ge=0), page_size: int = Query(5000, ge=1, le=5000), db: AsyncSession = Depends(get_db), org_user: OrgUser = Depends(require_org_user)):
     parsed_bbox = _common._parse_spatial_bbox(bbox)
     observation_type = None if layer in {"all", "quality", "coverage", "health"} else layer
     rows, total = await agriculture_repository.list_spatial_observations(db, run_id=run_id, user=org_user.user, bbox=parsed_bbox, observation_type=observation_type, min_severity=min_severity, min_confidence=min_confidence, offset=offset, limit=page_size)
@@ -1341,6 +1294,12 @@ async def review_observation(observation_id: str, payload: ReviewIn, db: AsyncSe
     audit = AgricultureReviewAudit(observation_id=observation.id, actor_user_id=getattr(org_user.user, "id", None), org_id=getattr(org_user.user, "org_id", None), action="review", from_state=previous_state, to_state=payload.status, reason=payload.note, payload={"label": payload.label})
     db.add(audit)
     await db.commit(); await db.refresh(observation)
+    await enqueue_review_for_active_learning(
+        db,
+        observation_id=observation.id,
+        user=org_user.user,
+        review_state=payload.status,
+    )
     emit_agriculture_event("observation_reviewed", flight_id=observation.flight_id, observation_id=observation.id, review_state=payload.status)
     _common.emit_audit_event(event_name="agriculture_observation_reviewed", action="review", resource_type="agriculture_observation", result="success", actor_type="user", actor_id=str(org_user.user.id), resource_id=observation.id, extra={"from_state": previous_state, "to_state": payload.status})
     return observation
@@ -1408,6 +1367,13 @@ async def decide_observation_feedback(feedback_id: str, payload: FeedbackDecisio
         observation.reviewed_at = datetime.now(UTC)
     db.add(AgricultureReviewAudit(observation_id=observation.id, actor_user_id=getattr(org_user.user, "id", None), org_id=getattr(org_user.user, "org_id", None), action="feedback_decided", from_state="submitted", to_state=payload.status, reason=payload.note, payload={"feedback_id": feedback.id, "annotation_id": feedback.annotation_id}))
     await db.commit(); await db.refresh(feedback)
+    if payload.status == "accepted":
+        await enqueue_review_for_active_learning(
+            db,
+            observation_id=observation.id,
+            user=org_user.user,
+            review_state=observation.review_state,
+        )
     return feedback
 
 

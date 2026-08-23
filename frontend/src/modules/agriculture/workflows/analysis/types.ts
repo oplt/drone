@@ -1,4 +1,5 @@
 import type { AgricultureCapabilityReadiness } from "../flights/types";
+import type { AgricultureFindingProvenance } from "../review/types";
 
 export type AgricultureReport = {
   run_id: string;
@@ -180,6 +181,7 @@ export type RankedFinding = {
   evidence_ids: unknown[];
   model_version: string | null;
   provenance: Record<string, unknown>;
+  finding_provenance?: AgricultureFindingProvenance;
   assigned_to_user_id: number | null;
   merged_into_id: string | null;
   member_observation_ids: unknown[];

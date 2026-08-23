@@ -31,6 +31,8 @@ def test_resolve_inference_prefetch_size_defaults_from_batch() -> None:
     assert module.resolve_inference_prefetch_size(batch_size=4, configured=None) == 8
     assert module.resolve_inference_prefetch_size(batch_size=8, configured=None) == 8
     assert module.resolve_inference_prefetch_size(batch_size=4, configured=3) == 3
+    assert module.resolve_inference_prefetch_size(batch_size=4, configured=32) == 8
+    assert module.MAX_INFERENCE_PREFETCH == 8
 
 
 def test_prefetch_pipeline_batches_with_bounded_queue(monkeypatch) -> None:

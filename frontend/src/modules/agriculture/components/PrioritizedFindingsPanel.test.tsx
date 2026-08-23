@@ -62,18 +62,6 @@ vi.mock("../hooks", () => ({
   useCreateAgricultureFieldOutcome: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-vi.mock("./ObservationReviewDrawer", () => ({
-  ObservationReviewDrawer: ({
-    focusEvidence,
-  }: {
-    focusEvidence?: boolean;
-  }) => (
-    <div>
-      Review drawer {focusEvidence ? "evidence-focused" : "default"}
-    </div>
-  ),
-}));
-
 describe("PrioritizedFindingsPanel", () => {
   const renderPanel = (ui: React.ReactElement) =>
     render(
@@ -86,7 +74,7 @@ describe("PrioritizedFindingsPanel", () => {
     renderPanel(<PrioritizedFindingsPanel runId="run-1" />);
     expect(screen.getByText(/Prioritized findings/i)).toBeInTheDocument();
     expect(screen.getByText(/weed detection/i)).toBeInTheDocument();
-    expect(screen.getByText(/Score 0.810/i)).toBeInTheDocument();
+    expect(screen.getByText(/80% severity/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Confirm" })).toBeInTheDocument();
   });
 
@@ -96,17 +84,16 @@ describe("PrioritizedFindingsPanel", () => {
     expect(screen.queryByRole("img", { name: /Agriculture analysis map layer/i })).not.toBeInTheDocument();
   });
 
-  it("jumps to evidence in one action and syncs URL state", async () => {
+  it("review on map selects evidence without a local drawer", async () => {
     selectDetectionEvidence.mockClear();
     const user = userEvent.setup();
     renderPanel(<PrioritizedFindingsPanel runId="run-1" showHotspotMap={false} />);
 
     await user.click(
-      screen.getByRole("button", { name: "Jump to evidence for finding 1" }),
+      screen.getByRole("button", { name: "Review on map for finding 1" }),
     );
 
     expect(selectDetectionEvidence).toHaveBeenCalledWith("e1");
-    expect(screen.getByText("Review drawer evidence-focused")).toBeInTheDocument();
-    expect(screen.getByText(/Selected finding obs-1/i)).toBeInTheDocument();
+    expect(screen.getByText(/Selected finding #1/i)).toBeInTheDocument();
   });
 });

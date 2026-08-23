@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { httpRequest } from "../../shared/api/httpClient";
+import { agricultureKeys } from "./workflows/queryKeys";
+import { invalidateAgricultureMutation } from "./workflows/invalidation";
 
 export type AgricultureAlert = {
   id: number;
@@ -18,7 +20,7 @@ type AlertPage = { items: AgricultureAlert[]; total: number };
 
 export function useAgricultureAlerts(status: "active" | "all" = "active") {
   return useQuery({
-    queryKey: ["agriculture", "alerts", status],
+    queryKey: agricultureKeys.alerts(status),
     queryFn: () => httpRequest<AlertPage>(`/api/alerts?status=${status}&limit=50`),
     refetchInterval: 15_000,
   });
@@ -30,7 +32,7 @@ export function useAgricultureAlertActions() {
     mutationFn: ({ id, action }: { id: number; action: "ack" | "resolve" }) =>
       httpRequest<AgricultureAlert>(`/api/alerts/${id}/${action}`, { method: "POST" }),
     onSuccess: () => {
-      void client.invalidateQueries({ queryKey: ["agriculture", "alerts"] });
+      invalidateAgricultureMutation(client, "ackAlert");
     },
   });
   return mutation;
@@ -40,6 +42,8 @@ export function useAssignAgricultureAlert() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: ({ id, assigned_to_user_id, due_at }: { id: number; assigned_to_user_id?: number | null; due_at?: string | null }) => httpRequest<AgricultureAlert>(`/api/alerts/${id}/assignment`, { method: "PUT", body: { assigned_to_user_id, due_at } }),
-    onSuccess: () => { void client.invalidateQueries({ queryKey: ["agriculture", "alerts"] }); },
+    onSuccess: () => {
+      invalidateAgricultureMutation(client, "assignAlert");
+    },
   });
 }

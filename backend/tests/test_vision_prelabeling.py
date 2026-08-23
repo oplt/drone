@@ -36,6 +36,56 @@ def test_proposal_provenance_is_persisted_explicitly() -> None:
     assert VisionPrelabelJob.__table__.columns["expected_revision"].nullable is False
 
 
+def test_build_yolo_dataset_skips_proposed_annotations(tmp_path):
+    from backend.modules.vision_models.service.dataset_service import build_yolo_dataset
+
+    image = SimpleNamespace(
+        id="img-1",
+        selected=True,
+        split="train",
+        width=100,
+        height=100,
+        storage_uri="file:///tmp/img.jpg",
+        storage_object=None,
+        annotations=[
+            SimpleNamespace(
+                class_id="class-1",
+                x1=10,
+                y1=10,
+                x2=20,
+                y2=20,
+                proposal_state="proposed",
+            ),
+            SimpleNamespace(
+                class_id="class-1",
+                x1=30,
+                y1=30,
+                x2=40,
+                y2=40,
+                proposal_state="accepted",
+            ),
+        ],
+    )
+    classes = [SimpleNamespace(id="class-1", class_index=0, name="weed")]
+    storage = SimpleNamespace(
+        resolve_registered=lambda **_kwargs: tmp_path / "img.jpg",
+        project_path=lambda *_args, **_kwargs: tmp_path,
+    )
+    (tmp_path / "img.jpg").write_bytes(b"fake")
+    config_path = build_yolo_dataset(
+        project_id="project-1",
+        dataset=SimpleNamespace(version=1),
+        images=[image],
+        classes=classes,
+        output_dir=tmp_path / "export",
+        storage=storage,
+    )
+    labels = (tmp_path / "export" / "labels" / "train" / "img-1.txt").read_text()
+    assert labels.count("\n") == 0
+    assert "0.35000000" in labels
+    assert config_path.exists()
+
+
 def test_prelabel_prediction_maps_project_classes_and_limits_results(monkeypatch) -> None:
     detections = [
         SimpleNamespace(

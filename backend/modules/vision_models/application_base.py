@@ -164,6 +164,8 @@ class VisionApplicationBase:
             status=version.status,
             classes=version.classes,
             metrics=version.metrics,
+            checksum=version.checksum,
+            reproducibility_fingerprint=version.metrics.get("reproducibility_fingerprint"),
             created_at=version.created_at,
         )
 

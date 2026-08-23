@@ -11,6 +11,7 @@ import { selectDetectionEvidence } from "../../video-analysis/evidenceSelection"
 import { useSearchParams } from "react-router-dom";
 import { useAgricultureObservationEvidence } from "../hooks";
 import { AgricultureEvidenceVideoPlayer } from "./AgricultureEvidenceVideoPlayer";
+import { AgricultureProvenanceCitation } from "./AgricultureProvenanceCitation";
 
 export function AgricultureEvidenceFrameCarousel({
   observationId,
@@ -127,6 +128,7 @@ function ObservationEvidenceCarousel({ observationId }: { observationId: string 
         Media {selected.media_id} · checksum {selected.checksum} · timestamp source{" "}
         {selected.timestamp_source ?? "image capture"}
       </Typography>
+      <AgricultureProvenanceCitation citation={evidence.data.finding_provenance} />
     </Stack>
   );
 }

@@ -287,7 +287,7 @@ class VisionTrainingService:
                 batch_size=run.batch_size,
                 requested_device=run.device,
                 class_names=[item.name for item in classes],
-                dataloader_workers=vision_settings.vision_training_dataloader_workers,
+                dataloader_workers=vision_settings.resolved_dataloader_workers(),
             )
             run.config = {
                 **(getattr(run, "config", None) or {}),

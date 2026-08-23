@@ -348,6 +348,50 @@
         "backend/tests/test_agriculture_foundation.py",
         "backend/tests/test_reliability_contracts.py"
       ]
+    },
+    {
+      "source": "backend/modules/agriculture/analysis_orchestration.py",
+      "phase": 6,
+      "tests": [
+        "backend/tests/test_p0_safe_vertical_slice.py",
+        "backend/tests/test_p2_agriculture_vertical_slice.py",
+        "backend/tests/test_agriculture_orchestration_contracts.py"
+      ]
+    },
+    {
+      "source": "frontend/src/modules/agriculture/components/AgricultureTemporalWorkspace.tsx",
+      "phase": 1,
+      "tests": [
+        "frontend/src/modules/agriculture/components/AgricultureTemporalWorkspace.test.tsx"
+      ]
+    },
+    {
+      "source": "frontend/src/modules/agriculture/components/AgriculturePlannerForm.tsx",
+      "phase": 1,
+      "tests": [
+        "frontend/src/modules/agriculture/components/AgriculturePlannerForm.test.tsx"
+      ]
+    },
+    {
+      "source": "frontend/src/modules/agriculture/components/AgricultureReviewWorkspace.tsx",
+      "phase": 1,
+      "tests": [
+        "frontend/src/modules/agriculture/components/AgricultureReviewWorkspace.test.tsx"
+      ]
+    },
+    {
+      "source": "frontend/src/modules/agriculture/components/LabelingWorkspacePage.tsx",
+      "phase": 1,
+      "tests": [
+        "frontend/src/modules/agriculture/components/LabelingWorkspacePage.test.tsx"
+      ]
+    },
+    {
+      "source": "frontend/src/modules/agriculture/components/PrioritizedFindingsPanel.tsx",
+      "phase": 1,
+      "tests": [
+        "frontend/src/modules/agriculture/components/PrioritizedFindingsPanel.test.tsx"
+      ]
     }
   ]
 }

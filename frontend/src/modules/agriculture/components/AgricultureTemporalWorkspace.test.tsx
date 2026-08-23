@@ -21,8 +21,8 @@ vi.mock("../hooks", () => ({
   useDuplicateAgriculturePlan: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-vi.mock("./AgricultureGeoJsonPreview", () => ({
-  AgricultureGeoJsonPreview: () => <div>geojson</div>,
+vi.mock("./AgricultureTemporalChangeMap", () => ({
+  AgricultureTemporalChangeMap: () => <div>change-map</div>,
 }));
 
 vi.mock("./FlightTimeline", () => ({

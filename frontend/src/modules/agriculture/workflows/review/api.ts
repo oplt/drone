@@ -6,6 +6,11 @@ import type {
   AgricultureObservationEvidence,
   AgricultureObservationFeedback,
 } from "../../types";
+import {
+  cacheObservationPage,
+  isOfflineTransportError,
+  readCachedObservationPage,
+} from "../phase11/offlineStore";
 
 export async function listAgricultureObservations(
   runId: string,
@@ -51,9 +56,17 @@ export async function listAgricultureObservationPage(
   if (filters?.bbox) query.set("bbox", filters.bbox.join(","));
   if (filters?.cursor) query.set("cursor", filters.cursor);
   if (filters?.limit) query.set("limit", String(filters.limit));
-  return httpRequest<AgricultureObservationPage>(
-    `/agriculture/analysis-runs/${encodeURIComponent(runId)}/observations${query.size ? `?${query}` : ""}`,
-  );
+  const path = `/agriculture/analysis-runs/${encodeURIComponent(runId)}/observations${query.size ? `?${query}` : ""}`;
+  try {
+    const page = await httpRequest<AgricultureObservationPage>(path);
+    cacheObservationPage(runId, page);
+    return page;
+  } catch (error) {
+    if (!isOfflineTransportError(error)) throw error;
+    const cached = readCachedObservationPage(runId);
+    if (cached) return cached;
+    throw error;
+  }
 }
 
 export async function reviewAgricultureObservation(

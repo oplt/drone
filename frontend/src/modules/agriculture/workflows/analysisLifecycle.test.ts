@@ -2,6 +2,8 @@ import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 import { agricultureKeys } from "./queryKeys";
 import {
+  AGRICULTURE_SSE_FALLBACK_POLL_MS,
+  agricultureAnalysisPollOptions,
   agricultureRunPollInterval,
   createAgricultureRunRefetchInterval,
   isAgricultureQualityTerminal,
@@ -68,5 +70,12 @@ describe("agriculture analysis lifecycle helpers", () => {
       status: "running",
     });
     expect(poll()).toBe(5000);
+
+    client.setQueryData(agricultureKeys.eventsConnection("run-1"), "open");
+    expect(poll()).toBe(AGRICULTURE_SSE_FALLBACK_POLL_MS);
+    expect(
+      agricultureAnalysisPollOptions(client, "run-1", 5000)
+        .refetchIntervalInBackground,
+    ).toBe(false);
   });
 });

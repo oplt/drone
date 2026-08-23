@@ -14,6 +14,27 @@ Compatibility aliases remain available (`/flights/{id}/compare`,
 `/flights/{id}/comparisons`, and `/fields/{id}/temporal-timeline`) while clients move
 to field-scoped comparisons and `/comparisons/{id}` resources.
 
+Phase 11 field evolution is available at `GET /agriculture/fields/{field_id}/evolution`.
+It rolls comparable repeat flights into weed-pressure, stand-gap, and anomaly series,
+cites capture/model provenance, and compares approved intervention zones against
+follow-up flights. Incompatible model/sensor/calibration pairs are listed as gaps and
+never presented as exact change. Outputs are candidate geospatial-temporal summaries,
+not agronomic diagnoses.
+
+Phase 11 also exposes crop/program solution packs (`GET /agriculture/solution-packs`,
+`PUT /agriculture/fields/{field_id}/solution-pack`), intervention-outcome learning
+(`GET`/`POST .../outcome-learning[/refresh]`, never auto-retrain), offline sync with
+explicit conflicts (`POST /agriculture/sync`), and governed closed-loop status plus
+digital-only execution (`GET .../closed-loop`, `POST /agriculture/closed-loop/actions/{id}/execute`).
+Closed-loop execute records authorization only; it never actuates drones or sprayers.
+
+Operational findings cite `finding_provenance.v1` from review evidence,
+report exports, temporal comparison uncertainty, ranked findings, and
+agent recommendation observation refs. Citations include source flight,
+media, timestamp/frame, geolocation, model version/checksum, inference
+profile, aggregation version, and reviewer decision. The citation is
+assembled on read and does not require a stored-schema migration.
+
 Request examples are published in the OpenAPI component schemas for telemetry,
 media, manifests, comparison, review and export payloads. Mission-start payloads reuse
 the documented `MissionCreateIn` schema.

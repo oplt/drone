@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Any, Iterable, Literal
 
+from backend.modules.agriculture.finding_provenance import assemble_finding_provenance
+
 RANKING_POLICY_VERSION = "finding_rank_v1"
 DEFAULT_FINDING_LIMIT = 25
 
@@ -228,6 +230,9 @@ def rank_findings(
                 "evidence_ids": list(getattr(observation, "evidence_ids", None) or []),
                 "model_version": getattr(observation, "model_version", None),
                 "provenance": getattr(observation, "provenance", None) or {},
+                "finding_provenance": assemble_finding_provenance(
+                    observation=observation
+                ),
                 "assigned_to_user_id": getattr(observation, "assigned_to_user_id", None),
                 "merged_into_id": getattr(observation, "merged_into_id", None),
                 "member_observation_ids": list(

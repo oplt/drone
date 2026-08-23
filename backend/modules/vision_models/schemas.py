@@ -312,7 +312,19 @@ class ModelVersionOut(BaseModel):
     status: str
     classes: list[str]
     metrics: dict[str, Any]
+    checksum: str | None = None
+    reproducibility_fingerprint: dict[str, Any] | None = None
     created_at: datetime
+
+
+class ModelVersionLineageOut(BaseModel):
+    model_version_id: str
+    model_id: str
+    status: str
+    version: int
+    reproducibility_fingerprint: dict[str, Any]
+    deployment_audit: list[dict[str, Any]]
+    evaluation_summary: dict[str, Any]
 
 
 class ReleaseActionRequest(BaseModel):

@@ -23,6 +23,9 @@ from backend.modules.agriculture.models import (
 )
 from backend.modules.agriculture.p5_models import AgricultureExportJob
 from backend.modules.agriculture.p5_service import agriculture_safety_service
+from backend.modules.agriculture.performance_metrics import (
+    observe_time_to_first_finding,
+)
 from backend.modules.agriculture.sensor_models import (
     AgricultureSensorReading,
     AgricultureSpectralBand,
@@ -80,6 +83,10 @@ async def coordinate_rgb_inference(
     run: AgricultureAnalysisRun,
     flight: AgricultureFlight,
 ) -> StageOperationResult:
+    force = bool((run.counters or {}).get("resubmit_video_jobs"))
+    await agriculture_analysis_orchestration.ensure_run_video_jobs(
+        db, run=run, flight=flight, force=force
+    )
     state, job_ids = await agriculture_analysis_orchestration.prerequisite_state(
         db, run=run, flight=flight
     )
@@ -158,6 +165,8 @@ async def aggregate_geospatial_results(
         )
         or 0
     )
+    if observation_count > 0:
+        observe_time_to_first_finding(run)
     return StageOperationResult(
         status="skipped" if processed.status == "blocked_quality" else "completed",
         output={

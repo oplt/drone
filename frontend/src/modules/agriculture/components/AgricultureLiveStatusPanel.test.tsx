@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { AgricultureLiveStatusPanel } from "./AgricultureLiveStatusPanel";
@@ -12,7 +13,8 @@ vi.mock("../hooks", () => ({
   useAgricultureAnalysisQuality: () => ({ data: { stages: [] } }),
   useAgricultureRuntimeEvents: () => ({ data: { events: [], gap_detected: false } }),
   useCreateAgricultureAnalysisRun: () => ({ mutateAsync: vi.fn(), isPending: false, error: null }),
-  useProcessAgricultureAnalysisRun: () => ({ mutateAsync: vi.fn(), isPending: false, error: null }),
+  useAgricultureProfile: () => ({ data: { metadata: {} } }),
+  useAgricultureSolutionPacks: () => ({ data: [] }),
 }));
 vi.mock("../../mission-runtime/hooks/useMissionRuntime", () => ({
   useMissionRuntime: () => ({
@@ -33,9 +35,11 @@ vi.mock("./AnalysisRunProgress", () => ({ AnalysisRunProgress: () => <div>Analys
 vi.mock("../../mission-runtime/components/MissionCommandPanel", () => ({ MissionCommandPanel: () => <div>Mission commands</div> }));
 
 describe("AgricultureLiveStatusPanel", () => {
-  it("keeps the flight surface focused on capture, quality, and analysis progress", () => {
+  it("keeps the flight surface focused on capture, quality, and analysis progress", async () => {
+    const user = userEvent.setup();
     render(<MemoryRouter><AgricultureLiveStatusPanel flightId="flight-1" active={false} /></MemoryRouter>);
     expect(screen.getByText("Capture quality")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Analysis" }));
     expect(screen.getByText("Analysis progress")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Review findings" })).toHaveAttribute("href", "/dashboard/agriculture/analysis/run-1");
     expect(screen.queryByText(/Actions, prescriptions and exports/i)).not.toBeInTheDocument();

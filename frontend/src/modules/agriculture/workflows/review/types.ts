@@ -54,6 +54,29 @@ export type AgricultureObservationFeedback = {
   created_at: string;
 };
 
+export type AgricultureFindingProvenance = {
+  version: string;
+  flight_id: string | null;
+  run_id: string | null;
+  media_id: string | null;
+  source_video_id: string | null;
+  timestamp_seconds: number | null;
+  frame_index: number | null;
+  geolocation: {
+    georef_status: string | null;
+    geometry: Record<string, unknown>;
+  };
+  model_version: string | null;
+  model_checksum: string | null;
+  inference_profile: Record<string, unknown>;
+  aggregation_version: string | null;
+  reviewer_decision: {
+    review_state: string | null;
+    review_label: string | null;
+    reviewed_at: string | null;
+  };
+};
+
 export type AgricultureObservationEvidence = {
   observation_id: string;
   evidence_ids: string[];
@@ -71,6 +94,7 @@ export type AgricultureObservationEvidence = {
   }>;
   geometry: Record<string, unknown>;
   georef_status: string;
+  finding_provenance?: AgricultureFindingProvenance;
 };
 
 export type AgricultureAnnotation = {

@@ -15,28 +15,8 @@
     "effective_lines": 290,
     "limit": 220
   },
-  "frontend/src/modules/agriculture/components/AgriculturePlannerForm.tsx": {
-    "effective_lines": 429,
-    "limit": 220
-  },
   "frontend/src/modules/agriculture/components/AgricultureProfileSection.tsx": {
     "effective_lines": 299,
-    "limit": 220
-  },
-  "frontend/src/modules/agriculture/components/AgricultureReviewWorkspace.tsx": {
-    "effective_lines": 401,
-    "limit": 220
-  },
-  "frontend/src/modules/agriculture/components/AgricultureTemporalWorkspace.tsx": {
-    "effective_lines": 642,
-    "limit": 220
-  },
-  "frontend/src/modules/agriculture/components/LabelingWorkspacePage.tsx": {
-    "effective_lines": 331,
-    "limit": 220
-  },
-  "frontend/src/modules/agriculture/components/PrioritizedFindingsPanel.tsx": {
-    "effective_lines": 316,
     "limit": 220
   },
   "frontend/src/modules/agriculture/views/AgricultureAnalysisPage.tsx": {

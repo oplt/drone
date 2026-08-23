@@ -18,6 +18,10 @@ def test_temporal_comparison_emits_states_and_keeps_rejected_out():
     changes = build_changes(current, previous, current_flight_id="f2", reference_flight_id="f1", field_id=1)
     assert {row["state"] for row in changes} >= {"expanding", "new"}
     assert all("rejected" not in row["evidence_ids"] for row in changes)
+    assert all(
+        row["uncertainty"]["finding_provenance"]["version"] == "finding_provenance.v1"
+        for row in changes
+    )
     summary = summarize_changes(changes)
     assert summary["new"] == 1
     assert summary["persistent"] == 1

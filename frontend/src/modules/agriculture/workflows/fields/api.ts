@@ -9,6 +9,7 @@ import type {
   AgriculturePreflightSnapshot,
   AgricultureFieldContext,
   AgricultureFieldZone,
+  FieldEvolution,
 } from "../../types";
 
 export async function getAgricultureFieldContext(fieldId: number): Promise<AgricultureFieldContext> {
@@ -122,5 +123,13 @@ export async function createAgricultureFieldComparison(
   return httpRequest<AgricultureComparison>(
     `/agriculture/fields/${fieldId}/comparisons`,
     { method: "POST", body: payload },
+  );
+}
+
+export async function getAgricultureFieldEvolution(
+  fieldId: number,
+): Promise<FieldEvolution> {
+  return httpRequest<FieldEvolution>(
+    `/agriculture/fields/${fieldId}/evolution`,
   );
 }

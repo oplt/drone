@@ -31,10 +31,6 @@
     "effective_lines": 263,
     "limit": 260
   },
-  "backend/modules/agriculture/analysis_orchestration.py": {
-    "effective_lines": 491,
-    "limit": 400
-  },
   "backend/modules/agriculture/models.py": {
     "effective_lines": 522,
     "limit": 250

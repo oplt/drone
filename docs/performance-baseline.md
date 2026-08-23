@@ -161,6 +161,7 @@ Useful series:
 
 - `media_pipeline_stage_duration_seconds{pipeline,stage}` — canonical bounded stage timings (video + agriculture)
 - `agriculture_run_duration_seconds`
+- `agriculture_time_to_first_finding_seconds`
 - `agriculture_inference_latency_seconds`
 - `agriculture_queue_age_seconds`
 - `agriculture_queue_depth`

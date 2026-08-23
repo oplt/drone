@@ -81,6 +81,240 @@
         "title": "AISettings",
         "type": "object"
       },
+      "ActionReviewIn": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "approve",
+              "reject"
+            ],
+            "title": "Decision",
+            "type": "string"
+          },
+          "payload_checksum": {
+            "maxLength": 64,
+            "minLength": 64,
+            "title": "Payload Checksum",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "decision",
+          "reason",
+          "payload_checksum"
+        ],
+        "title": "ActionReviewIn",
+        "type": "object"
+      },
+      "ActiveLearningCandidateOut": {
+        "properties": {
+          "accepted_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Dataset Id"
+          },
+          "accepted_image_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Image Id"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dismissal_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dismissal Reason"
+          },
+          "duplicate_count": {
+            "title": "Duplicate Count",
+            "type": "integer"
+          },
+          "evidence": {
+            "additionalProperties": true,
+            "title": "Evidence",
+            "type": "object"
+          },
+          "field_id": {
+            "title": "Field Id",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "observation_class": {
+            "title": "Observation Class",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ActiveLearningReason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "review_state": {
+            "enum": [
+              "pending",
+              "accepted",
+              "dismissed"
+            ],
+            "title": "Review State",
+            "type": "string"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          },
+          "source_evidence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Evidence Id"
+          },
+          "source_observation_id": {
+            "title": "Source Observation Id",
+            "type": "string"
+          },
+          "source_run_id": {
+            "title": "Source Run Id",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source_observation_id",
+          "source_evidence_id",
+          "source_run_id",
+          "model_version",
+          "observation_class",
+          "field_id",
+          "score",
+          "reasons",
+          "evidence",
+          "review_state",
+          "duplicate_count",
+          "dismissal_reason",
+          "accepted_dataset_id",
+          "accepted_image_id",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "ActiveLearningCandidateOut",
+        "type": "object"
+      },
+      "ActiveLearningCandidatePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ActiveLearningCandidateOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "offset",
+          "limit"
+        ],
+        "title": "ActiveLearningCandidatePage",
+        "type": "object"
+      },
+      "ActiveLearningReason": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "contribution": {
+            "title": "Contribution",
+            "type": "number"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "code",
+          "contribution",
+          "explanation"
+        ],
+        "title": "ActiveLearningReason",
+        "type": "object"
+      },
       "AgentOutputType": {
         "enum": [
           "incident_summary",
@@ -2378,6 +2612,46 @@
           "score"
         ],
         "title": "AgricultureQualityOut",
+        "type": "object"
+      },
+      "AgricultureRecommendationIn": {
+        "properties": {
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 64,
+            "minItems": 1,
+            "title": "Finding Ids",
+            "type": "array"
+          },
+          "rationale": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rationale"
+          },
+          "recommendation_kind": {
+            "default": "inspection_proposal",
+            "enum": [
+              "inspection_proposal",
+              "intervention_proposal",
+              "export_proposal"
+            ],
+            "title": "Recommendation Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "finding_ids"
+        ],
+        "title": "AgricultureRecommendationIn",
         "type": "object"
       },
       "AgricultureRuntimeCommandIn": {
@@ -4808,6 +5082,36 @@
         "title": "CandidateBatchReviewIn",
         "type": "object"
       },
+      "CandidateDismissRequest": {
+        "properties": {
+          "candidate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Candidate Ids",
+            "type": "array"
+          },
+          "confirm_bulk": {
+            "default": false,
+            "title": "Confirm Bulk",
+            "type": "boolean"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_ids",
+          "reason"
+        ],
+        "title": "CandidateDismissRequest",
+        "type": "object"
+      },
       "CandidateIn": {
         "properties": {
           "confidence": {
@@ -4851,6 +5155,97 @@
           "confidence"
         ],
         "title": "CandidateIn",
+        "type": "object"
+      },
+      "CandidateMaterializeOut": {
+        "properties": {
+          "added": {
+            "title": "Added",
+            "type": "integer"
+          },
+          "candidate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Candidate Ids",
+            "type": "array"
+          },
+          "dataset_id": {
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "dataset_version": {
+            "title": "Dataset Version",
+            "type": "integer"
+          },
+          "duplicates": {
+            "title": "Duplicates",
+            "type": "integer"
+          },
+          "labeling_url": {
+            "title": "Labeling Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "dataset_id",
+          "dataset_version",
+          "added",
+          "duplicates",
+          "candidate_ids",
+          "labeling_url"
+        ],
+        "title": "CandidateMaterializeOut",
+        "type": "object"
+      },
+      "CandidateMaterializeRequest": {
+        "properties": {
+          "candidate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Candidate Ids",
+            "type": "array"
+          },
+          "clone_from_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clone From Dataset Id"
+          },
+          "confirm_bulk": {
+            "default": false,
+            "title": "Confirm Bulk",
+            "type": "boolean"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          },
+          "target_project_id": {
+            "title": "Target Project Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_ids",
+          "target_project_id"
+        ],
+        "title": "CandidateMaterializeRequest",
         "type": "object"
       },
       "CandidatePromoteIn": {
@@ -5204,6 +5599,34 @@
         "title": "CheckStatus",
         "type": "string"
       },
+      "ClosedLoopExecuteOut": {
+        "properties": {
+          "execution_result": {
+            "additionalProperties": true,
+            "title": "Execution Result",
+            "type": "object"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "physical_actuation": {
+            "default": false,
+            "title": "Physical Actuation",
+            "type": "boolean"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state"
+        ],
+        "title": "ClosedLoopExecuteOut",
+        "type": "object"
+      },
       "ComparableFlightOut": {
         "properties": {
           "alignment": {
@@ -5423,6 +5846,290 @@
           }
         },
         "title": "ComplianceUpsert",
+        "type": "object"
+      },
+      "ComputeOverviewOut": {
+        "properties": {
+          "active_leases": {
+            "title": "Active Leases",
+            "type": "integer"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "queue_by_workload": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Queue By Workload",
+            "type": "object"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/GpuResourceOut"
+            },
+            "title": "Resources",
+            "type": "array"
+          },
+          "total_organizations": {
+            "title": "Total Organizations",
+            "type": "integer"
+          },
+          "usage": {
+            "items": {
+              "$ref": "#/components/schemas/ComputeUsageOut"
+            },
+            "title": "Usage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "resources",
+          "usage",
+          "queue_by_workload",
+          "active_leases",
+          "page",
+          "page_size",
+          "total_organizations"
+        ],
+        "title": "ComputeOverviewOut",
+        "type": "object"
+      },
+      "ComputeQuotaIn": {
+        "properties": {
+          "api_requests_per_minute": {
+            "minimum": 1.0,
+            "title": "Api Requests Per Minute",
+            "type": "integer"
+          },
+          "concurrent_analyses": {
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Concurrent Analyses",
+            "type": "integer"
+          },
+          "concurrent_training_jobs": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Concurrent Training Jobs",
+            "type": "integer"
+          },
+          "export_volume_per_month": {
+            "minimum": 1.0,
+            "title": "Export Volume Per Month",
+            "type": "integer"
+          },
+          "gpu_minutes_per_day": {
+            "minimum": 1.0,
+            "title": "Gpu Minutes Per Day",
+            "type": "integer"
+          },
+          "gpu_minutes_per_month": {
+            "minimum": 1.0,
+            "title": "Gpu Minutes Per Month",
+            "type": "integer"
+          },
+          "scheduling_weight": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "Scheduling Weight",
+            "type": "number"
+          },
+          "storage_bytes": {
+            "minimum": 1.0,
+            "title": "Storage Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "concurrent_analyses",
+          "concurrent_training_jobs",
+          "gpu_minutes_per_day",
+          "gpu_minutes_per_month",
+          "storage_bytes",
+          "export_volume_per_month",
+          "api_requests_per_minute",
+          "scheduling_weight"
+        ],
+        "title": "ComputeQuotaIn",
+        "type": "object"
+      },
+      "ComputeQuotaOut": {
+        "properties": {
+          "api_requests_per_minute": {
+            "minimum": 1.0,
+            "title": "Api Requests Per Minute",
+            "type": "integer"
+          },
+          "concurrent_analyses": {
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Concurrent Analyses",
+            "type": "integer"
+          },
+          "concurrent_training_jobs": {
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Concurrent Training Jobs",
+            "type": "integer"
+          },
+          "export_volume_per_month": {
+            "minimum": 1.0,
+            "title": "Export Volume Per Month",
+            "type": "integer"
+          },
+          "gpu_minutes_per_day": {
+            "minimum": 1.0,
+            "title": "Gpu Minutes Per Day",
+            "type": "integer"
+          },
+          "gpu_minutes_per_month": {
+            "minimum": 1.0,
+            "title": "Gpu Minutes Per Month",
+            "type": "integer"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": "integer"
+          },
+          "scheduling_weight": {
+            "exclusiveMinimum": 0.0,
+            "maximum": 100.0,
+            "title": "Scheduling Weight",
+            "type": "number"
+          },
+          "source": {
+            "enum": [
+              "default",
+              "organization"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "storage_bytes": {
+            "minimum": 1.0,
+            "title": "Storage Bytes",
+            "type": "integer"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "concurrent_analyses",
+          "concurrent_training_jobs",
+          "gpu_minutes_per_day",
+          "gpu_minutes_per_month",
+          "storage_bytes",
+          "export_volume_per_month",
+          "api_requests_per_minute",
+          "scheduling_weight",
+          "org_id",
+          "source"
+        ],
+        "title": "ComputeQuotaOut",
+        "type": "object"
+      },
+      "ComputeUsageOut": {
+        "properties": {
+          "active_analyses": {
+            "title": "Active Analyses",
+            "type": "integer"
+          },
+          "active_training_jobs": {
+            "title": "Active Training Jobs",
+            "type": "integer"
+          },
+          "analyses_this_month": {
+            "title": "Analyses This Month",
+            "type": "integer"
+          },
+          "api_requests_this_minute": {
+            "title": "Api Requests This Minute",
+            "type": "integer"
+          },
+          "api_requests_this_month": {
+            "title": "Api Requests This Month",
+            "type": "integer"
+          },
+          "exports_this_month": {
+            "title": "Exports This Month",
+            "type": "integer"
+          },
+          "gpu_minutes_this_month": {
+            "title": "Gpu Minutes This Month",
+            "type": "number"
+          },
+          "gpu_minutes_today": {
+            "title": "Gpu Minutes Today",
+            "type": "number"
+          },
+          "media_processed_this_month": {
+            "title": "Media Processed This Month",
+            "type": "integer"
+          },
+          "org_id": {
+            "title": "Org Id",
+            "type": "integer"
+          },
+          "organization_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organization Name"
+          },
+          "queued_requests": {
+            "title": "Queued Requests",
+            "type": "integer"
+          },
+          "quota": {
+            "$ref": "#/components/schemas/ComputeQuotaOut"
+          },
+          "storage_bytes": {
+            "title": "Storage Bytes",
+            "type": "integer"
+          },
+          "training_minutes_this_month": {
+            "title": "Training Minutes This Month",
+            "type": "number"
+          }
+        },
+        "required": [
+          "org_id",
+          "active_analyses",
+          "active_training_jobs",
+          "analyses_this_month",
+          "media_processed_this_month",
+          "gpu_minutes_today",
+          "gpu_minutes_this_month",
+          "training_minutes_this_month",
+          "storage_bytes",
+          "exports_this_month",
+          "api_requests_this_minute",
+          "api_requests_this_month",
+          "queued_requests",
+          "quota"
+        ],
+        "title": "ComputeUsageOut",
         "type": "object"
       },
       "ConfidenceDistribution": {
@@ -6849,6 +7556,72 @@
         "title": "DeviceReadinessUpdate",
         "type": "object"
       },
+      "DomainRecommendationCreateIn": {
+        "properties": {
+          "action_kind": {
+            "maxLength": 96,
+            "minLength": 1,
+            "title": "Action Kind",
+            "type": "string"
+          },
+          "domain": {
+            "enum": [
+              "property_patrol",
+              "warehouse"
+            ],
+            "title": "Domain",
+            "type": "string"
+          },
+          "recommendation": {
+            "additionalProperties": true,
+            "title": "Recommendation",
+            "type": "object"
+          },
+          "risk_level": {
+            "default": "medium",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Risk Level",
+            "type": "string"
+          },
+          "subject_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Subject Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "subject_id",
+          "recommendation",
+          "action_kind"
+        ],
+        "title": "DomainRecommendationCreateIn",
+        "type": "object"
+      },
+      "DriftBucket": {
+        "properties": {
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "count"
+        ],
+        "title": "DriftBucket",
+        "type": "object"
+      },
       "DriftMonitorIn": {
         "properties": {
           "baseline": {
@@ -6895,6 +7668,127 @@
           "baseline"
         ],
         "title": "DriftMonitorIn",
+        "type": "object"
+      },
+      "EvaluationDatasetCreateIn": {
+        "properties": {
+          "candidate_profile_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Profile Id"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "name": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "production_profile_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Production Profile Id"
+          },
+          "version": {
+            "default": 1,
+            "minimum": 1.0,
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "EvaluationDatasetCreateIn",
+        "type": "object"
+      },
+      "EvaluationItemCreateIn": {
+        "properties": {
+          "agent_run_id": {
+            "title": "Agent Run Id",
+            "type": "integer"
+          },
+          "variant": {
+            "enum": [
+              "production",
+              "candidate"
+            ],
+            "title": "Variant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "agent_run_id",
+          "variant"
+        ],
+        "title": "EvaluationItemCreateIn",
+        "type": "object"
+      },
+      "EvaluationReviewIn": {
+        "properties": {
+          "correction": {
+            "additionalProperties": true,
+            "title": "Correction",
+            "type": "object"
+          },
+          "execution_result": {
+            "additionalProperties": true,
+            "title": "Execution Result",
+            "type": "object"
+          },
+          "human_score": {
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Human Score",
+            "type": "number"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "policy_violation": {
+            "default": false,
+            "title": "Policy Violation",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "human_score"
+        ],
+        "title": "EvaluationReviewIn",
         "type": "object"
       },
       "EvidenceRef": {
@@ -7010,6 +7904,141 @@
           "resolved_at"
         ],
         "title": "EvidenceResolverOut",
+        "type": "object"
+      },
+      "EvolutionFamilyOut": {
+        "properties": {
+          "confidence": {
+            "default": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "family": {
+            "title": "Family",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "last_pair_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Pair Status"
+          },
+          "narrative": {
+            "title": "Narrative",
+            "type": "string"
+          },
+          "net_area_delta_m2": {
+            "default": 0.0,
+            "title": "Net Area Delta M2",
+            "type": "number"
+          },
+          "net_area_delta_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Area Delta Pct"
+          },
+          "observation_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Observation Types",
+            "type": "array"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/EvolutionPointOut"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "uncertainty": {
+            "additionalProperties": true,
+            "title": "Uncertainty",
+            "type": "object"
+          }
+        },
+        "required": [
+          "family",
+          "label",
+          "state",
+          "narrative"
+        ],
+        "title": "EvolutionFamilyOut",
+        "type": "object"
+      },
+      "EvolutionPointOut": {
+        "properties": {
+          "area_m2": {
+            "title": "Area M2",
+            "type": "number"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "flight_id": {
+            "title": "Flight Id",
+            "type": "string"
+          },
+          "model_versions": {
+            "additionalProperties": true,
+            "title": "Model Versions",
+            "type": "object"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          }
+        },
+        "required": [
+          "flight_id",
+          "area_m2",
+          "count"
+        ],
+        "title": "EvolutionPointOut",
         "type": "object"
       },
       "ExportIn": {
@@ -7470,6 +8499,113 @@
           "coordinates"
         ],
         "title": "FieldCreateGeoJSON",
+        "type": "object"
+      },
+      "FieldEvolutionGapOut": {
+        "properties": {
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Blockers",
+            "type": "array"
+          },
+          "current_flight_id": {
+            "title": "Current Flight Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "reference_flight_id": {
+            "title": "Reference Flight Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "current_flight_id",
+          "reference_flight_id",
+          "status"
+        ],
+        "title": "FieldEvolutionGapOut",
+        "type": "object"
+      },
+      "FieldEvolutionOut": {
+        "properties": {
+          "comparable_flight_count": {
+            "default": 0,
+            "title": "Comparable Flight Count",
+            "type": "integer"
+          },
+          "crop_context": {
+            "additionalProperties": true,
+            "title": "Crop Context",
+            "type": "object"
+          },
+          "families": {
+            "items": {
+              "$ref": "#/components/schemas/EvolutionFamilyOut"
+            },
+            "title": "Families",
+            "type": "array"
+          },
+          "field_id": {
+            "title": "Field Id",
+            "type": "integer"
+          },
+          "gaps": {
+            "items": {
+              "$ref": "#/components/schemas/FieldEvolutionGapOut"
+            },
+            "title": "Gaps",
+            "type": "array"
+          },
+          "intervention_outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/InterventionOutcomeOut"
+            },
+            "title": "Intervention Outcomes",
+            "type": "array"
+          },
+          "methodology_version": {
+            "title": "Methodology Version",
+            "type": "string"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "uncertainty": {
+            "additionalProperties": true,
+            "title": "Uncertainty",
+            "type": "object"
+          }
+        },
+        "required": [
+          "field_id",
+          "methodology_version"
+        ],
+        "title": "FieldEvolutionOut",
         "type": "object"
       },
       "FieldModelVersionOut": {
@@ -8858,6 +9994,316 @@
           }
         },
         "title": "GeofenceUpdate",
+        "type": "object"
+      },
+      "GovernedActionOut": {
+        "properties": {
+          "action_kind": {
+            "title": "Action Kind",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "evidence_refs": {
+            "items": {},
+            "title": "Evidence Refs",
+            "type": "array"
+          },
+          "execution_result": {
+            "additionalProperties": true,
+            "title": "Execution Result",
+            "type": "object"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "observation_refs": {
+            "items": {},
+            "title": "Observation Refs",
+            "type": "array"
+          },
+          "operational_rule": {
+            "additionalProperties": true,
+            "title": "Operational Rule",
+            "type": "object"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "payload_checksum": {
+            "title": "Payload Checksum",
+            "type": "string"
+          },
+          "recommendation": {
+            "additionalProperties": true,
+            "title": "Recommendation",
+            "type": "object"
+          },
+          "requires_approval": {
+            "title": "Requires Approval",
+            "type": "boolean"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "reviewed_by_user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewed By User Id"
+          },
+          "risk_level": {
+            "title": "Risk Level",
+            "type": "string"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          },
+          "subject_id": {
+            "title": "Subject Id",
+            "type": "string"
+          },
+          "subject_type": {
+            "title": "Subject Type",
+            "type": "string"
+          },
+          "uncertainty": {
+            "additionalProperties": true,
+            "title": "Uncertainty",
+            "type": "object"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "domain",
+          "subject_type",
+          "subject_id",
+          "action_kind",
+          "state",
+          "recommendation",
+          "observation_refs",
+          "evidence_refs",
+          "model_version",
+          "uncertainty",
+          "operational_rule",
+          "risk_level",
+          "requires_approval",
+          "payload_checksum",
+          "reviewed_by_user_id",
+          "review_reason",
+          "execution_result",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "GovernedActionOut",
+        "type": "object"
+      },
+      "GpuHeartbeatIn": {
+        "properties": {
+          "capabilities": {
+            "additionalProperties": true,
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "device_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Device Id",
+            "type": "string"
+          },
+          "node_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Node Name",
+            "type": "string"
+          },
+          "total_memory_mb": {
+            "exclusiveMinimum": 0.0,
+            "title": "Total Memory Mb",
+            "type": "integer"
+          },
+          "worker_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Worker Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "device_id",
+          "node_name",
+          "worker_name",
+          "total_memory_mb"
+        ],
+        "title": "GpuHeartbeatIn",
+        "type": "object"
+      },
+      "GpuResourceOut": {
+        "properties": {
+          "active_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Job Id"
+          },
+          "active_org_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Org Id"
+          },
+          "active_workload_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Workload Type"
+          },
+          "capabilities": {
+            "additionalProperties": true,
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "device_id": {
+            "title": "Device Id",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "last_seen_at": {
+            "format": "date-time",
+            "title": "Last Seen At",
+            "type": "string"
+          },
+          "lease_expires_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Expires At"
+          },
+          "node_name": {
+            "title": "Node Name",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total_memory_mb": {
+            "title": "Total Memory Mb",
+            "type": "integer"
+          },
+          "worker_name": {
+            "title": "Worker Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "device_id",
+          "node_name",
+          "worker_name",
+          "total_memory_mb",
+          "capabilities",
+          "status",
+          "last_seen_at"
+        ],
+        "title": "GpuResourceOut",
+        "type": "object"
+      },
+      "GpuStatusIn": {
+        "properties": {
+          "status": {
+            "enum": [
+              "online",
+              "draining",
+              "offline"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "GpuStatusIn",
         "type": "object"
       },
       "GridMissionParams": {
@@ -10875,6 +12321,115 @@
           }
         },
         "title": "InspectionRouteUpdateIn",
+        "type": "object"
+      },
+      "InterventionOutcomeOut": {
+        "properties": {
+          "after_area_m2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After Area M2"
+          },
+          "approved_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved At"
+          },
+          "before_area_m2": {
+            "default": 0.0,
+            "title": "Before Area M2",
+            "type": "number"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "confidence": {
+            "default": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "delta_area_m2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Area M2"
+          },
+          "family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family"
+          },
+          "follow_up_flight_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up Flight Id"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "source_flight_id": {
+            "title": "Source Flight Id",
+            "type": "string"
+          },
+          "uncertainty": {
+            "additionalProperties": true,
+            "title": "Uncertainty",
+            "type": "object"
+          },
+          "zone_id": {
+            "title": "Zone Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zone_id",
+          "name",
+          "category",
+          "source_flight_id",
+          "outcome"
+        ],
+        "title": "InterventionOutcomeOut",
         "type": "object"
       },
       "InterventionZoneApprovalIn": {
@@ -14971,6 +16526,112 @@
         "title": "MissionValidateIn",
         "type": "object"
       },
+      "ModelDriftFeedbackOut": {
+        "properties": {
+          "active_learning_candidate_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Learning Candidate Rate"
+          },
+          "class_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/DriftBucket"
+            },
+            "title": "Class Distribution",
+            "type": "array"
+          },
+          "confidence_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/DriftBucket"
+            },
+            "title": "Confidence Distribution",
+            "type": "array"
+          },
+          "confirmation_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confirmation Rate"
+          },
+          "crop_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/DriftBucket"
+            },
+            "title": "Crop Distribution",
+            "type": "array"
+          },
+          "environment_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/DriftBucket"
+            },
+            "title": "Environment Distribution",
+            "type": "array"
+          },
+          "field_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/DriftBucket"
+            },
+            "title": "Field Distribution",
+            "type": "array"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "observation_count": {
+            "title": "Observation Count",
+            "type": "integer"
+          },
+          "rejection_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejection Rate"
+          },
+          "relabel_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relabel Rate"
+          }
+        },
+        "required": [
+          "model_version",
+          "observation_count",
+          "confirmation_rate",
+          "rejection_rate",
+          "relabel_rate",
+          "active_learning_candidate_rate",
+          "confidence_distribution",
+          "class_distribution",
+          "field_distribution",
+          "crop_distribution",
+          "environment_distribution"
+        ],
+        "title": "ModelDriftFeedbackOut",
+        "type": "object"
+      },
       "ModelEvaluationOut": {
         "properties": {
           "artifacts": {
@@ -15948,6 +17609,107 @@
           "updated_at"
         ],
         "title": "OperationalAlertOut",
+        "type": "object"
+      },
+      "OperationalAuditOut": {
+        "properties": {
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "actor_user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor User Id"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "title": "Metadata",
+            "type": "object"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "title": "Occurred At",
+            "type": "string"
+          },
+          "org_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Org Id"
+          },
+          "outcome": {
+            "title": "Outcome",
+            "type": "string"
+          },
+          "resource_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resource Id"
+          },
+          "resource_type": {
+            "title": "Resource Type",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "org_id",
+          "actor_user_id",
+          "action",
+          "resource_type",
+          "resource_id",
+          "outcome",
+          "source",
+          "occurred_at"
+        ],
+        "title": "OperationalAuditOut",
+        "type": "object"
+      },
+      "OperationalAuditSearchOut": {
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/OperationalAuditOut"
+            },
+            "title": "Events",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "events",
+          "limit"
+        ],
+        "title": "OperationalAuditSearchOut",
         "type": "object"
       },
       "PageMeta": {
@@ -19985,6 +21747,125 @@
         "title": "PreflightSettings",
         "type": "object"
       },
+      "PrelabelJobOut": {
+        "properties": {
+          "confidence_threshold": {
+            "title": "Confidence Threshold",
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "expected_revision": {
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "image_id": {
+            "title": "Image Id",
+            "type": "string"
+          },
+          "max_proposals": {
+            "title": "Max Proposals",
+            "type": "integer"
+          },
+          "model_version_id": {
+            "title": "Model Version Id",
+            "type": "string"
+          },
+          "proposal_count": {
+            "title": "Proposal Count",
+            "type": "integer"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "image_id",
+          "model_version_id",
+          "status",
+          "expected_revision",
+          "confidence_threshold",
+          "max_proposals",
+          "proposal_count",
+          "error",
+          "created_at",
+          "started_at",
+          "finished_at"
+        ],
+        "title": "PrelabelJobOut",
+        "type": "object"
+      },
+      "PrelabelRequest": {
+        "properties": {
+          "confidence_threshold": {
+            "default": 0.35,
+            "maximum": 0.99,
+            "minimum": 0.05,
+            "title": "Confidence Threshold",
+            "type": "number"
+          },
+          "max_proposals": {
+            "default": 200,
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Max Proposals",
+            "type": "integer"
+          },
+          "model_version_id": {
+            "title": "Model Version Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_version_id"
+        ],
+        "title": "PrelabelRequest",
+        "type": "object"
+      },
       "PrescriptionIn": {
         "properties": {
           "minimum_confidence": {
@@ -21716,6 +23597,118 @@
         "title": "ReleaseActionRequest",
         "type": "object"
       },
+      "ReleaseGateCheck": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "passed": {
+            "title": "Passed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "passed",
+          "explanation"
+        ],
+        "title": "ReleaseGateCheck",
+        "type": "object"
+      },
+      "ReleaseGateOut": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/ReleaseGateCheck"
+            },
+            "title": "Checks",
+            "type": "array"
+          },
+          "eligible": {
+            "title": "Eligible",
+            "type": "boolean"
+          },
+          "failed_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failed Reasons",
+            "type": "array"
+          },
+          "model_version_id": {
+            "title": "Model Version Id",
+            "type": "string"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "production_model_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Production Model Version Id"
+          },
+          "reviewer": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reviewer"
+          }
+        },
+        "required": [
+          "model_version_id",
+          "eligible",
+          "policy_version",
+          "checks",
+          "failed_reasons",
+          "reviewer",
+          "production_model_version_id"
+        ],
+        "title": "ReleaseGateOut",
+        "type": "object"
+      },
+      "ReleaseReviewRequest": {
+        "properties": {
+          "approved": {
+            "title": "Approved",
+            "type": "boolean"
+          },
+          "leakage_reviewed": {
+            "title": "Leakage Reviewed",
+            "type": "boolean"
+          },
+          "note": {
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "approved",
+          "leakage_reviewed",
+          "note"
+        ],
+        "title": "ReleaseReviewRequest",
+        "type": "object"
+      },
       "ReportSnapshotIn": {
         "properties": {
           "comparison_id": {
@@ -22271,6 +24264,34 @@
           "floor_plane"
         ],
         "title": "ScanOdomAlignIn",
+        "type": "object"
+      },
+      "ScoreRunOut": {
+        "properties": {
+          "created": {
+            "title": "Created",
+            "type": "integer"
+          },
+          "scored": {
+            "title": "Scored",
+            "type": "integer"
+          },
+          "source_run_id": {
+            "title": "Source Run Id",
+            "type": "string"
+          },
+          "updated": {
+            "title": "Updated",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "source_run_id",
+          "scored",
+          "created",
+          "updated"
+        ],
+        "title": "ScoreRunOut",
         "type": "object"
       },
       "SegmentationExperimentDatasetIn": {
@@ -23019,6 +25040,24 @@
         "title": "SignUpIn",
         "type": "object"
       },
+      "SolutionPackAssignIn": {
+        "properties": {
+          "pack_id": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack Id"
+          }
+        },
+        "title": "SolutionPackAssignIn",
+        "type": "object"
+      },
       "SpectralBandIn": {
         "properties": {
           "alignment_status": {
@@ -23239,6 +25278,146 @@
           "trigger"
         ],
         "title": "StateTransitionOut",
+        "type": "object"
+      },
+      "SyncConflictOut": {
+        "properties": {
+          "client_expected": {
+            "additionalProperties": true,
+            "title": "Client Expected",
+            "type": "object"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "op_id": {
+            "title": "Op Id",
+            "type": "string"
+          },
+          "reason": {
+            "title": "Reason",
+            "type": "string"
+          },
+          "server_state": {
+            "additionalProperties": true,
+            "title": "Server State",
+            "type": "object"
+          },
+          "target_id": {
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "op_id",
+          "kind",
+          "target_id",
+          "reason"
+        ],
+        "title": "SyncConflictOut",
+        "type": "object"
+      },
+      "SyncIn": {
+        "properties": {
+          "ops": {
+            "items": {
+              "$ref": "#/components/schemas/SyncOpIn"
+            },
+            "maxItems": 100,
+            "title": "Ops",
+            "type": "array"
+          }
+        },
+        "title": "SyncIn",
+        "type": "object"
+      },
+      "SyncOpIn": {
+        "properties": {
+          "expected_review_state": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Review State"
+          },
+          "expected_revision": {
+            "anyOf": [
+              {
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Revision"
+          },
+          "id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "observation_review",
+              "zone_approval",
+              "zone_update"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "title": "Payload",
+            "type": "object"
+          },
+          "target_id": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Target Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "target_id"
+        ],
+        "title": "SyncOpIn",
+        "type": "object"
+      },
+      "SyncOut": {
+        "properties": {
+          "applied": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Applied",
+            "type": "array"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/SyncConflictOut"
+            },
+            "title": "Conflicts",
+            "type": "array"
+          },
+          "ignored": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Ignored",
+            "type": "array"
+          }
+        },
+        "title": "SyncOut",
         "type": "object"
       },
       "TelemetryBatchIn": {
@@ -23704,6 +25883,346 @@
           }
         },
         "title": "TemporalCompareIn",
+        "type": "object"
+      },
+      "ToolCallCreateIn": {
+        "properties": {
+          "agent_run_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Run Id"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "risk_level": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Level"
+          },
+          "tool_name": {
+            "maxLength": 96,
+            "minLength": 1,
+            "title": "Tool Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool_name"
+        ],
+        "title": "ToolCallCreateIn",
+        "type": "object"
+      },
+      "ToolCallOut": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/GovernedActionOut"
+          },
+          "agent_run_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Run Id"
+          },
+          "arguments": {
+            "additionalProperties": true,
+            "title": "Arguments",
+            "type": "object"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "output": {
+            "additionalProperties": true,
+            "title": "Output",
+            "type": "object"
+          },
+          "policy_mode": {
+            "title": "Policy Mode",
+            "type": "string"
+          },
+          "policy_reason": {
+            "title": "Policy Reason",
+            "type": "string"
+          },
+          "risk_level": {
+            "title": "Risk Level",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tool_name": {
+            "title": "Tool Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "action",
+          "agent_run_id",
+          "tool_name",
+          "arguments",
+          "policy_mode",
+          "policy_reason",
+          "risk_level",
+          "status",
+          "output",
+          "error"
+        ],
+        "title": "ToolCallOut",
+        "type": "object"
+      },
+      "ToolExecutionIn": {
+        "properties": {
+          "idempotency_key": {
+            "maxLength": 160,
+            "minLength": 8,
+            "title": "Idempotency Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idempotency_key"
+        ],
+        "title": "ToolExecutionIn",
+        "type": "object"
+      },
+      "ToolResultIn": {
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "maxLength": 4000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "result": {
+            "additionalProperties": true,
+            "title": "Result",
+            "type": "object"
+          },
+          "status": {
+            "enum": [
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "ToolResultIn",
+        "type": "object"
+      },
+      "TrainingEpochMetricOut": {
+        "properties": {
+          "attempt": {
+            "title": "Attempt",
+            "type": "integer"
+          },
+          "epoch": {
+            "title": "Epoch",
+            "type": "integer"
+          },
+          "epoch_duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epoch Duration Seconds"
+          },
+          "gpu_memory_mb": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Memory Mb"
+          },
+          "gpu_utilization": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Utilization"
+          },
+          "learning_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Learning Rate"
+          },
+          "map50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map50"
+          },
+          "map50_95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Map50 95"
+          },
+          "precision": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Precision"
+          },
+          "recall": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recall"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "train_loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Train Loss"
+          },
+          "val_loss": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Val Loss"
+          }
+        },
+        "required": [
+          "attempt",
+          "epoch",
+          "train_loss",
+          "val_loss",
+          "precision",
+          "recall",
+          "map50",
+          "map50_95",
+          "epoch_duration_seconds",
+          "learning_rate",
+          "gpu_utilization",
+          "gpu_memory_mb",
+          "recorded_at"
+        ],
+        "title": "TrainingEpochMetricOut",
+        "type": "object"
+      },
+      "TrainingMetricSeriesOut": {
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/TrainingEpochMetricOut"
+            },
+            "title": "Series",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "series"
+        ],
+        "title": "TrainingMetricSeriesOut",
         "type": "object"
       },
       "TrainingRunCreate": {
@@ -32013,6 +34532,51 @@
             "title": "Id",
             "type": "string"
           },
+          "proposal_generated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Generated At"
+          },
+          "proposal_model_checksum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Model Checksum"
+          },
+          "proposal_model_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Model Version Id"
+          },
+          "proposal_state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal State"
+          },
           "source": {
             "title": "Source",
             "type": "string"
@@ -35747,8 +38311,8 @@
             "name": "page_size",
             "required": false,
             "schema": {
-              "default": 10000,
-              "maximum": 10000,
+              "default": 5000,
+              "maximum": 5000,
               "minimum": 1,
               "title": "Page Size",
               "type": "integer"
@@ -36462,6 +39026,80 @@
           }
         },
         "summary": "Register Calibration",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/closed-loop/actions/{action_id}/execute": {
+      "post": {
+        "operationId": "execute_closed_loop_agriculture_closed_loop_actions__action_id__execute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "action_id",
+            "required": true,
+            "schema": {
+              "title": "Action Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClosedLoopExecuteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute Closed Loop",
         "tags": [
           "agriculture"
         ]
@@ -37612,6 +40250,82 @@
         ]
       }
     },
+    "/agriculture/fields/{field_id}/closed-loop": {
+      "get": {
+        "operationId": "get_closed_loop_agriculture_fields__field_id__closed_loop_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "field_id",
+            "required": true,
+            "schema": {
+              "title": "Field Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Closed Loop Agriculture Fields  Field Id  Closed Loop Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Closed Loop",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
     "/agriculture/fields/{field_id}/comparisons": {
       "post": {
         "operationId": "create_field_comparison_agriculture_fields__field_id__comparisons_post",
@@ -37691,6 +40405,92 @@
           }
         },
         "summary": "Create Field Comparison",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/fields/{field_id}/evolution": {
+      "get": {
+        "operationId": "get_field_evolution_agriculture_fields__field_id__evolution_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "field_id",
+            "required": true,
+            "schema": {
+              "title": "Field Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_quality_score",
+            "required": false,
+            "schema": {
+              "default": 0.6,
+              "maximum": 1,
+              "minimum": 0,
+              "title": "Min Quality Score",
+              "type": "number"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldEvolutionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Field Evolution",
         "tags": [
           "agriculture"
         ]
@@ -37946,6 +40746,158 @@
         ]
       }
     },
+    "/agriculture/fields/{field_id}/outcome-learning": {
+      "get": {
+        "operationId": "get_outcome_learning_agriculture_fields__field_id__outcome_learning_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "field_id",
+            "required": true,
+            "schema": {
+              "title": "Field Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Get Outcome Learning Agriculture Fields  Field Id  Outcome Learning Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Outcome Learning",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/fields/{field_id}/outcome-learning/refresh": {
+      "post": {
+        "operationId": "refresh_outcome_learning_agriculture_fields__field_id__outcome_learning_refresh_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "field_id",
+            "required": true,
+            "schema": {
+              "title": "Field Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Refresh Outcome Learning Agriculture Fields  Field Id  Outcome Learning Refresh Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refresh Outcome Learning",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
     "/agriculture/fields/{field_id}/plans": {
       "get": {
         "operationId": "list_field_plans_agriculture_fields__field_id__plans_get",
@@ -38187,6 +41139,92 @@
           }
         },
         "summary": "Patch Field Profile",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/fields/{field_id}/solution-pack": {
+      "put": {
+        "operationId": "assign_solution_pack_agriculture_fields__field_id__solution_pack_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "field_id",
+            "required": true,
+            "schema": {
+              "title": "Field Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolutionPackAssignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Assign Solution Pack Agriculture Fields  Field Id  Solution Pack Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assign Solution Pack",
         "tags": [
           "agriculture"
         ]
@@ -45122,6 +48160,81 @@
         ]
       }
     },
+    "/agriculture/recommendations": {
+      "post": {
+        "operationId": "create_verified_recommendation_agriculture_recommendations_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgricultureRecommendationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GovernedActionOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Verified Recommendation",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
     "/agriculture/report-snapshots/{snapshot_id}": {
       "get": {
         "operationId": "get_report_snapshot_agriculture_report_snapshots__snapshot_id__get",
@@ -45268,6 +48381,151 @@
           }
         },
         "summary": "Register Sensor Calibration",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/solution-packs": {
+      "get": {
+        "operationId": "list_solution_packs_agriculture_solution_packs_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "title": "Response List Solution Packs Agriculture Solution Packs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Solution Packs",
+        "tags": [
+          "agriculture"
+        ]
+      }
+    },
+    "/agriculture/sync": {
+      "post": {
+        "operationId": "sync_field_ops_agriculture_sync_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "cookie",
+            "name": "access_token",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Access Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync Field Ops",
         "tags": [
           "agriculture"
         ]

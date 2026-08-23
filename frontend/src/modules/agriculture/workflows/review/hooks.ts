@@ -1,7 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  createAgricultureRunRefetchInterval,
-} from "../analysisLifecycle";
+import { agricultureAnalysisPollOptions } from "../analysisLifecycle";
 import {
   createAgricultureAnnotation,
   getAgricultureObservationEvidence,
@@ -16,10 +14,16 @@ import {
   createAgricultureObservationAlert,
 } from "../../api";
 import { agricultureInvalidationKeys, agricultureKeys } from "../queryKeys";
+import { invalidateAgricultureMutation } from "../invalidation";
+import {
+  enqueueOutbox,
+  isOfflineTransportError,
+  newOutboxId,
+} from "../phase11/offlineStore";
 
 export function useAgricultureObservationAudits(observationId: string | null) {
   return useQuery({
-    queryKey: [...agricultureKeys.all, "observation-audit", observationId],
+    queryKey: agricultureKeys.observationAudit(observationId),
     queryFn: () => listAgricultureObservationAudits(observationId as string),
     enabled: Boolean(observationId),
   });
@@ -58,7 +62,7 @@ export function useAgricultureObservations(
     queryFn: () =>
       listAgricultureObservations(runId as string, { minConfidence }),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -77,7 +81,7 @@ export function useAgricultureObservationPage(
     ],
     queryFn: () => listAgricultureObservationPage(runId as string, filters),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -95,13 +99,44 @@ export function useAgricultureObservationEvidence(
 export function useReviewAgricultureObservation() {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({
+    mutationFn: async ({
       id,
       payload,
     }: {
       id: string;
       payload: Parameters<typeof reviewAgricultureObservation>[1];
-    }) => reviewAgricultureObservation(id, payload),
+    }) => {
+      try {
+        return await reviewAgricultureObservation(id, payload);
+      } catch (error) {
+        if (!isOfflineTransportError(error)) throw error;
+        const cached = client
+          .getQueriesData({ queryKey: agricultureInvalidationKeys.observations() })
+          .flatMap(([, value]) =>
+            Array.isArray(value)
+              ? value
+              : value && typeof value === "object" && "items" in value
+                ? (value as { items: Array<{ id: string; review_state?: string; run_id?: string }> }).items
+                : [],
+          )
+          .find((row) => row.id === id);
+        enqueueOutbox({
+          id: newOutboxId(),
+          kind: "observation_review",
+          target_id: id,
+          expected_review_state: cached?.review_state ?? "unreviewed",
+          payload,
+          created_at: new Date().toISOString(),
+        });
+        return {
+          ...(cached ?? { id, run_id: "", flight_id: "", field_id: 0 }),
+          id,
+          review_state: payload.status,
+          review_label: payload.label ?? null,
+          review_note: payload.note ?? null,
+        } as Awaited<ReturnType<typeof reviewAgricultureObservation>>;
+      }
+    },
     onMutate: async ({ id, payload }) => {
       const observationQueries = agricultureInvalidationKeys.observations();
       await client.cancelQueries({ queryKey: observationQueries });
@@ -132,11 +167,9 @@ export function useReviewAgricultureObservation() {
       );
     },
     onSuccess: (updated) => {
-      void client.invalidateQueries({
-        queryKey: agricultureKeys.observations(updated.run_id),
-      });
-      void client.invalidateQueries({
-        queryKey: agricultureKeys.findings(updated.run_id),
+      invalidateAgricultureMutation(client, "reviewObservation", {
+        runId: updated.run_id || null,
+        observationId: updated.id,
       });
     },
   });

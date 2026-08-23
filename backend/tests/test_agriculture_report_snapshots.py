@@ -24,6 +24,8 @@ def test_report_snapshot_is_deterministic_for_same_run_data():
         model_version="rgb-heuristic-v1",
         source_ids=["frame-1"],
         uncertainty={"candidate": True},
+        flight_id="flight-1",
+        run_id="run-1",
     )
     layer = SimpleNamespace(
         layer_name="water", status="partial", checksum="layer-sha", summary={"count": 1}
@@ -36,10 +38,11 @@ def test_report_snapshot_is_deterministic_for_same_run_data():
     )
     assert first_checksum == second_checksum
     assert first["summary"]["observation_count"] == 1
-    assert first["features"][0]["properties"]["uncertainty"]["candidate"] is True
+    assert first["features"] == []
+    assert first["summary"]["unreviewed_count"] == 1
 
 
-def test_report_snapshot_preserves_review_and_model_provenance():
+def test_report_snapshot_includes_verified_features():
     run = SimpleNamespace(
         id="run-2",
         flight_id="flight-2",

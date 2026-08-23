@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 _SENTINEL = object()
+MAX_INFERENCE_PREFETCH = 8
 
 
 def resolve_inference_prefetch_size(
@@ -15,8 +16,8 @@ def resolve_inference_prefetch_size(
     configured: int | None,
 ) -> int:
     if configured is not None:
-        return max(1, int(configured))
-    return max(2, min(max(1, batch_size) * 2, 8))
+        return max(1, min(int(configured), MAX_INFERENCE_PREFETCH))
+    return max(2, min(max(1, batch_size) * 2, MAX_INFERENCE_PREFETCH))
 
 
 def _record_queue_depth(

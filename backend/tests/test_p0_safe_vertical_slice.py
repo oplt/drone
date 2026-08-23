@@ -11,6 +11,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from backend.core.database.base import Base
 from backend.modules.agriculture import analysis_orchestration as orchestration_module
+from backend.modules.agriculture import analysis_readiness as readiness_module
+from backend.modules.agriculture import analysis_video_jobs as video_jobs_module
 from backend.modules.agriculture import api as agriculture_api
 from backend.modules.agriculture import field_context, governance_api
 from backend.modules.agriculture.analysis_orchestration import (
@@ -31,6 +33,7 @@ from backend.modules.agriculture.models import (
 from backend.modules.agriculture.p5_models import AgricultureExportJob
 from backend.modules.agriculture.quality import telemetry_quality_summary
 from backend.modules.agriculture.repository import agriculture_repository
+from backend.modules.agriculture.routers import analysis as agriculture_analysis_api
 from backend.modules.agriculture.routers import common as agriculture_api_common
 from backend.modules.agriculture.routers import exports as agriculture_exports_api
 from backend.modules.agriculture.schemas import (
@@ -80,12 +83,12 @@ async def test_readiness_catalog_handles_quality_without_a_model_and_explains_bl
         return {}
 
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port,
+        readiness_module.video_analysis_port,
         "list_mission_sources",
         list_sources,
     )
     monkeypatch.setattr(
-        orchestration_module.agriculture_capability_release_service,
+        readiness_module.agriculture_capability_release_service,
         "active_release_snapshots",
         no_releases,
     )
@@ -403,15 +406,15 @@ async def test_orchestration_reuses_only_an_exact_completed_inference_contract(
         raise AssertionError("an exact completed job should have been reused")
 
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port,
+        video_jobs_module.video_analysis_port,
         "list_mission_sources",
         list_sources,
     )
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port, "list_jobs", list_jobs
+        video_jobs_module.video_analysis_port, "list_jobs", list_jobs
     )
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port,
+        video_jobs_module.video_analysis_port,
         "start_or_reuse_job",
         unexpected_start,
     )
@@ -930,9 +933,6 @@ async def test_repaired_media_advisory_manifest_analysis_and_export_routes_execu
     async def create_run(*_args, **_kwargs):
         return run
 
-    async def ensure_jobs(*_args, **_kwargs):
-        return []
-
     async def ready_inventory(*_args, **_kwargs):
         return {"ready_for_processing": True}
 
@@ -956,6 +956,9 @@ async def test_repaired_media_advisory_manifest_analysis_and_export_routes_execu
         async def refresh(self, _value):
             return None
 
+    async def no_quota(*_args, **_kwargs):
+        return None
+
     db = RouteDatabase()
     monkeypatch.setattr(agriculture_api_common, "_media_inventory", ready_inventory)
     monkeypatch.setattr(
@@ -967,10 +970,16 @@ async def test_repaired_media_advisory_manifest_analysis_and_export_routes_execu
         ready_request,
     )
     monkeypatch.setattr(
-        agriculture_api.agriculture_analysis_orchestration,
-        "ensure_video_jobs",
-        ensure_jobs,
+        agriculture_analysis_api.agriculture_analysis_queue,
+        "enqueue",
+        lambda **_kwargs: "task-analysis-1",
     )
+    monkeypatch.setattr(agriculture_analysis_api, "enforce_metered_api_quota", no_quota)
+    monkeypatch.setattr(
+        agriculture_analysis_api, "assert_concurrent_analysis_quota", no_quota
+    )
+    monkeypatch.setattr(agriculture_exports_api, "assert_usage_quota", no_quota)
+    monkeypatch.setattr(agriculture_exports_api, "enforce_metered_api_quota", no_quota)
     monkeypatch.setattr(
         agriculture_api.agriculture_service, "transition_flight", transition
     )

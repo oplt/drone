@@ -14,6 +14,34 @@ vi.mock("../hooks", () => ({
     isError: false,
     refetch: vi.fn(),
   }),
+  useAgricultureFindings: () => ({
+    data: {
+      items: [
+        {
+          rank: 1,
+          finding_id: "obs-1",
+          observation_id: "obs-1",
+          observation_type: "weed",
+          evidence_ids: ["ev-1"],
+          score: 0.9,
+          severity: 0.8,
+          confidence: 0.9,
+        },
+      ],
+      hotspots: {
+        type: "FeatureCollection",
+        features: [
+          {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [1, 2] },
+            properties: { observation_id: "obs-1" },
+          },
+        ],
+      },
+    },
+    isLoading: false,
+    isError: false,
+  }),
   useAgricultureLayer: () => ({ data: null, isError: false }),
   useAgricultureObservationPage: () => ({
     data: {
@@ -93,12 +121,13 @@ describe("AgricultureReviewWorkspace", () => {
     const user = userEvent.setup();
     render(
       <ThemeProvider theme={createTheme()}>
-        <MemoryRouter initialEntries={["/?layer=all"]}>
+        <MemoryRouter initialEntries={["/?layer=all&observation=obs-2"]}>
           <AgricultureReviewWorkspace runId="run-1" />
         </MemoryRouter>
       </ThemeProvider>,
     );
 
+    expect(screen.getByText(/Field map/i)).toBeInTheDocument();
     expect(screen.getByLabelText("Observation review list")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Review weed/i })).toBeInTheDocument();
     expect(
@@ -112,7 +141,7 @@ describe("AgricultureReviewWorkspace", () => {
     ).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Select weed on map" }));
-    await user.click(screen.getByRole("button", { name: "Confirm" }));
+    await user.click(screen.getAllByRole("button", { name: "Confirm" })[0]);
     expect(reviewMutate).toHaveBeenCalled();
   });
 });

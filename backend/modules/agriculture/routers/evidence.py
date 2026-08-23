@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
+from backend.modules.agriculture.finding_provenance import assemble_finding_provenance
 from backend.modules.agriculture.models import (
     AgricultureFrameLineage,
     AgricultureMediaManifest,
@@ -40,6 +41,9 @@ async def observation_evidence(
             "assets": [],
             "geometry": observation.geometry_geojson,
             "georef_status": observation.georef_status,
+            "finding_provenance": assemble_finding_provenance(
+                observation=observation
+            ),
         }
 
     canonical_rows = list(
@@ -138,4 +142,9 @@ async def observation_evidence(
         "assets": assets,
         "geometry": observation.geometry_geojson,
         "georef_status": observation.georef_status,
+        "finding_provenance": assemble_finding_provenance(
+            observation=observation,
+            evidence_assets=assets,
+            canonical_rows=canonical_rows,
+        ),
     }

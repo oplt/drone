@@ -17,7 +17,6 @@ import {
   useAgricultureAnalysisQuality,
   useAgricultureRuntimeEvents,
   useCreateAgricultureAnalysisRun,
-  useProcessAgricultureAnalysisRun,
 } from "../hooks";
 import type { AgricultureEvent } from "../runtime";
 import { AnalysisRunProgress } from "./AnalysisRunProgress";
@@ -62,7 +61,6 @@ export function AgricultureLiveStatusPanel({
   } | null>(null);
   const [stage, setStage] = useState<LiveStage>("live");
   const createRun = useCreateAgricultureAnalysisRun();
-  const processRun = useProcessAgricultureAnalysisRun();
   const runtime = useMissionRuntime({ onError: () => undefined, alwaysConnect: active });
   const browserOnline = useBrowserOnline();
   const recoveredRuntimeEvents = useAgricultureRuntimeEvents(flightId, active);
@@ -115,7 +113,6 @@ export function AgricultureLiveStatusPanel({
       requestedAnalyses: selectedCapabilities,
     });
     setCreatedRun({ flightId, runId: run.id });
-    await processRun.mutateAsync(run.id);
   };
   return (
     <AgricultureAccessibilityBoundary component="div">
@@ -253,7 +250,7 @@ export function AgricultureLiveStatusPanel({
                 selected={selectedCapabilities}
                 loading={readiness.isLoading}
                 error={readiness.isError}
-                pending={createRun.isPending || processRun.isPending}
+                pending={createRun.isPending}
                 onSelected={(values) =>
                   setCapabilitySelection({
                     flightId: readiness.data?.flight_id ?? flightId,
@@ -270,7 +267,7 @@ export function AgricultureLiveStatusPanel({
                   : "Analysis already started for this flight."}
               </Alert>
             )}
-            {createRun.error || processRun.error ? (
+            {createRun.error ? (
               <Alert severity="error">
                 Post-flight analysis could not start. Retry after the recording is
                 finalized.

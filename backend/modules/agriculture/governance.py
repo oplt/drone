@@ -1,6 +1,12 @@
-"""Bounded agriculture assistant: validated evidence in, auditable text out."""
+"""Bounded agriculture assistant: validated evidence in, auditable text out.
+
+The assistant is advisory-only (M.5): it never executes governed actions or exports.
+Execution remains on recommendation -> GovernedAction -> approval -> audit paths.
+"""
 
 from __future__ import annotations
+
+ASSISTANT_EXECUTION_MODE = "advisory_only"
 
 import hashlib
 import json

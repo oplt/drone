@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
-  createAgricultureRunRefetchInterval,
+  agricultureAnalysisPollOptions,
   isAgricultureRunTerminal,
 } from "../analysisLifecycle";
 import {
@@ -61,6 +61,7 @@ export function useAgricultureAnalysisRun(runId: string | null) {
       isAgricultureRunTerminal(query.state.data?.status)
         ? false
         : agriculturePollInterval(eventConnection === "open" ? 30_000 : 3000),
+    refetchIntervalInBackground: false,
   });
 }
 
@@ -85,7 +86,7 @@ export function useAgricultureGrowthMetrics(runId: string | null) {
     queryKey: agricultureKeys.growth(runId),
     queryFn: () => listAgricultureGrowthMetrics(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -95,7 +96,7 @@ export function useAgricultureYieldForecast(runId: string | null) {
     queryKey: agricultureKeys.yield(runId),
     queryFn: () => getAgricultureYieldForecast(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -105,7 +106,7 @@ export function useAgriculturePrescriptions(runId: string | null) {
     queryKey: agricultureKeys.prescriptions(runId),
     queryFn: () => listAgriculturePrescriptions(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 
@@ -115,7 +116,7 @@ export function useAgricultureAssistantRuns(runId: string | null) {
     queryKey: agricultureKeys.assistant(runId),
     queryFn: () => listAgricultureAssistantRuns(runId as string),
     enabled: Boolean(runId),
-    refetchInterval: createAgricultureRunRefetchInterval(queryClient, runId, 5000),
+    ...agricultureAnalysisPollOptions(queryClient, runId, 5000),
   });
 }
 

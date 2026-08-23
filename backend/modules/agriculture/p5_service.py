@@ -11,6 +11,7 @@ from shapely.geometry import mapping
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.modules.agriculture.export_governance import filter_verified_report_features
 from backend.modules.agriculture.intervention_exports import (
     build_intervention_zone_export,
     filter_intervention_zones_by_current_sources,
@@ -187,9 +188,11 @@ class AgricultureSafetyService:
             if snapshot is None or snapshot.run_id != run.id or snapshot.org_id != org_id:
                 raise ValueError("report_snapshot_required")
             snapshot_json = snapshot.snapshot_json or {}
-            features = list(snapshot_json.get("features", []))
+            features = filter_verified_report_features(list(snapshot_json.get("features", [])))
             if not features and snapshot.template_key == "decision":
                 for action in snapshot_json.get("approved_actions") or []:
+                    if action.get("status") != "approved":
+                        continue
                     waypoint = action.get("waypoint_geojson") or {}
                     if not waypoint:
                         continue
@@ -208,26 +211,10 @@ class AgricultureSafetyService:
                             },
                         }
                     )
-                if not features:
-                    for change in snapshot_json.get("prioritized_changes") or []:
-                        features.append(
-                            {
-                                "type": "Feature",
-                                "geometry": {},
-                                "properties": {
-                                    "id": change.get("id"),
-                                    "issue_type": change.get("issue_type"),
-                                    "state": change.get("state"),
-                                    "confidence": change.get("confidence"),
-                                    "status": change.get("state"),
-                                    "source_ids": change.get("source_ids") or [],
-                                },
-                            }
-                        )
             source_ids = [str(item.get("properties", {}).get("id")) for item in features if item.get("properties", {}).get("id")]
             report_metadata = {"template_key": snapshot.template_key, "template_version": snapshot.template_version, "summary": snapshot_json.get("summary", {})}
             if not features:
-                raise ValueError("report_snapshot_has_no_features")
+                raise ValueError("verified_report_features_required")
         else:
             risks=list((await db.scalars(select(AgricultureCropRisk).where(AgricultureCropRisk.run_id == run.id, AgricultureCropRisk.review_state == "confirmed"))).all()); observations=list((await db.scalars(select(AgricultureObservation).where(AgricultureObservation.run_id == run.id, AgricultureObservation.review_state == "confirmed"))).all()); source_ids=[row.id for row in risks]+[row.id for row in observations]; features=[{"type":"Feature", "geometry": row.geometry_geojson, "properties": {"id": row.id, "issue_type": getattr(row, "issue_type", getattr(row, "observation_type", "observation")), "severity": row.severity, "confidence": row.confidence, "status": "confirmed", "source_ids": [row.id]}} for row in [*risks,*observations]]
             if not features: raise ValueError("confirmed_observation_required")

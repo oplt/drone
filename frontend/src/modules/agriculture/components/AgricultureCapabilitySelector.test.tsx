@@ -3,6 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import type { AgricultureAnalysisReadiness } from "../types";
 import { AgricultureCapabilitySelector } from "./AgricultureCapabilitySelector";
 
+vi.mock("../hooks", () => ({
+  useAgricultureFlight: () => ({ data: { field_id: 1 } }),
+  useAgricultureProfile: () => ({ data: { metadata: {} } }),
+  useAgricultureSolutionPacks: () => ({ data: [] }),
+}));
+
 const readiness: AgricultureAnalysisReadiness = {
   catalog_version: "agriculture-capabilities.v1",
   flight_id: "flight-1",

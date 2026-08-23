@@ -109,6 +109,7 @@ describe("vision evaluation dashboard", () => {
     );
     expect(screen.getByText("91.3%")).toBeVisible();
     expect(screen.getAllByText("92.8%").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Blocked pending release checks/i)).toBeVisible();
     expect(screen.getByText("ripe tomato")).toBeVisible();
     expect(screen.getByTestId("performance-chart")).toBeVisible();
   });
@@ -133,6 +134,7 @@ describe("vision evaluation dashboard", () => {
       </QueryClientProvider>,
     );
     expect(screen.getByText(/deploy candidate/i)).toBeVisible();
+    expect(screen.getByText(/Blocked pending release checks/i)).toBeVisible();
     expect(screen.getByText(/\+2\.9 pp vs production v3/i)).toBeVisible();
     expect(screen.getByText(/Production: v3/i)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /deploy candidate/i }));

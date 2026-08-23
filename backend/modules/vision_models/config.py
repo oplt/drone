@@ -3,6 +3,25 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+GPU_DATALOADER_WORKERS = 2
+
+
+def resolve_dataloader_workers(
+    configured: int,
+    *,
+    cuda_available: bool | None = None,
+) -> int:
+    if configured > 0:
+        return configured
+    if cuda_available is None:
+        try:
+            import torch
+
+            cuda_available = bool(torch.cuda.is_available())
+        except Exception:
+            cuda_available = False
+    return GPU_DATALOADER_WORKERS if cuda_available else 0
+
 
 class VisionRuntimeSettings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -33,6 +52,14 @@ class VisionRuntimeSettings(BaseSettings):
     video_sahi_overlap_height_ratio: float = 0.2
     video_sahi_overlap_width_ratio: float = 0.2
     video_sahi_postprocess_match_threshold: float = 0.5
+
+    def resolved_dataloader_workers(
+        self, cuda_available: bool | None = None
+    ) -> int:
+        return resolve_dataloader_workers(
+            self.vision_training_dataloader_workers,
+            cuda_available=cuda_available,
+        )
 
 
 vision_settings = VisionRuntimeSettings()

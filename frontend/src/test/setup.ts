@@ -17,5 +17,8 @@ beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
 afterEach(() => {
   server.resetHandlers();
   cleanup();
+  window.localStorage.removeItem("agriculture-outbox:v1");
+  window.localStorage.removeItem("agriculture-observation-cache:v1");
+  window.localStorage.removeItem("agriculture-sync-conflicts:v1");
 });
 afterAll(() => server.close());

@@ -45,6 +45,7 @@ describe("agriculture component state matrix", () => {
         }),
       ),
       http.get("*/agriculture/fields/:fieldId/plans", () => HttpResponse.json([])),
+      http.get("*/agriculture/solution-packs", () => HttpResponse.json([])),
       http.get("*/api/alerts*", () => HttpResponse.json({ items: [] })),
     );
   });

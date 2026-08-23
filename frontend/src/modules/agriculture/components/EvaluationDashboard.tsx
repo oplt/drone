@@ -21,6 +21,7 @@ import { EvaluationComparison } from "./EvaluationComparison";
 import { EvaluationDeployDialog } from "./EvaluationDeployDialog";
 import { EvaluationDetails } from "./EvaluationDetails";
 import { EvaluationMetricsPanel } from "./EvaluationMetricsPanel";
+import { DeploymentVerdictBanner } from "./DeploymentVerdictBanner";
 import { VisionReleaseGovernancePanel } from "./VisionReleaseGovernancePanel";
 
 export function EvaluationDashboard({
@@ -71,6 +72,10 @@ export function EvaluationDashboard({
       </Alert>
     );
   const data = evaluation.data;
+  const baselineSummary =
+    currentProduction && version.id !== currentProduction.id
+      ? metricSummary(currentProduction)
+      : undefined;
   return (
     <Stack spacing={3}>
       <Stack
@@ -112,14 +117,15 @@ export function EvaluationDashboard({
           </Button>
         ) : null}
       </Stack>
+      <DeploymentVerdictBanner
+        summary={data.summary}
+        baselineSummary={baselineSummary}
+        gate={gate.data}
+      />
       <EvaluationMetricsPanel
         data={data}
         artifacts={artifactByName}
-        baselineSummary={
-          currentProduction && version.id !== currentProduction.id
-            ? metricSummary(currentProduction)
-            : undefined
-        }
+        baselineSummary={baselineSummary}
         baselineLabel={
           currentProduction && version.id !== currentProduction.id
             ? `production v${currentProduction.version}`

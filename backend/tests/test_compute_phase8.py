@@ -163,6 +163,19 @@ def test_gpu_workload_workers_are_wrapped_by_managed_leases() -> None:
     assert 'workload_type="segmentation"' in segmentation_source
 
 
+def test_inference_and_training_use_isolated_celery_queues() -> None:
+    from backend.entrypoints.workers.celery_app import (
+        CELERY_VIDEO_ANALYSIS_QUEUE,
+        CELERY_VISION_TRAINING_QUEUE,
+        celery_app,
+    )
+
+    routes = celery_app.conf.task_routes
+    assert routes["video_analysis.process_job"]["queue"] == CELERY_VIDEO_ANALYSIS_QUEUE
+    assert routes["vision_models.train"]["queue"] == CELERY_VISION_TRAINING_QUEUE
+    assert CELERY_VIDEO_ANALYSIS_QUEUE != CELERY_VISION_TRAINING_QUEUE
+
+
 def test_compute_routes_expose_tenant_usage_and_admin_operations() -> None:
     from backend.entrypoints.api.app import app
 

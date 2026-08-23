@@ -22,6 +22,7 @@ from backend.modules.vision_models.application import (
 )
 from backend.modules.vision_models.schemas import (
     ModelEvaluationOut,
+    ModelVersionLineageOut,
     ModelVersionOut,
     ReleaseActionRequest,
     TrainingRunCreate,
@@ -178,6 +179,18 @@ async def rollback_model(
             reason=payload.reason if payload else None,
         )
     except (VisionConflict, VisionNotFound, VisionValidationError) as exc:
+        raise http_error(exc) from exc
+
+
+@router.get("/model-versions/{version_id}/lineage", response_model=ModelVersionLineageOut)
+async def get_model_lineage(
+    version_id: str,
+    db=Depends(get_db),
+    org_user: OrgUser = Depends(require_org_user),
+) -> ModelVersionLineageOut:
+    try:
+        return await application.get_model_lineage(db, version_id, org_user.user)
+    except VisionNotFound as exc:
         raise http_error(exc) from exc
 
 

@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from backend.modules.agriculture import analysis_orchestration as orchestration_module
+from backend.modules.agriculture import analysis_video_jobs as video_jobs_module
 from backend.modules.agriculture import service as service_module
 from backend.modules.agriculture.aggregation import aggregate_detections
 from backend.modules.agriculture.analysis_orchestration import (
@@ -92,12 +92,12 @@ async def test_create_run_ensure_jobs_and_aggregate_fake_detections(monkeypatch)
         service_module.agriculture_repository, "get_run_by_key", no_existing_run
     )
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port,
+        video_jobs_module.video_analysis_port,
         "list_mission_sources",
         list_sources,
     )
     monkeypatch.setattr(
-        orchestration_module.video_analysis_port,
+        video_jobs_module.video_analysis_port,
         "start_or_reuse_job",
         start_job,
     )

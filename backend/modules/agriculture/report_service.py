@@ -7,6 +7,9 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
+from backend.modules.agriculture.export_governance import VERIFIED_REVIEW_STATES
+from backend.modules.agriculture.finding_provenance import assemble_finding_provenance
+
 REPORT_TEMPLATE_VERSION = "1.0"
 DECISION_REPORT_TEMPLATE_VERSION = "decision_v1"
 
@@ -38,6 +41,8 @@ def build_report_snapshot(
         review_state = str(row.review_state)
         by_type[observation_type] = by_type.get(observation_type, 0) + 1
         by_review[review_state] = by_review.get(review_state, 0) + 1
+        if review_state not in VERIFIED_REVIEW_STATES:
+            continue
         features.append(
             {
                 "type": "Feature",
@@ -50,6 +55,9 @@ def build_report_snapshot(
                     "review_state": review_state,
                     "model_version": row.model_version,
                     "provenance": getattr(row, "provenance", {}) or {},
+                    "finding_provenance": assemble_finding_provenance(
+                        observation=row
+                    ),
                     "source_ids": list(
                         getattr(row, "source_ids", None)
                         or getattr(row, "evidence_ids", [])
@@ -89,6 +97,7 @@ def build_report_snapshot(
         ],
         "features": features,
         "limitations": [
+            "Report maps include human-verified findings only; unreviewed counts stay in summary.",
             "RGB candidate outputs require human review and validated model evidence.",
             "This report is not treatment advice or a substitute for agronomic inspection.",
         ],
@@ -148,6 +157,7 @@ def build_decision_report_snapshot(
             "model_version": row.model_version,
             "confidence": row.confidence,
             "severity": row.severity,
+            "finding_provenance": assemble_finding_provenance(observation=row),
         }
         for row in reviewed_observations
         if row.review_state in {"confirmed", "rejected", "relabelled"}

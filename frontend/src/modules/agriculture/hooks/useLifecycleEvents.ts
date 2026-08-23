@@ -5,23 +5,15 @@ import {
   type WorkflowEventConnection,
   type WorkflowEventEnvelope,
 } from "../../../shared/api/useWorkflowEventStream";
-import { agricultureKeys } from "../workflows/queryKeys";
 import { visionKeys } from "./visionQueryKeys";
+import { useAgricultureEventInvalidation } from "./useAgricultureEventInvalidation";
+
+export { useAgricultureEventInvalidation } from "./useAgricultureEventInvalidation";
 
 export function useAgricultureAnalysisEvents(
   runId: string | null,
 ): WorkflowEventConnection {
-  const client = useQueryClient();
-  const onEvent = useCallback(() => {
-    if (!runId) return;
-    void client.invalidateQueries({ queryKey: agricultureKeys.all });
-  }, [client, runId]);
-  return useWorkflowEventStream(
-    runId
-      ? `/agriculture/analysis-runs/${encodeURIComponent(runId)}/events`
-      : null,
-    onEvent,
-  );
+  return useAgricultureEventInvalidation(runId);
 }
 
 export function useVisionTrainingEvents(

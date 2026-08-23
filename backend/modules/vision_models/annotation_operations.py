@@ -169,6 +169,12 @@ class AnnotationOperations:
             )
             for item in payload.annotations
         )
+        if payload.reviewed and any(
+            annotation.proposal_state == "proposed" for annotation in image.annotations
+        ):
+            raise VisionValidationError(
+                "Reviewed annotations cannot retain proposal-only labels"
+            )
         image.annotation_status = (
             "reviewed" if payload.reviewed else "labeled" if payload.annotations else "unlabeled"
         )

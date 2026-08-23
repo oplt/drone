@@ -79,11 +79,34 @@ export const agricultureKeys = {
     maxFeatures,
   ] as const,
   fieldContext: (fieldId: number | null) => [...agricultureKeys.all, "field-context", fieldId] as const,
+  fieldEvolution: (fieldId: number | null) =>
+    [...agricultureKeys.all, "field-evolution", fieldId] as const,
+  solutionPacks: () => [...agricultureKeys.all, "solution-packs"] as const,
+  outcomeLearning: (fieldId: number | null) =>
+    [...agricultureKeys.all, "outcome-learning", fieldId] as const,
+  closedLoop: (fieldId: number | null) =>
+    [...agricultureKeys.all, "closed-loop", fieldId] as const,
+  alerts: (status?: "active" | "all") =>
+    status
+      ? ([...agricultureKeys.all, "alerts", status] as const)
+      : ([...agricultureKeys.all, "alerts"] as const),
+  interventionZones: (runId: string | null) =>
+    [...agricultureKeys.all, "intervention-zones", runId] as const,
+  interventionZoneAudit: (zoneId: string | null) =>
+    [...agricultureKeys.all, "intervention-zone-audit", zoneId] as const,
+  observationAudit: (observationId: string | null) =>
+    [...agricultureKeys.all, "observation-audit", observationId] as const,
+  eventsConnection: (runId: string | null) =>
+    [...agricultureKeys.all, "events-connection", runId] as const,
 };
 
 export const agricultureInvalidationKeys = {
   mediaInventories: () => agricultureKeys.mediaInventory(null).slice(0, 2),
   observations: () => agricultureKeys.observations(null).slice(0, 2),
+  alerts: () => agricultureKeys.alerts(),
+  findings: () => agricultureKeys.findings(null).slice(0, 2),
+  analysisRuns: () => agricultureKeys.analysisRun(null).slice(0, 2),
+  interventionZones: () => agricultureKeys.interventionZones(null).slice(0, 2),
 } as const;
 
 export function agriculturePollInterval(

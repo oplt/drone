@@ -16,6 +16,7 @@ import {
   listAgricultureTimelineBookmarks,
   saveAgricultureTimelineBookmark,
   getAgricultureFieldContext,
+  getAgricultureFieldEvolution,
   createAgricultureField,
   updateAgricultureBoundary,
   addAgricultureZone,
@@ -155,6 +156,9 @@ export function useCompareAgricultureFlight() {
           result.current_flight_id,
         ],
       });
+      void client.invalidateQueries({
+        queryKey: agricultureKeys.fieldEvolution(null).slice(0, 2),
+      });
     },
   });
 }
@@ -182,6 +186,15 @@ export function useAgricultureFieldPlans(fieldId: number | null) {
   return useQuery({
     queryKey: agricultureKeys.fieldPlans(fieldId),
     queryFn: () => listAgricultureFieldPlans(fieldId as number),
+    enabled: fieldId != null,
+    staleTime: 15_000,
+  });
+}
+
+export function useAgricultureFieldEvolution(fieldId: number | null) {
+  return useQuery({
+    queryKey: agricultureKeys.fieldEvolution(fieldId),
+    queryFn: () => getAgricultureFieldEvolution(fieldId as number),
     enabled: fieldId != null,
     staleTime: 15_000,
   });
