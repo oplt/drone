@@ -1,0 +1,61 @@
+# Agriculture-only platform refactoring — Phase 0
+Act as a senior Python, React, AI, computer vision, GIS and drone software architect.
+Objective: Transform the existing general-purpose drone operations platform into a lean, production-oriented precision agriculture platform.
+
+## Constraints
+- Do not introduce new features, frameworks or unnecessary abstractions.
+- Do not rewrite functionality that already works.
+- Do not rewrite historical Alembic migrations.
+- Do not remove flight safety, authorization, tenant isolation, provenance or model governance mechanisms.
+- Do not connect LLM recommendations directly to physical actuation.
+
+## Task 1 — Baseline analysis
+
+Inspect the complete repository.
+
+Record:
+
+- Backend and frontend module dependencies.
+- Router registrations.
+- Application startup and shutdown hooks.
+- Celery tasks, queues and schedules.
+- Database models and foreign-key dependencies.
+- Frontend routes, navigation and capability flags.
+- Shared AI, vision, camera and mapping utilities.
+- Environment variables and Docker services.
+- Python and Node dependency usage.
+- Existing test coverage and test failures.
+
+## Task 2 — Removal candidates
+
+Analyze:
+
+- Warehouse operations.
+- Indoor warehouse mapping.
+- Warehouse ROS/Gazebo bridge.
+- Private patrol.
+- Property patrol.
+- Generic automation.
+- Non-agricultural AI agents.
+- Standalone generic video analysis UI.
+- Livestock workflows.
+- Redundant mapping libraries.
+
+For each candidate, identify exact file paths, incoming dependencies, shared functionality, database implications and safe removal order.
+
+Classify files as KEEP, DELETE, EXTRACT, CONSOLIDATE or DEFER.
+
+## Task 3 — Protect agricultural functionality
+
+Preserve the complete operational workflow:
+
+Field → mission planning → preflight → flight → media capture → quality validation → georeferencing → AI inference → spatial aggregation → evidence review → recommendations → reporting.
+
+Preserve calibrated sensor fusion, repeat-flight comparability and model provenance.
+
+## Task 4 — Baseline validation
+
+Run the existing relevant backend and frontend tests, architecture guards, lint checks, type checks and production builds.
+
+Record failures without hiding them or modifying tests to manufacture passing results.
+
