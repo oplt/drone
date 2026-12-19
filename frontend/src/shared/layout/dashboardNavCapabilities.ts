@@ -10,13 +10,8 @@ export type DashboardNavCapability =
   | "operations.live"
   | "operations.history"
   | "applications.agriculture"
-  | "applications.property"
-  | "applications.warehouse"
   | "applications.photogrammetry"
-  | "applications.animalfarm"
   | "ai.datasets"
-  | "ai.video_analysis"
-  | "ai.automations"
   | "ai.governance"
   | "admin.system"
   | "admin.panel"
@@ -30,13 +25,8 @@ const ALL_CAPABILITIES: DashboardNavCapability[] = [
   "operations.live",
   "operations.history",
   "applications.agriculture",
-  "applications.property",
-  "applications.warehouse",
   "applications.photogrammetry",
-  "applications.animalfarm",
   "ai.datasets",
-  "ai.video_analysis",
-  "ai.automations",
   "ai.governance",
   "admin.system",
   "admin.panel",
@@ -49,8 +39,6 @@ const VIEWER_CAPABILITIES: DashboardNavCapability[] = [
   "operations.fleet",
   "operations.history",
   "applications.agriculture",
-  "applications.warehouse",
-  "ai.video_analysis",
   "settings.account",
   "settings.workspace",
 ];
@@ -61,11 +49,7 @@ const PILOT_CAPABILITIES: DashboardNavCapability[] = [
   "operations.fleet",
   "operations.live",
   "operations.history",
-  "applications.property",
-  "applications.warehouse",
   "applications.photogrammetry",
-  "applications.animalfarm",
-  "ai.video_analysis",
   "settings.account",
   "settings.workspace",
 ];
@@ -73,7 +57,6 @@ const PILOT_CAPABILITIES: DashboardNavCapability[] = [
 const OPERATOR_CAPABILITIES: DashboardNavCapability[] = [
   ...PILOT_CAPABILITIES,
   "applications.agriculture",
-  "ai.automations",
 ];
 
 const OPS_MANAGER_CAPABILITIES: DashboardNavCapability[] = [

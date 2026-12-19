@@ -38,6 +38,7 @@ async def list_agent_definitions() -> list[dict[str, Any]]:
             "prompt_version": definition.prompt_version,
         }
         for definition in list_agents()
+        if definition.id == MissionAgentId.FIELD_SURVEY
     ]
 
 
@@ -65,6 +66,8 @@ async def run_agent_on_demand(
     db: Any = Depends(get_db),
     user: Any = Depends(require_user),
 ) -> AgentResult:
+    if agent_id != MissionAgentId.FIELD_SURVEY:
+        raise public_error(404, "AGENT_NOT_FOUND", "Agent definition not found")
     await enforce_rate_limit(
         key=f"agents:run:{user.id}",
         limit=settings.agents_rate_runs_per_window,

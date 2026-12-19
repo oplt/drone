@@ -35,18 +35,12 @@ export const fieldsKeys = {
 export const planningKeys = {
   all: ["mission-planning"] as const,
   gridPreview: (fingerprint: string) => [...planningKeys.all, "grid", fingerprint] as const,
-  patrolPreview: (fingerprint: string) => [...planningKeys.all, "patrol", fingerprint] as const,
 };
 
 export const mappingKeys = {
   all: ["mapping-jobs"] as const,
   list: () => [...mappingKeys.all, "list"] as const,
   detail: (jobId: number) => [...mappingKeys.all, "detail", jobId] as const,
-};
-
-export const warehouseKeys = {
-  all: ["warehouse"] as const,
-  maps: () => [...warehouseKeys.all, "maps"] as const,
 };
 
 export const videoAnalysisKeys = {
@@ -69,11 +63,4 @@ export const videoAnalysisKeys = {
 export const liveObjectDetectionKeys = {
   all: ["live-object-detection"] as const,
   status: () => [...liveObjectDetectionKeys.all, "status"] as const,
-};
-
-export const livestockKeys = {
-  all: ["livestock"] as const,
-  herds: () => [...livestockKeys.all, "herds"] as const,
-  positions: (herdId: number) => [...livestockKeys.all, "positions", herdId] as const,
-  risk: (herdId: number) => [...livestockKeys.all, "risk", herdId] as const,
 };

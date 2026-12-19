@@ -11,7 +11,6 @@ CELERY_BROKER_URL = settings.celery_broker_url
 CELERY_RESULT_BACKEND = settings.celery_result_backend
 CELERY_DEFAULT_QUEUE = settings.celery_default_queue
 CELERY_PHOTOGRAMMETRY_QUEUE = settings.CELERY_PHOTOGRAMMETRY_QUEUE
-CELERY_WAREHOUSE_MAPPING_QUEUE = settings.celery_warehouse_mapping_queue
 CELERY_VIDEO_ANALYSIS_QUEUE = settings.celery_video_analysis_queue
 CELERY_VISION_TRAINING_QUEUE = vision_settings.celery_vision_training_queue
 CELERY_AGRICULTURE_INFERENCE_QUEUE = settings.celery_agriculture_inference_queue
@@ -101,7 +100,6 @@ celery_app.conf.update(
         "agriculture.dead_letter": {"queue": CELERY_AGRICULTURE_QUEUES["dead_letter"]},
         "agriculture.retention_cleanup": {"queue": settings.celery_agriculture_exports_queue},
         "agents.run_agent_task": {"queue": CELERY_DEFAULT_QUEUE},
-        "agents.summarize_property_patrol_incident": {"queue": CELERY_DEFAULT_QUEUE},
     },
     worker_max_tasks_per_child=CELERY_WORKER_MAX_TASKS_PER_CHILD,
     task_annotations={
@@ -127,10 +125,6 @@ celery_app.conf.update(
 celery_app.autodiscover_tasks(["backend.entrypoints.workers"])
 
 celery_app.conf.beat_schedule = {
-    "check-due-templates": {
-        "task": "backend.tasks.scheduling_tasks.check_due_templates",
-        "schedule": 60.0,  # every 60 seconds
-    },
     "publish-pending-outbox": {
         "task": "backend.tasks.outbox_tasks.publish_pending_outbox",
         "schedule": 5.0,
@@ -191,7 +185,6 @@ from backend.entrypoints.workers import (  # noqa: E402, F401
     irrigation_tasks,
     outbox_tasks,
     photogrammetry_tasks,
-    scheduling_tasks,
     video_analysis_tasks,
     vision_models_tasks,
     vision_prelabel_tasks,

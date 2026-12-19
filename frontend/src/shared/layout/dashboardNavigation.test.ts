@@ -18,7 +18,7 @@ describe("dashboardNavigation", () => {
   it("detects application routes for nested selection", () => {
     const sections = filterDashboardNavigation("operator");
     expect(isApplicationsRoute("/dashboard/agriculture/fields", sections)).toBe(true);
-    expect(isApplicationsRoute("/dashboard/warehouse/live", sections)).toBe(true);
+    expect(isApplicationsRoute("/dashboard/warehouse/live", sections)).toBe(false);
     expect(isApplicationsRoute("/dashboard/fleet", sections)).toBe(false);
   });
 });

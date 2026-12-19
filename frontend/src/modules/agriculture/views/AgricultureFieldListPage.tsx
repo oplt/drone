@@ -147,7 +147,7 @@ export default function AgricultureFieldListPage() {
                 ? {
                     title: "No agriculture fields yet",
                     description:
-                      "Create a field in setup or the planner, then return here.",
+                      "Create a field in setup or the planner, then return here. Health summaries appear after flight analysis.",
                     action: (
                       <Stack direction="row" spacing={1}>
                         <Button
@@ -216,7 +216,7 @@ export default function AgricultureFieldListPage() {
                   </Grid>
                 ))}
               </Grid>
-              <Accordion disableGutters>
+              <Accordion disableGutters defaultExpanded>
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Typography variant="subtitle2">Map overview</Typography>
                 </AccordionSummary>

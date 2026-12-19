@@ -11,7 +11,6 @@ import {
 } from "../../hooks";
 import {
   ANALYSIS_REVIEW_EVIDENCE,
-  ANALYSIS_REVIEW_OPEN,
   readAnalysisReviewState,
   writeObservationSelection,
 } from "../analysisReviewState";

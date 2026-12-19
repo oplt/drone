@@ -19,7 +19,6 @@ _REQUEST_ID_HEADER = "x-request-id"
 _TASK_STATE: dict[str, dict[str, Any]] = {}
 _INSTRUMENTED = False
 _BEAT_SCHEDULER_NAMES = {
-    "backend.tasks.scheduling_tasks.check_due_templates": "check-due-templates",
     "backend.tasks.outbox_tasks.publish_pending_outbox": "publish-pending-outbox",
     "backend.tasks.webhook_tasks.deliver_pending_webhooks": "deliver-pending-webhooks",
 }

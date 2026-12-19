@@ -57,7 +57,7 @@ export default function GovernancePage() {
       {tab === 0 && (
         <Stack spacing={2}>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-            <FormControl size="small" sx={{ minWidth: 180 }}><InputLabel>Domain</InputLabel><Select label="Domain" value={domain} onChange={(event) => setDomain(event.target.value)}><MenuItem value="">All domains</MenuItem><MenuItem value="agriculture">Agriculture</MenuItem><MenuItem value="property_patrol">Property patrol</MenuItem><MenuItem value="warehouse">Warehouse</MenuItem><MenuItem value="agent">Agent tools</MenuItem></Select></FormControl>
+            <FormControl size="small" sx={{ minWidth: 180 }}><InputLabel>Domain</InputLabel><Select label="Domain" value={domain} onChange={(event) => setDomain(event.target.value)}><MenuItem value="">All domains</MenuItem><MenuItem value="agriculture">Agriculture</MenuItem><MenuItem value="agent">Agent tools</MenuItem></Select></FormControl>
             <FormControl size="small" sx={{ minWidth: 180 }}><InputLabel>Status</InputLabel><Select label="Status" value={state} onChange={(event) => setState(event.target.value)}><MenuItem value="">All statuses</MenuItem><MenuItem value="pending_approval">Pending approval</MenuItem><MenuItem value="approved">Approved</MenuItem><MenuItem value="rejected">Rejected</MenuItem><MenuItem value="executing">Executing</MenuItem><MenuItem value="succeeded">Succeeded</MenuItem><MenuItem value="failed">Failed</MenuItem><MenuItem value="denied">Denied</MenuItem></Select></FormControl>
           </Stack>
           {actions.isLoading && <CircularProgress aria-label="Loading governed actions" />}

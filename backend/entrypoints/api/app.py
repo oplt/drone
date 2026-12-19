@@ -25,7 +25,6 @@ from backend.modules.ai.api import router as ai_router
 from backend.modules.alerts.api import router as alerts_router
 from backend.modules.alerts.evaluation_service import alert_engine
 from backend.modules.analytics.api import router as analytics_router
-from backend.modules.automation.api import router as templates_router
 from backend.modules.compliance.api import router as compliance_router
 from backend.modules.deliverables.share_api import (
     router as deliverables_share_router,
@@ -44,13 +43,6 @@ from backend.modules.mapping.api import router as mapping_router
 from backend.modules.media.api import router as video_router
 from backend.modules.missions.api.routes import router as missions_router
 from backend.modules.observability.api import router as observability_router
-from backend.modules.patrol.api import router as patrol_debug_router
-from backend.modules.patrol.event_trigger_mqtt_service import patrol_event_trigger_mqtt
-from backend.modules.patrol.live_detection_api import router as live_detection_router
-from backend.modules.patrol.sensor_config_api import router as patrol_sensor_config_router
-from backend.modules.patrol.vision_api import router as ml_router
-from backend.modules.patrol.vision_events_api import router as ml_events_router
-from backend.modules.property_patrol.api import router as property_patrol_router
 from backend.modules.settings.api import router as settings_router
 from backend.modules.settings.repository import SettingsRepository
 from backend.modules.settings.service import get_runtime_settings
@@ -108,8 +100,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     await telemetry_manager.initialize()
 
-    await patrol_event_trigger_mqtt.start()
-
     yield
 
     # Shutdown
@@ -122,9 +112,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     await alert_engine.stop()
     logger.info("Operational alert engine stopped")
-
-    await patrol_event_trigger_mqtt.stop()
-    logger.info("Patrol event-trigger MQTT subscriber stopped")
 
     from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
 
@@ -221,13 +208,6 @@ app.include_router(irrigation_router)
 app.include_router(irrigation_asset_router)
 app.include_router(mapping_router)
 app.include_router(alerts_router)
-app.include_router(patrol_sensor_config_router)
-app.include_router(ml_router)
-app.include_router(ml_events_router)
-app.include_router(patrol_debug_router)
-app.include_router(live_detection_router)
-app.include_router(property_patrol_router)
-app.include_router(templates_router, prefix="/tasks")
 app.include_router(apikeys_router, prefix="/tasks")
 app.include_router(webhooks_router, prefix="/tasks")
 app.include_router(compliance_router, prefix="/tasks")

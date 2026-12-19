@@ -14,6 +14,9 @@ function wrapper({ children }: { children: ReactNode }) {
 describe("useAnalyticsOverview", () => {
   it("loads analytics via the shared HTTP client", async () => {
     server.use(
+      http.get("*/auth/me", () =>
+        HttpResponse.json({ id: 1, email: "operator@example.com", org_id: 7 }),
+      ),
       http.get("*/analytics/overview", () =>
         HttpResponse.json({
           summary: {

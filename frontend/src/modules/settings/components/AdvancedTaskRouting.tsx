@@ -13,7 +13,6 @@ import type { LlmProfile, LlmTaskName } from "../api/settingsApi";
 import { TASK_LABELS } from "../aiSettingsDefaults";
 
 const TASK_HINTS: Partial<Record<LlmTaskName, string>> = {
-  private_patrol: "Local model recommended for property privacy.",
   mission_planning: "Stronger model may improve reasoning.",
   video_summary: "Vision-capable model required when sending images.",
 };

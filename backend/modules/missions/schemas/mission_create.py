@@ -215,6 +215,13 @@ class MissionCreateIn(BaseModel):
 
     @model_validator(mode="after")
     def _check_payload(self) -> MissionCreateIn:
+        if self.mission_type not in {
+            MissionType.GRID,
+            MissionType.PHOTOGRAMMETRY,
+            MissionType.WAYPOINT,
+            MissionType.CONTROLLED,
+        }:
+            raise ValueError("Mission type is unavailable for agriculture operations")
         if self.agriculture is not None and self.field_id is None:
             raise ValueError("Agriculture mission requires field_id")
         if self.field_id is not None and self.mission_type not in {MissionType.GRID, MissionType.PHOTOGRAMMETRY}:

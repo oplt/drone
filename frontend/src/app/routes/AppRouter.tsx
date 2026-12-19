@@ -55,19 +55,10 @@ const VisionTrainingRunPage = lazyWithStaleChunkReload(
 const AgricultureLabelingWorkspace = lazyWithStaleChunkReload(
   () => import("../../modules/agriculture/views/LabelingWorkspace"),
 );
-const PropertyPatrolPage = lazyWithStaleChunkReload(
-  () => import("../../modules/property-patrol"),
-);
 const MissionTimeline = lazyWithStaleChunkReload(
   () => import("../../modules/mission-history"),
 );
 const AdminPage = lazyWithStaleChunkReload(() => import("../../modules/admin"));
-const TemplatesPage = lazyWithStaleChunkReload(
-  () => import("../../modules/templates"),
-);
-const VideoAnalysisPage = lazyWithStaleChunkReload(
-  () => import("../../modules/video-analysis"),
-);
 const ObservabilityPage = lazyWithStaleChunkReload(
   () => import("../../modules/observability"),
 );
@@ -165,14 +156,6 @@ export function AppRouter() {
             path="photogrammetry"
             element={renderMapRoute(<PhotoGrammetryPage />)}
           />
-          <Route
-            path="privatepatrol"
-            element={<Navigate to="/dashboard/property-patrol" replace />}
-          />
-          <Route
-            path="property-patrol"
-            element={renderMapRoute(<PropertyPatrolPage />)}
-          />
           <Route path="field" element={renderMapRoute(<FieldPage />)} />
           <Route
             path="agriculture/fields"
@@ -203,14 +186,6 @@ export function AppRouter() {
             element={renderLazyRoute(<AgricultureLabelingWorkspace />)}
           />
           <Route path="admin" element={renderLazyRoute(<AdminPage />)} />
-          <Route
-            path="templates"
-            element={renderLazyRoute(<TemplatesPage />)}
-          />
-          <Route
-            path="video-analysis"
-            element={renderLazyRoute(<VideoAnalysisPage />)}
-          />
           <Route
             path="observability"
             element={renderLazyRoute(<ObservabilityPage />)}

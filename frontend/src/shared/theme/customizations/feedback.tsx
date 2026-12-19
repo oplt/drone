@@ -3,7 +3,6 @@ import type { Components } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
 import { fontText, tesla } from '../themePrimitives';
 
-/* eslint-disable import/prefer-default-export */
 export const feedbackCustomizations: Components<Theme> = {
   MuiAlert: {
     styleOverrides: {

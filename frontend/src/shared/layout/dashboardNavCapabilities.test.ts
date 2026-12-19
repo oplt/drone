@@ -22,9 +22,9 @@ describe("dashboardNavCapabilities", () => {
     expect(hasNavCapability("pilot", "ai.datasets")).toBe(false);
   });
 
-  it("maps operator to agriculture review and automations", () => {
+  it("maps operator to agriculture review", () => {
     expect(hasNavCapability("operator", "applications.agriculture")).toBe(true);
-    expect(hasNavCapability("operator", "ai.automations")).toBe(true);
+    expect(hasNavCapability("operator", "ai.governance")).toBe(false);
     expect(hasNavCapability("operator", "admin.system")).toBe(false);
   });
 
@@ -41,7 +41,6 @@ describe("filterDashboardNavigation", () => {
       "Workspace",
       "Operations",
       "Applications",
-      "AI & Models",
     ]);
     const labels = viewerSections.flatMap((section) =>
       section.entries.flatMap((entry) =>

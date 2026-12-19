@@ -21,7 +21,6 @@ const EMPTY_ROWS: never[] = [];
 type Navigate = (path: string) => void;
 
 export function useAgricultureTemporalWorkspace({
-  fieldId,
   currentFlightId,
   navigate,
   timeline,

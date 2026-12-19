@@ -37,7 +37,7 @@ describe("MenuContent nav selection", () => {
     expect(screen.getByRole("link", { name: "Agriculture" })).toHaveClass(
       "Mui-selected",
     );
-    expect(screen.getByRole("link", { name: "Video Analysis" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Video Analysis" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Missions" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "System" })).not.toBeInTheDocument();
   });
@@ -57,9 +57,9 @@ describe("MenuContent nav selection", () => {
     expect(screen.queryByRole("link", { name: "Applications" })).not.toBeInTheDocument();
     const applicationsToggle = screen.getByRole("button", { name: /Applications/i });
     await user.click(applicationsToggle);
-    expect(screen.getByRole("link", { name: "Warehouse" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Agriculture" })).toHaveAttribute(
       "href",
-      "/dashboard/warehouse",
+      "/dashboard/agriculture/fields",
     );
     expect(screen.queryByRole("link", { name: "System" })).not.toBeInTheDocument();
   });

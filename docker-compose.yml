@@ -167,20 +167,6 @@ services:
       retries: 5
       start_period: 20s
 
-  worker-warehouse:
-    extends:
-      service: worker
-    command: >
-      celery -A backend.entrypoints.workers.celery_app:celery_app worker
-      --loglevel=INFO --concurrency=1 --queues=warehouse-mapping --hostname=warehouse@%h
-    healthcheck:
-      test:
-        ["CMD-SHELL", "celery -A backend.entrypoints.workers.celery_app:celery_app inspect ping --destination=warehouse@$$HOSTNAME --timeout=2 | grep -q pong"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
-
   worker-video:
     extends:
       service: worker

@@ -1,5 +1,5 @@
 import { httpRequest } from "../../../shared/api/httpClient";
-import type { GridParams, GridPreviewResult, PatrolPreviewResult } from "../types";
+import type { GridParams, GridPreviewResult } from "../types";
 import type { LonLat } from "../../fields/types";
 
 export async function fetchGridPreview(
@@ -25,19 +25,6 @@ export async function fetchGridPreview(
       row_stride: gridParams.row_stride,
       row_phase_m: gridParams.row_phase_m,
     },
-    token,
-    signal,
-  });
-}
-
-export async function fetchPatrolPreview(
-  body: Record<string, unknown>,
-  token?: string | null,
-  signal?: AbortSignal,
-): Promise<PatrolPreviewResult> {
-  return httpRequest<PatrolPreviewResult>("/tasks/missions/private-patrol/preview", {
-    method: "POST",
-    body,
     token,
     signal,
   });

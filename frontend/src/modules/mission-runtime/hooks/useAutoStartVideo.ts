@@ -5,8 +5,6 @@ export function useAutoStartVideo({
   enabled,
   onError,
   resetKey,
-  apiBase: _apiBase,
-  getToken: _getToken,
 }: {
   apiBase?: string;
   getToken?: () => string | null;

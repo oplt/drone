@@ -4,7 +4,7 @@ import { menuItemClasses } from '@mui/material/MenuItem';
 import { pickersDayClasses, yearCalendarClasses } from '@mui/x-date-pickers';
 import { gray, brand } from '../themePrimitives';
 
-/* eslint-disable import/prefer-default-export, @typescript-eslint/no-explicit-any -- MUI picker theme map */
+/* eslint-disable @typescript-eslint/no-explicit-any -- MUI picker theme map */
 export const datePickersCustomizations: Record<string, any> = {
   MuiPickerPopper: {
     styleOverrides: {

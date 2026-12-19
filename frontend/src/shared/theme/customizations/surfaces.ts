@@ -6,7 +6,6 @@ import { radius, shape, tesla, teslaTransition } from '../themePrimitives';
 const panelRadius = shape.borderRadius * radius.md;
 const overlayRadius = shape.borderRadius * radius.sm;
 
-/* eslint-disable import/prefer-default-export */
 export const surfacesCustomizations: Components<Theme> = {
   MuiAccordion: {
     defaultProps: {

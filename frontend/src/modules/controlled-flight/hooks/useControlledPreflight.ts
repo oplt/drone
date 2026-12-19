@@ -11,8 +11,6 @@ type MissionStatusLike = {
   };
 };
 
-type ControlledPreflightProfile = "outdoor" | "warehouse";
-
 type ControlledPreflightInputs = {
   droneConnected: boolean;
   wsConnected: boolean;
@@ -37,7 +35,6 @@ export function useControlledPreflight({
   batteryPercent,
   telemetry,
   onFailed,
-  profile = "outdoor",
 }: {
   droneConnected: boolean;
   wsConnected: boolean;
@@ -50,7 +47,6 @@ export function useControlledPreflight({
   batteryPercent: number | null;
   telemetry: unknown;
   onFailed: () => void;
-  profile?: ControlledPreflightProfile;
 }) {
   const [controlledPreflight, setControlledPreflight] =
     useState<ControlledPreflightResult | null>(null);
@@ -82,9 +78,6 @@ export function useControlledPreflight({
     const telemetryHasVehicleData = telemetryRunning && hasPosition;
     const inferredGpsFixType =
       input.gpsFixType ?? (telemetryHasVehicleData ? 3 : null);
-    const gpsRequired = profile === "outdoor";
-    const ekfRequired = profile === "outdoor";
-    const compassRequired = profile === "outdoor";
     const checks = [
       {
         id: "drone-link",
@@ -106,16 +99,11 @@ export function useControlledPreflight({
       },
       {
         id: "position",
-        label: profile === "warehouse" ? "Local pose" : "Position lock",
-        ok: profile === "warehouse" ? true : hasPosition,
-        detail:
-          profile === "warehouse"
-            ? hasPosition
-              ? "Live pose data is available for warehouse mapping."
-              : "Warehouse mode can start without GPS; ROS/VIO pose is validated by the mapping bridge."
-            : hasPosition
-            ? "Live position data is available."
-            : "No valid position fix is available.",
+        label: "Position lock",
+        ok: hasPosition,
+        detail: hasPosition
+          ? "Live position data is available."
+          : "No valid position fix is available.",
       },
       {
         id: "heartbeat",
@@ -130,11 +118,9 @@ export function useControlledPreflight({
       {
         id: "gps-fix",
         label: "GPS fix",
-        ok: gpsRequired ? inferredGpsFixType != null && inferredGpsFixType >= 3 : true,
+        ok: inferredGpsFixType != null && inferredGpsFixType >= 3,
         detail:
-          !gpsRequired
-            ? "Not required for indoor warehouse mapping; use ROS/VIO/local pose."
-            : input.gpsFixType == null && telemetryHasVehicleData
+          input.gpsFixType == null && telemetryHasVehicleData
               ? "GPS fix type is not exposed, but live position data is available."
               : inferredGpsFixType == null
                 ? "No GPS fix data received."
@@ -143,11 +129,9 @@ export function useControlledPreflight({
       {
         id: "ekf",
         label: "EKF status",
-        ok: ekfRequired ? input.ekfOk !== false && telemetryHasVehicleData : true,
+        ok: input.ekfOk !== false && telemetryHasVehicleData,
         detail:
-          !ekfRequired && input.ekfOk == null
-            ? "Not exposed by this warehouse adapter; mapping bridge health handles estimator readiness."
-            : ekfRequired && input.ekfOk == null && telemetryHasVehicleData
+          input.ekfOk == null && telemetryHasVehicleData
               ? "EKF flag is not exposed; live position telemetry is available."
             : input.ekfOk == null
             ? "No EKF data received."
@@ -158,11 +142,9 @@ export function useControlledPreflight({
       {
         id: "compass",
         label: "Compass",
-        ok: compassRequired ? input.compassHealthy !== false && telemetryHasVehicleData : true,
+        ok: input.compassHealthy !== false && telemetryHasVehicleData,
         detail:
-          !compassRequired && input.compassHealthy == null
-            ? "Not required for indoor warehouse mapping; avoid magnetic gating near racks."
-            : compassRequired && input.compassHealthy == null && telemetryHasVehicleData
+          input.compassHealthy == null && telemetryHasVehicleData
               ? "Compass health flag is not exposed; live position telemetry is available."
             : input.compassHealthy == null
             ? "No compass data received."
@@ -197,7 +179,6 @@ export function useControlledPreflight({
     heartbeatReceived,
     missionStatus,
     onFailed,
-    profile,
     wsConnected,
   ]);
 

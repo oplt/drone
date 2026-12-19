@@ -60,15 +60,11 @@ export type LlmProviderSettings = {
 export type LlmTaskName =
   | "assistant"
   | "mission_planning"
-  | "private_patrol"
   | "alert_explanation"
   | "video_summary"
   | "telemetry_anomaly"
   | "offline_report"
-  | "warehouse_scan"
-  | "warehouse_inspection"
-  | "field_survey"
-  | "livestock";
+  | "field_survey";
 
 export type LlmSettingsPayload = {
   active_provider: LlmProviderId;

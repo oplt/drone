@@ -7,7 +7,6 @@ from . import (
     export_tasks,
     outbox_tasks,
     photogrammetry_tasks,
-    scheduling_tasks,
     video_analysis_tasks,
     vision_models_tasks,
     webhook_tasks,

@@ -1,20 +1,15 @@
 import type { ReactNode } from "react";
 import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded";
 import AgricultureIcon from "@mui/icons-material/Agriculture";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import EmojiNatureRoundedIcon from "@mui/icons-material/EmojiNatureRounded";
 import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
 import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import MapRoundedIcon from "@mui/icons-material/MapRounded";
 import PhotoCameraRoundedIcon from "@mui/icons-material/PhotoCameraRounded";
 import PrecisionManufacturingRoundedIcon from "@mui/icons-material/PrecisionManufacturingRounded";
 import QueryStatsRoundedIcon from "@mui/icons-material/QueryStatsRounded";
-import SecurityRoundedIcon from "@mui/icons-material/SecurityRounded";
 import SportsEsportsRoundedIcon from "@mui/icons-material/SportsEsportsRounded";
-import VideocamRoundedIcon from "@mui/icons-material/VideocamRounded";
 import VisibilityRoundedIcon from "@mui/icons-material/VisibilityRounded";
 import GavelRoundedIcon from "@mui/icons-material/GavelRounded";
-import WarehouseRoundedIcon from "@mui/icons-material/WarehouseRounded";
 import AdminPanelSettingsRoundedIcon from "@mui/icons-material/AdminPanelSettingsRounded";
 import {
   capabilitiesForRole,
@@ -103,28 +98,10 @@ export const dashboardNavigationSections: DashboardNavSection[] = [
             capability: "applications.agriculture",
           },
           {
-            text: "Property Inspection",
-            icon: <SecurityRoundedIcon />,
-            path: "/dashboard/property-patrol",
-            capability: "applications.property",
-          },
-          {
-            text: "Warehouse",
-            icon: <WarehouseRoundedIcon />,
-            path: "/dashboard/warehouse",
-            capability: "applications.warehouse",
-          },
-          {
             text: "Photogrammetry",
             icon: <PhotoCameraRoundedIcon />,
             path: "/dashboard/photogrammetry",
             capability: "applications.photogrammetry",
-          },
-          {
-            text: "Animal Farm",
-            icon: <EmojiNatureRoundedIcon />,
-            path: "/dashboard/animalfarm",
-            capability: "applications.animalfarm",
           },
         ],
       },
@@ -138,18 +115,6 @@ export const dashboardNavigationSections: DashboardNavSection[] = [
         icon: <VisibilityRoundedIcon />,
         path: "/dashboard/agriculture/vision-models",
         capability: "ai.datasets",
-      },
-      {
-        text: "Video Analysis",
-        icon: <VideocamRoundedIcon />,
-        path: "/dashboard/video-analysis",
-        capability: "ai.video_analysis",
-      },
-      {
-        text: "Automations",
-        icon: <ContentCopyRoundedIcon />,
-        path: "/dashboard/templates",
-        capability: "ai.automations",
       },
       {
         text: "Governance Queue",

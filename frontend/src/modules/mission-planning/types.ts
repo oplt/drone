@@ -32,9 +32,3 @@ export type GridPreviewResult = {
   work_leg_mask?: boolean[];
   stats?: GridPreviewStats | null;
 };
-
-export type PatrolPreviewResult = {
-  waypoints: GridPreviewWaypoint[];
-  work_leg_mask?: boolean[];
-  stats?: GridPreviewStats | null;
-};

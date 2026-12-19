@@ -21,15 +21,11 @@ export const PROVIDER_LABELS: Record<LlmProviderId, string> = {
 export const TASK_LABELS: Record<LlmTaskName, string> = {
   assistant: "General AI assistant",
   mission_planning: "Mission planning",
-  private_patrol: "Private patrol analysis",
   alert_explanation: "Alert explanation",
   video_summary: "Video/object summary",
   telemetry_anomaly: "Telemetry anomaly",
   offline_report: "Offline report",
-  warehouse_scan: "Warehouse scan quality",
-  warehouse_inspection: "Warehouse inspection",
   field_survey: "Field / agriculture survey",
-  livestock: "Livestock operations",
 };
 
 const defaultProviderSettings = (
@@ -76,15 +72,11 @@ export const DEFAULT_TASK_DEFAULTS: Record<
 > = {
   assistant: { provider: "ollama", model: "" },
   mission_planning: { provider: "openai", model: "" },
-  private_patrol: { provider: "ollama", model: "" },
   alert_explanation: { provider: "ollama", model: "" },
   video_summary: { provider: "ollama", model: "" },
   telemetry_anomaly: { provider: "ollama", model: "" },
   offline_report: { provider: "ollama", model: "" },
-  warehouse_scan: { provider: "ollama", model: "" },
-  warehouse_inspection: { provider: "ollama", model: "" },
   field_survey: { provider: "openai", model: "" },
-  livestock: { provider: "ollama", model: "" },
 };
 
 export const DEFAULT_LLM_PROFILES: LlmProfile[] = [

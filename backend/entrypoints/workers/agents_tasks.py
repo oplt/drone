@@ -12,9 +12,6 @@ from backend.modules.agents.idempotency import derive_agent_idempotency_key
 from backend.modules.agents.llm import close_ai_gateway
 from backend.modules.agents.schemas import AgentContext, MissionAgentId
 from backend.modules.agents.worker_service import execute_agent
-from backend.modules.agents.worker_service import (
-    summarize_property_patrol_incident as summarize_incident,
-)
 from backend.shared.worker_idempotency import (
     WorkerTaskClaim,
     claim_worker_task,
@@ -66,12 +63,3 @@ def run_agent_task(self, *, agent_id: str, context: dict[str, Any]) -> dict[str,
             exc=exc,
             countdown=retry_delay_seconds(attempt=self.request.retries, max_seconds=120),
         ) from exc
-
-
-@celery_app.task(
-    name="agents.summarize_property_patrol_incident",
-    time_limit=600,
-    soft_time_limit=540,
-)
-def summarize_property_patrol_incident(*, incident_id: int) -> dict[str, Any]:
-    return _worker_loop.run(summarize_incident(incident_id=incident_id))

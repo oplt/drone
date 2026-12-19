@@ -55,12 +55,7 @@ def mission_type_value(mission_type: Any) -> str:
 
 
 def explicit_sim_home_fallback_enabled() -> bool:
-    warehouse_bridge_flow = settings.WAREHOUSE_BRIDGE_FLOW.strip().lower()
-    if warehouse_bridge_flow == "gazebo":
-        return True
     if env_truthy(settings.sim_mode) or env_truthy(settings.indoor_nav):
-        return True
-    if env_truthy(settings.warehouse_gazebo_sim):
         return True
     return False
 

@@ -469,7 +469,6 @@ class RuntimeSettings(BaseSettings):
     PHOTOGRAMMETRY_ASSET_SIGNING_SECRET: str = ""
 
     # Warehouse perception bridge removed; fields remain only for backward-compatible settings.
-    WAREHOUSE_BRIDGE_FLOW: str = "disabled"
     WAREHOUSE_ROS_BRIDGE_URL: str = ""
     WAREHOUSE_ROS_WS_URL: str = ""
     WAREHOUSE_ROS_CAPTURE_ROOT: str = "backend/storage/warehouse"
@@ -564,7 +563,6 @@ class RuntimeSettings(BaseSettings):
     celery_broker_url: str = "redis://localhost:6379/0"
     celery_result_backend: str = ""
     celery_default_queue: str = "default"
-    celery_warehouse_mapping_queue: str = "warehouse-mapping"
     celery_video_analysis_queue: str = "video-analysis"
     celery_agriculture_ingest_queue: str = "agriculture-ingest"
     celery_agriculture_quality_queue: str = "agriculture-quality"
