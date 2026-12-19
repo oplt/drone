@@ -12,12 +12,9 @@ from backend.modules.agents.context_builders import (
     build_livestock_plan_context,
     build_patrol_incident_context,
     build_property_patrol_incident_context,
-    build_warehouse_inspection_context,
-    build_warehouse_scan_context,
 )
 from backend.modules.agents.schemas import AgentContext, AgentPhase, MissionAgentId
 from backend.modules.agents.service import mission_agent_service
-from backend.modules.livestock.models import Herd, HerdTask
 from backend.modules.missions.flight_models import Flight
 from backend.modules.missions.runtime_models import MissionRuntime
 from backend.modules.patrol.models import PatrolIncident
@@ -26,7 +23,6 @@ from backend.modules.property_patrol.models import (
     PropertyPatrolSite,
     PropertyPatrolTemplate,
 )
-from backend.modules.warehouse.models import WarehouseInspectionMission, WarehouseMap
 
 
 async def _resolve_context_scope(db: Any, context: AgentContext) -> AgentContext:
@@ -45,22 +41,6 @@ async def _resolve_context_scope(db: Any, context: AgentContext) -> AgentContext
         runtime = await db.scalar(statement)
         if runtime is not None:
             org_id, user_id = runtime.org_id, runtime.user_id
-    elif payload.get("warehouse_map_id"):
-        warehouse_map = await db.get(WarehouseMap, int(payload["warehouse_map_id"]))
-        if warehouse_map is not None:
-            org_id, user_id = warehouse_map.org_id, warehouse_map.owner_id
-    elif payload.get("inspection_mission_id"):
-        row = await db.execute(
-            select(WarehouseMap.org_id, WarehouseMap.owner_id)
-            .join(
-                WarehouseInspectionMission,
-                WarehouseInspectionMission.warehouse_map_id == WarehouseMap.id,
-            )
-            .where(WarehouseInspectionMission.id == int(payload["inspection_mission_id"]))
-        )
-        resolved = row.one_or_none()
-        if resolved is not None:
-            org_id, user_id = resolved
     elif payload.get("property_patrol_incident_id"):
         row = await db.execute(
             select(PropertyPatrolSite.org_id, PropertyPatrolSite.owner_id)
@@ -78,12 +58,6 @@ async def _resolve_context_scope(db: Any, context: AgentContext) -> AgentContext
             select(Flight.org_id)
             .join(PatrolIncident, PatrolIncident.flight_id == Flight.id)
             .where(PatrolIncident.id == int(payload["patrol_incident_id"]))
-        )
-    elif payload.get("livestock_task_id"):
-        org_id = await db.scalar(
-            select(Herd.org_id)
-            .join(HerdTask, HerdTask.herd_id == Herd.id)
-            .where(HerdTask.id == int(payload["livestock_task_id"]))
         )
     return context.model_copy(update={"org_id": org_id, "user_id": user_id})
 
@@ -106,26 +80,6 @@ async def _hydrate_context(
             await build_property_patrol_incident_context(
                 db,
                 incident_id=int(payload["property_patrol_incident_id"]),
-                org_id=context.org_id,
-                user_id=context.user_id,
-            )
-        )
-    elif agent_id == MissionAgentId.WAREHOUSE_SCAN and payload.get("warehouse_map_id"):
-        payload.update(
-            await build_warehouse_scan_context(
-                db,
-                warehouse_map_id=int(payload["warehouse_map_id"]),
-                capture_result=payload.get("capture_result"),
-                client_flight_id=context.client_flight_id,
-                org_id=context.org_id,
-                user_id=context.user_id,
-            )
-        )
-    elif agent_id == MissionAgentId.WAREHOUSE_INSPECTION and payload.get("inspection_mission_id"):
-        payload.update(
-            await build_warehouse_inspection_context(
-                db,
-                inspection_mission_id=int(payload["inspection_mission_id"]),
                 org_id=context.org_id,
                 user_id=context.user_id,
             )

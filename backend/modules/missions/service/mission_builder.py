@@ -180,49 +180,8 @@ def build_mission(payload: MissionCreateIn, *, owner_id: int | None = None) -> A
         MissionType.WAREHOUSE_INSPECTION,
         MissionType.INDOOR_EXPLORATION,
     }:
-        if payload.mission_type == MissionType.WAREHOUSE_SCAN:
-            scan = payload.warehouse_scan
-            if scan is None:
-                raise ValueError("mission_type='warehouse_scan' requires warehouse_scan params")
-            from backend.modules.warehouse.planning.mission import (
-                WarehouseScanMissionParams,
-                build_warehouse_scan_mission,
-            )
-
-            scan_params = (
-                scan
-                if isinstance(scan, WarehouseScanMissionParams)
-                else WarehouseScanMissionParams.model_validate(scan)
-            )
-            return build_warehouse_scan_mission(
-                base_height_m=float(payload.cruise_alt),
-                scan=scan_params,
-                owner_id=owner_id,
-            )
-        if payload.mission_type == MissionType.WAREHOUSE_INSPECTION:
-            raise ValueError(
-                "mission_type='warehouse_inspection' must be created via "
-                "POST /warehouse/inspection-missions so local scan poses and results are persisted."
-            )
-        exploration = payload.warehouse_scan
-        if exploration is None:
-            raise ValueError(
-                "mission_type='indoor_exploration' requires warehouse_scan exploration params"
-            )
-        from backend.modules.warehouse.planning.exploration import (
-            WarehouseExplorationMissionParams,
-            build_unknown_warehouse_exploration_mission,
-        )
-
-        exploration_params = (
-            exploration
-            if isinstance(exploration, WarehouseExplorationMissionParams)
-            else WarehouseExplorationMissionParams.model_validate(exploration)
-        )
-        return build_unknown_warehouse_exploration_mission(
-            hover_alt_m=float(payload.cruise_alt),
-            exploration=exploration_params,
-            owner_id=owner_id,
+        raise ValueError(
+            f"mission_type={payload.mission_type.value!r} is no longer supported"
         )
 
     if payload.mission_type in {

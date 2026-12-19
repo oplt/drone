@@ -483,7 +483,7 @@ class RuntimeSettings(BaseSettings):
     WAREHOUSE_ROS_WORKSPACE_SETUP_FILE: str = (
         "/home/polat/Desktop/Projects/drone_app/ros2_ws/install/setup.bash"
     )
-    WAREHOUSE_NVBLOX_LAUNCH_PACKAGE: str = "drone_gz_bridge"
+    WAREHOUSE_NVBLOX_LAUNCH_PACKAGE: str = ""
     WAREHOUSE_NVBLOX_LAUNCH_FILE: str = "warehouse_nvblox.launch.py"
     WAREHOUSE_NVBLOX_LAUNCH_ARGS: str = (
         "use_sim_time:=true "

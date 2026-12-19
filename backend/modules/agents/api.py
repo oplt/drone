@@ -12,8 +12,6 @@ from backend.modules.agents.context_builders import (
     build_field_survey_context,
     build_patrol_incident_context,
     build_property_patrol_incident_context,
-    build_warehouse_inspection_context,
-    build_warehouse_scan_context,
 )
 from backend.modules.agents.registry import get, list_agents
 from backend.modules.agents.repository import AgentRunRepository
@@ -78,33 +76,6 @@ async def run_agent_on_demand(
         raise public_error(404, "AGENT_NOT_FOUND", "Agent definition not found") from exc
 
     structured = dict(payload.structured_payload)
-    if payload.warehouse_map_id is not None:
-        structured["warehouse_map_id"] = payload.warehouse_map_id
-        try:
-            structured.update(
-                await build_warehouse_scan_context(
-                    db,
-                    warehouse_map_id=payload.warehouse_map_id,
-                    client_flight_id=payload.client_flight_id,
-                    org_id=getattr(user, "org_id", None),
-                    user_id=int(user.id),
-                )
-            )
-        except ValueError as exc:
-            raise public_error(404, "AGENT_CONTEXT_NOT_FOUND", "Agent context not found") from exc
-    if payload.inspection_mission_id is not None:
-        structured["inspection_mission_id"] = payload.inspection_mission_id
-        try:
-            structured.update(
-                await build_warehouse_inspection_context(
-                    db,
-                    inspection_mission_id=payload.inspection_mission_id,
-                    org_id=getattr(user, "org_id", None),
-                    user_id=int(user.id),
-                )
-            )
-        except ValueError as exc:
-            raise public_error(404, "AGENT_CONTEXT_NOT_FOUND", "Agent context not found") from exc
     if payload.patrol_incident_id is not None:
         structured["patrol_incident_id"] = payload.patrol_incident_id
         try:

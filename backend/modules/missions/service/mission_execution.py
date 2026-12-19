@@ -18,7 +18,6 @@ from backend.modules.missions.service.command_applicator import (
     _sync_runtime_flight_id_from_orchestrator,
 )
 from backend.modules.vehicle_runtime.vehicle_port import MissionAbortRequested
-from backend.modules.warehouse.exceptions import WarehouseMissionFailure
 
 logger = logging.getLogger(__name__)
 
@@ -52,18 +51,6 @@ async def execute_mission(
         terminal_state = "aborted"
         terminal_error = str(exc)
         logger.warning("🛑 Mission '%s' aborted: %s", mission_name, exc)
-    except WarehouseMissionFailure as exc:
-        terminal_error = str(exc.message or exc)
-        if exc.stage == "capture" and exc.action == "complete":
-            terminal_state = "completed"
-            logger.warning(
-                "⚠️ Mission '%s' flight completed with mapping failure: %s",
-                mission_name,
-                exc.message or exc,
-            )
-        else:
-            terminal_state = "failed"
-            logger.warning("🛑 Mission '%s' failed: %s", mission_name, exc)
     except asyncio.CancelledError:
         terminal_state = "failed"
         terminal_error = "Mission task cancelled unexpectedly"

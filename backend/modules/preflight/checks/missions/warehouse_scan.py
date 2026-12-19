@@ -599,12 +599,11 @@ class WarehouseScanMissionPreflight(MissionPreflightBase):
     def check_lidar_health(self) -> CheckResult:
         components = self._perception_components()
         raw_lidar_healthy = components.get("raw_lidar_healthy")
-        from backend.modules.warehouse.service.live_map_config import (
-            persist_raw_lidar_layer,
-            raw_lidar_enabled,
-        )
-
-        raw_lidar_required = raw_lidar_enabled() or persist_raw_lidar_layer()
+        raw_lidar_enabled = env_truthy(
+            settings.warehouse_live_map_raw_lidar_enabled
+        ) or env_truthy(settings.warehouse_include_raw_lidar_preview)
+        persist_raw_lidar_layer = env_truthy(settings.warehouse_persist_raw_lidar_layer)
+        raw_lidar_required = raw_lidar_enabled or persist_raw_lidar_layer
         if raw_lidar_healthy is True:
             return CheckResult(
                 name="Warehouse LiDAR",

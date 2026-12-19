@@ -68,7 +68,6 @@ celery_app.conf.update(
     task_queues=(
         Queue(CELERY_DEFAULT_QUEUE),
         Queue(CELERY_PHOTOGRAMMETRY_QUEUE),
-        Queue(CELERY_WAREHOUSE_MAPPING_QUEUE),
         Queue(CELERY_VIDEO_ANALYSIS_QUEUE),
         Queue(CELERY_VISION_TRAINING_QUEUE),
         Queue("scheduling"),
@@ -76,8 +75,6 @@ celery_app.conf.update(
     ),
     task_routes={
         "photogrammetry.process_job": {"queue": CELERY_PHOTOGRAMMETRY_QUEUE},
-        "warehouse_mapping.process_job": {"queue": CELERY_WAREHOUSE_MAPPING_QUEUE},
-        "warehouse_mapping.extract_structure": {"queue": CELERY_WAREHOUSE_MAPPING_QUEUE},
         "video_analysis.process_job": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
         "video_analysis.reconcile_stale_jobs": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
         "video_analysis.reconcile_staged_storage_objects": {"queue": CELERY_VIDEO_ANALYSIS_QUEUE},
@@ -198,6 +195,5 @@ from backend.entrypoints.workers import (  # noqa: E402, F401
     video_analysis_tasks,
     vision_models_tasks,
     vision_prelabel_tasks,
-    warehouse_mapping_tasks,
     webhook_tasks,
 )

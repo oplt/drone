@@ -9,7 +9,7 @@ import {
   sendMissionCommand,
 } from "../api/missionsApi";
 import { fetchOpsHealth } from "../api/telemetryApi";
-import { buildMissionTimeline } from "../lib/missionTimeline";
+import { buildMissionTimeline } from "../utils/missionTimeline";
 import type {
   MissionCommand,
   MissionCommandAuditResponse,

@@ -84,7 +84,7 @@ export DRONE_AUTOPILOT
 export DRONE_SIMULATOR
 
 DEV_PROCS := redis backend frontend
-WAREHOUSE_PROCS := redis backend frontend warehouse_mapping_worker
+WAREHOUSE_PROCS := redis backend frontend
 ifeq ($(OPEN_BROWSER),1)
 DEV_PROCS += browser
 WAREHOUSE_PROCS += browser

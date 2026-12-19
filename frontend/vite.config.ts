@@ -76,11 +76,6 @@ export default defineConfig({
         target: "http://localhost:8000",
         changeOrigin: true,
       },
-      "/warehouse": {
-        target: "http://localhost:8000",
-        changeOrigin: true,
-        ws: true,
-      },
       "/video-analysis": {
         target: "http://localhost:8000",
         changeOrigin: true,
@@ -90,10 +85,6 @@ export default defineConfig({
         changeOrigin: true,
       },
       "/analytics": {
-        target: "http://localhost:8000",
-        changeOrigin: true,
-      },
-      "/livestock": {
         target: "http://localhost:8000",
         changeOrigin: true,
       },

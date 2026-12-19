@@ -29,8 +29,6 @@ from backend.modules.alerts.recipient_parsing import parse_delimited_tokens
 from backend.modules.alerts.repository import AlertRepository
 from backend.modules.automation.outbox_repository import OutboxRepository
 from backend.modules.geofences.models import Geofence
-from backend.modules.livestock.models import Herd
-from backend.modules.livestock.risk_service import RiskEngine
 from backend.modules.patrol.service.mission_runtime_store import mission_runtime_store
 
 logger = logging.getLogger(__name__)
@@ -40,7 +38,6 @@ MANAGED_RULE_TYPES = (
     "low_battery",
     "weak_link",
     "high_wind",
-    "herd_isolation",
 )
 
 
@@ -61,7 +58,6 @@ class AlertEngine:
         self._running = False
         self._repo = AlertRepository()
         self._outbox = OutboxRepository()
-        self._risk = RiskEngine()
         self._last_db_error_log_at = 0.0
 
     async def start(self) -> None:
@@ -241,7 +237,6 @@ class AlertEngine:
                 telemetry_envelope.emitted_at.timestamp() if telemetry_envelope else None,
             )
         )
-        signals.extend(await self._evaluate_herd_signals(db))
         return signals
 
     async def _evaluate_drone_signals(
@@ -370,60 +365,6 @@ class AlertEngine:
                             },
                         )
                     )
-
-        return signals
-
-    async def _evaluate_herd_signals(self, db: AsyncSession) -> list[AlertSignal]:
-        signals: list[AlertSignal] = []
-
-        herd_ids = self._parse_int_csv(settings.alerts_monitor_herd_ids)
-        max_herds = max(1, int(getattr(settings, "alerts_max_herds_per_cycle", 100)))
-        if not herd_ids:
-            rows = await db.execute(select(Herd.id).limit(max_herds))
-            herd_ids = [int(r[0]) for r in rows.all()]
-        else:
-            herd_ids = herd_ids[:max_herds]
-        if not herd_ids:
-            return signals
-
-        threshold = float(settings.alerts_herd_isolation_threshold_m or 250.0)
-        try:
-            isolation_alerts = await self._risk.isolation_alerts_for_herds(
-                db,
-                herd_ids=herd_ids,
-                threshold_m=threshold,
-            )
-        except Exception:
-            logger.exception("Failed to evaluate herd isolation for herd_ids=%s", herd_ids)
-            return signals
-
-        for item in isolation_alerts:
-            animal_id = item.get("animal_id")
-            collar_id = item.get("collar_id")
-            herd_id = int(item.get("herd_id") or 0)
-            distance = self._to_float(item.get("distance_to_nearest_m"))
-            signals.append(
-                AlertSignal(
-                    rule_type="herd_isolation",
-                    dedupe_key=f"herd.isolation.{herd_id}.{animal_id}",
-                    source="herd",
-                    severity="high",
-                    title="Herd Isolation",
-                    message=(
-                        f"Animal {collar_id or animal_id} in herd {herd_id} is isolated by "
-                        f"{(distance or 0.0):.0f}m (threshold {threshold:.0f}m)."
-                    ),
-                    meta_data={
-                        "herd_id": herd_id,
-                        "animal_id": animal_id,
-                        "collar_id": collar_id,
-                        "distance_to_nearest_m": distance,
-                        "threshold_m": threshold,
-                        "lat": item.get("lat"),
-                        "lon": item.get("lon"),
-                    },
-                )
-            )
 
         return signals
 

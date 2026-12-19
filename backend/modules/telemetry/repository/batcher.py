@@ -12,7 +12,7 @@ from backend.modules.missions.flight_models import (
 )
 
 if TYPE_CHECKING:
-    from backend.core.events.envelopes import TelemetryEnvelopeV1
+    from backend.core.events.envelope import TelemetryEnvelopeV1
     from backend.modules.telemetry.repository import TelemetryRepository
 
 logger = logging.getLogger(__name__)

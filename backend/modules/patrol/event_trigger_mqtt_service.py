@@ -90,6 +90,7 @@ class PatrolEventTriggerMqttService:
                 client_id=client_id,
                 topics=[(topic, 1)],
                 on_message=self._handle_message_sync,
+                max_retries=1,
             )
         except Exception as exc:
             logger.warning(

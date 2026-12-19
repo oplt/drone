@@ -40,7 +40,6 @@ from backend.modules.integrations.api import router as integrations_router
 from backend.modules.integrations.webhooks.api import router as webhooks_router
 from backend.modules.irrigation.api import router as irrigation_router
 from backend.modules.irrigation.asset_api import router as irrigation_asset_router
-from backend.modules.livestock.api import router as animal_farm_router
 from backend.modules.mapping.api import router as mapping_router
 from backend.modules.media.api import router as video_router
 from backend.modules.missions.api.routes import router as missions_router
@@ -61,7 +60,6 @@ from backend.modules.telemetry.websocket_api import router as websockets_router
 from backend.modules.vehicle_runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
 from backend.modules.video_analysis.api import router as video_analysis_router
 from backend.modules.vision_models.api import router as vision_models_router
-from backend.modules.warehouse.api import router as warehouse_router
 from backend.observability.correlation import CorrelationMiddleware
 from backend.observability.event_loop_lag import event_loop_lag_monitor
 from backend.observability.metrics import setup_metrics
@@ -107,10 +105,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("Operational alert engine started")
 
     from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
-    from backend.modules.warehouse.service.live_map_stream import warehouse_live_map_stream
 
     await telemetry_manager.initialize()
-    await warehouse_live_map_stream.initialize()
 
     await patrol_event_trigger_mqtt.start()
 
@@ -131,10 +127,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger.info("Patrol event-trigger MQTT subscriber stopped")
 
     from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
-    from backend.modules.warehouse.service.live_map_stream import warehouse_live_map_stream
 
     await telemetry_manager.shutdown()
-    await warehouse_live_map_stream.shutdown()
 
     await ai_gateway.close()
     await close_redis_client()
@@ -222,7 +216,6 @@ app.include_router(ai_router)
 app.include_router(agents_router)
 app.include_router(analytics_router)
 app.include_router(geofence_router)
-app.include_router(animal_farm_router)
 app.include_router(fields_router)
 app.include_router(irrigation_router)
 app.include_router(irrigation_asset_router)
@@ -243,7 +236,6 @@ app.include_router(integrations_router)
 app.include_router(deliverables_share_router)
 app.include_router(video_analysis_router)
 app.include_router(vision_models_router)
-app.include_router(warehouse_router)
 app.include_router(observability_router)
 
 mapping_assets_dir = Path(settings.PHOTOGRAMMETRY_STORAGE_DIR).resolve()

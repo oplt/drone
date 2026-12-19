@@ -55,12 +55,6 @@ const VisionTrainingRunPage = lazyWithStaleChunkReload(
 const AgricultureLabelingWorkspace = lazyWithStaleChunkReload(
   () => import("../../modules/agriculture/views/LabelingWorkspace"),
 );
-const WarehousePage = lazyWithStaleChunkReload(
-  () => import("../../modules/warehouse"),
-);
-const AnimalFarmPage = lazyWithStaleChunkReload(
-  () => import("../../modules/animal-farm"),
-);
 const PropertyPatrolPage = lazyWithStaleChunkReload(
   () => import("../../modules/property-patrol"),
 );
@@ -172,10 +166,6 @@ export function AppRouter() {
             element={renderMapRoute(<PhotoGrammetryPage />)}
           />
           <Route
-            path="animalfarm"
-            element={renderMapRoute(<AnimalFarmPage />)}
-          />
-          <Route
             path="privatepatrol"
             element={<Navigate to="/dashboard/property-patrol" replace />}
           />
@@ -211,10 +201,6 @@ export function AppRouter() {
           <Route
             path="agriculture/vision-models/datasets/:datasetId/label"
             element={renderLazyRoute(<AgricultureLabelingWorkspace />)}
-          />
-          <Route
-            path="warehouse"
-            element={renderMapRoute(<WarehousePage />)}
           />
           <Route path="admin" element={renderLazyRoute(<AdminPage />)} />
           <Route

@@ -4,8 +4,6 @@ import math
 from typing import Any
 
 from backend.modules.missions.flight_profile import INDOOR_MISSION_TYPES
-from backend.modules.missions.schemas.mission_types import MissionType
-from backend.modules.warehouse.service.warehouse_preflight import uses_warehouse_ros_preflight
 
 
 def is_outdoor_preflight_mission(mission_type: str | None) -> bool:
@@ -13,11 +11,7 @@ def is_outdoor_preflight_mission(mission_type: str | None) -> bool:
     if not mission_type:
         return True
     normalized = str(mission_type).strip().lower()
-    if uses_warehouse_ros_preflight(normalized):
-        return False
     if normalized in INDOOR_MISSION_TYPES:
-        return False
-    if normalized == MissionType.WAREHOUSE_INSPECTION.value:
         return False
     return True
 

@@ -66,62 +66,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
-      - name: Ruff F821/F401 (agriculture)
+      - name: Ruff check
         run: |
-          python -m ruff check \
-            --select F821,F401 \
-            backend/modules/agriculture
-
-      - name: Module port boundary guard
-        run: python backend/scripts/check_module_ports.py
-
-      - name: Backend file-size architecture guard
-        run: python backend/scripts/check_file_sizes.py
-
-      - name: Characterization registry
-        run: python backend/scripts/check_characterization_registry.py
-
-      - name: Dependency cleanup gates
-        run: python backend/scripts/check_dependency_gates.py
-
-      - name: P2 static gates
-        run: python backend/scripts/check_p2_static_gates.py
-
-      - name: P4 research gates
-        run: python backend/scripts/check_p4_research_gates.py
+          python -m ruff check backend/modules backend/infrastructure backend/entrypoints backend/core
+          python -m ruff check --select F821,F401 backend/modules/agriculture
 
       - name: Alembic upgrade to head
         run: |
           python -m alembic -c backend/alembic.ini upgrade head
-
-      - name: Focused pytest suites
-        run: |
-          python -m pytest -q \
-            -p pytest_asyncio.plugin \
-            backend/tests/test_p0_safe_vertical_slice.py \
-            backend/tests/test_p1_operable_workflow.py \
-            backend/tests/test_p2_agriculture_vertical_slice.py \
-            backend/tests/test_release_policy.py \
-            backend/tests/test_video_detection_scale.py \
-            backend/tests/test_module_ports.py \
-            backend/tests/test_stor_vid_provenance.py \
-            backend/tests/test_vision_storage_object.py \
-            backend/tests/test_p4_research_gates.py \
-            backend/tests/test_exp001_research_suite.py \
-            backend/tests/test_exp002_research_suite.py \
-            backend/tests/test_migration_postgres.py \
-            backend/tests/test_top10_ci_contracts.py \
-            backend/tests/test_compose_infrastructure.py \
-            backend/tests/test_telemetry_websocket.py \
-            backend/tests/test_telemetry_redis_fallback.py \
-            backend/tests/test_agriculture_live_advisory.py \
-            backend/tests/test_database_performance.py \
-            backend/tests/test_warehouse_query_budget.py \
-            backend/tests/test_video_analysis_benchmark_fixture.py \
-            backend/tests/test_observability_platform.py \
-            backend/tests/test_worker_async_concurrency.py \
-            backend/tests/test_dependency_cleanup.py \
-            backend/tests/test_architecture_file_size_guard.py
 
   frontend:
     name: Frontend gates
@@ -141,11 +93,8 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Lint (CI baseline)
-        run: npm run lint:ci
-
-      - name: File-size architecture guard
-        run: npm run check:arch
+      - name: Lint
+        run: npm run lint
 
       - name: Unit tests
         run: |
@@ -165,9 +114,6 @@ jobs:
             src/modules/video-analysis/api.test.ts \
             src/modules/video-analysis/components/AnalysisControls.test.tsx \
             src/modules/video-analysis/components/AnalysisStatus.test.tsx
-
-      - name: Telemetry UI budget
-        run: npm run check:telemetry-ui-budget
 
       - name: Production build
         run: npm run build

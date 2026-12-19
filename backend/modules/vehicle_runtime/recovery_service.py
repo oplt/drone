@@ -129,88 +129,70 @@ class RuntimeRecoveryServiceMixin:
             "altitude_agl": alt,
         }
 
-        from backend.modules.warehouse.service.warehouse_preflight import (
-            run_warehouse_ros_preflight_report,
-            uses_warehouse_ros_preflight,
+        vehicle_state = await run_blocking(
+            self.drone.get_telemetry,
+            boundary="mavlink",
+            operation="get_telemetry",
+            timeout_s=10.0,
         )
+        orchestrator = PreflightOrchestrator(config=kwargs.pop("preflight_config", {}))
+        config_overrides = dict(kwargs.pop("config_overrides", {}) or {})
+        runtime_preflight = {
+            "ENFORCE_PREFLIGHT_RANGE": settings.enforce_preflight_range,
+            "HDOP_MAX": settings.HDOP_MAX,
+            "SAT_MIN": settings.SAT_MIN,
+            "HOME_MAX_DIST": settings.HOME_MAX_DIST,
+            "GPS_FIX_TYPE_MIN": settings.GPS_FIX_TYPE_MIN,
+            "EKF_THRESHOLD": settings.EKF_THRESHOLD,
+            "COMPASS_HEALTH_REQUIRED": settings.COMPASS_HEALTH_REQUIRED,
+            "BATTERY_MIN_V": settings.BATTERY_MIN_V,
+            "BATTERY_MIN_PERCENT": settings.BATTERY_MIN_PERCENT,
+            # Legacy aliases still used by some checks.
+            "BATTERY_RESERVE_PCT": settings.BATTERY_MIN_PERCENT,
+            "HEARTBEAT_MAX_AGE": settings.HEARTBEAT_MAX_AGE,
+            "MSG_RATE_MIN_HZ": settings.MSG_RATE_MIN_HZ,
+            "RTL_MIN_ALT": settings.RTL_MIN_ALT,
+            "MIN_CLEARANCE": settings.MIN_CLEARANCE,
+            "MIN_CLEARANCE_M": settings.MIN_CLEARANCE,
+            "AGL_MIN": settings.AGL_MIN,
+            "AGL_MAX": settings.AGL_MAX,
+            "MAX_RANGE_M": settings.MAX_RANGE_M,
+            "MAX_WAYPOINTS": settings.MAX_WAYPOINTS,
+            "NFZ_BUFFER_M": settings.NFZ_BUFFER_M,
+            "A_LAT_MAX": settings.A_LAT_MAX,
+            "BANK_MAX_DEG": settings.BANK_MAX_DEG,
+            "TURN_PENALTY_S": settings.TURN_PENALTY_S,
+            "WP_RADIUS_M": settings.WP_RADIUS_M,
+            "WEATHER_PREFLIGHT_ENABLED": settings.weather_preflight_enabled,
+            "WEATHER_CACHE_TTL_S": settings.weather_cache_ttl_s,
+            "WEATHER_API_FAIL_POLICY": settings.weather_api_fail_policy,
+            "WIND_MAX": settings.WIND_MAX,
+            "GUST_MAX": settings.GUST_MAX,
+            "WEATHER_MAX_PRECIP_MM": settings.weather_max_precip_mm,
+            "WEATHER_MIN_VISIBILITY_M": settings.weather_min_visibility_m,
+            "WEATHER_MAX_CLOUD_COVER_PCT": settings.weather_max_cloud_cover_pct,
+            "WEATHER_MIN_TEMP_C": settings.weather_min_temp_c,
+            "WEATHER_MAX_TEMP_C": settings.weather_max_temp_c,
+            "WEATHER_BLOCKED_CODES": settings.weather_blocked_codes,
+            "WEATHER_WARN_CODES": settings.weather_warn_codes,
+            "KMI_RMI_VALIDATION_ENABLED": settings.kmi_rmi_validation_enabled,
+            "KMI_RMI_MAX_OBS_AGE_HOURS": settings.kmi_rmi_max_obs_age_hours,
+            "KMI_RMI_WIND_DELTA_WARN_MPS": settings.kmi_rmi_wind_delta_warn_mps,
+            "KMI_RMI_WIND_DELTA_BLOCK_MPS": settings.kmi_rmi_wind_delta_block_mps,
+            "OPEN_METEO_BASE_URL": settings.open_meteo_base_url,
+            "KMI_RMI_WFS_BASE_URL": settings.kmi_rmi_wfs_base_url,
+        }
+        for key, value in runtime_preflight.items():
+            config_overrides.setdefault(key, value)
 
-        mission_type = str(mission_data.get("type") or "").lower()
-        if uses_warehouse_ros_preflight(mission_type):
-            report = await run_warehouse_ros_preflight_report(
-                mission_data,
-                cruise_alt=alt,
-                flight_id=str(self._flight_id) if self._flight_id is not None else None,
-                preflight_config=kwargs.pop("preflight_config", {}),
-                mission_speed=kwargs.pop("mission_speed", settings.cruise_speed_mps),
-                force=True,
-                source="mission_recovery",
-                **kwargs,
-            )
-        else:
-            vehicle_state = await run_blocking(
-                self.drone.get_telemetry,
-                boundary="mavlink",
-                operation="get_telemetry",
-                timeout_s=10.0,
-            )
-            orchestrator = PreflightOrchestrator(config=kwargs.pop("preflight_config", {}))
-            config_overrides = dict(kwargs.pop("config_overrides", {}) or {})
-            runtime_preflight = {
-                "ENFORCE_PREFLIGHT_RANGE": settings.enforce_preflight_range,
-                "HDOP_MAX": settings.HDOP_MAX,
-                "SAT_MIN": settings.SAT_MIN,
-                "HOME_MAX_DIST": settings.HOME_MAX_DIST,
-                "GPS_FIX_TYPE_MIN": settings.GPS_FIX_TYPE_MIN,
-                "EKF_THRESHOLD": settings.EKF_THRESHOLD,
-                "COMPASS_HEALTH_REQUIRED": settings.COMPASS_HEALTH_REQUIRED,
-                "BATTERY_MIN_V": settings.BATTERY_MIN_V,
-                "BATTERY_MIN_PERCENT": settings.BATTERY_MIN_PERCENT,
-                # Legacy aliases still used by some checks.
-                "BATTERY_RESERVE_PCT": settings.BATTERY_MIN_PERCENT,
-                "HEARTBEAT_MAX_AGE": settings.HEARTBEAT_MAX_AGE,
-                "MSG_RATE_MIN_HZ": settings.MSG_RATE_MIN_HZ,
-                "RTL_MIN_ALT": settings.RTL_MIN_ALT,
-                "MIN_CLEARANCE": settings.MIN_CLEARANCE,
-                "MIN_CLEARANCE_M": settings.MIN_CLEARANCE,
-                "AGL_MIN": settings.AGL_MIN,
-                "AGL_MAX": settings.AGL_MAX,
-                "MAX_RANGE_M": settings.MAX_RANGE_M,
-                "MAX_WAYPOINTS": settings.MAX_WAYPOINTS,
-                "NFZ_BUFFER_M": settings.NFZ_BUFFER_M,
-                "A_LAT_MAX": settings.A_LAT_MAX,
-                "BANK_MAX_DEG": settings.BANK_MAX_DEG,
-                "TURN_PENALTY_S": settings.TURN_PENALTY_S,
-                "WP_RADIUS_M": settings.WP_RADIUS_M,
-                "WEATHER_PREFLIGHT_ENABLED": settings.weather_preflight_enabled,
-                "WEATHER_CACHE_TTL_S": settings.weather_cache_ttl_s,
-                "WEATHER_API_FAIL_POLICY": settings.weather_api_fail_policy,
-                "WIND_MAX": settings.WIND_MAX,
-                "GUST_MAX": settings.GUST_MAX,
-                "WEATHER_MAX_PRECIP_MM": settings.weather_max_precip_mm,
-                "WEATHER_MIN_VISIBILITY_M": settings.weather_min_visibility_m,
-                "WEATHER_MAX_CLOUD_COVER_PCT": settings.weather_max_cloud_cover_pct,
-                "WEATHER_MIN_TEMP_C": settings.weather_min_temp_c,
-                "WEATHER_MAX_TEMP_C": settings.weather_max_temp_c,
-                "WEATHER_BLOCKED_CODES": settings.weather_blocked_codes,
-                "WEATHER_WARN_CODES": settings.weather_warn_codes,
-                "KMI_RMI_VALIDATION_ENABLED": settings.kmi_rmi_validation_enabled,
-                "KMI_RMI_MAX_OBS_AGE_HOURS": settings.kmi_rmi_max_obs_age_hours,
-                "KMI_RMI_WIND_DELTA_WARN_MPS": settings.kmi_rmi_wind_delta_warn_mps,
-                "KMI_RMI_WIND_DELTA_BLOCK_MPS": settings.kmi_rmi_wind_delta_block_mps,
-                "OPEN_METEO_BASE_URL": settings.open_meteo_base_url,
-                "KMI_RMI_WFS_BASE_URL": settings.kmi_rmi_wfs_base_url,
-            }
-            for key, value in runtime_preflight.items():
-                config_overrides.setdefault(key, value)
-
-            report = await orchestrator.run(
-                vehicle_state,
-                mission_data,
-                flight_id=str(self._flight_id),
-                allowed_modes=["STANDBY", "GUIDED", "AUTO", "LOITER"],
-                config_overrides=config_overrides,
-                **kwargs,
-            )
+        report = await orchestrator.run(
+            vehicle_state,
+            mission_data,
+            flight_id=str(self._flight_id),
+            allowed_modes=["STANDBY", "GUIDED", "AUTO", "LOITER"],
+            config_overrides=config_overrides,
+            **kwargs,
+        )
 
         # --- log every individual result ---
         logger.info(

@@ -6,7 +6,7 @@ from typing import Any
 
 from pymavlink import mavutil
 
-from backend.core.config.runtime import settings
+from backend.core.config.runtime import env_truthy, settings
 from backend.infrastructure.camera.runtime import shared_video_runtime
 from backend.infrastructure.camera.stream_client import DroneVideoStream
 from backend.infrastructure.maps.google_maps_client import GoogleMapsClient
@@ -48,18 +48,24 @@ class MavlinkTelemetryConnectionFactory:
 
 class VideoStreamFactory:
     def create(self) -> DroneVideoStream:
-        from backend.modules.warehouse.service.video import (
-            effective_drone_video_source,
-            warehouse_video_blocked,
+        warehouse_video_source = str(
+            getattr(settings, "warehouse_drone_video_source", "") or ""
+        ).strip()
+        warehouse_video_use_gazebo = env_truthy(
+            getattr(settings, "warehouse_drone_video_use_gazebo", False)
         )
-
-        if warehouse_video_blocked():
+        warehouse_video_disabled = env_truthy(
+            getattr(settings, "warehouse_disable_video", False)
+        )
+        if warehouse_video_disabled or (
+            not warehouse_video_use_gazebo and not warehouse_video_source
+        ):
             raise RuntimeError(
                 "Warehouse Gazebo sim: external drone video disabled; "
                 "set DRONE_VIDEO_SOURCE_GAZEBO or disable DRONE_VIDEO_ENABLED"
             )
 
-        source: Any = effective_drone_video_source() or settings.drone_video_source
+        source: Any = warehouse_video_source or settings.drone_video_source
         with suppress(ValueError, TypeError):
             source = int(source)
         return DroneVideoStream(

@@ -1,6 +1,6 @@
 import { Alert, Box, Chip, Stack, Typography } from "@mui/material";
 import type { MissionLifecycleState } from "../../types";
-import type { TimelineEntry } from "../../lib/missionTimeline";
+import type { TimelineEntry } from "../../utils/missionTimeline";
 import { formatTs, stateChipColor } from "./formatters";
 
 export function MissionTimelineSection({

@@ -5,8 +5,8 @@ export * from "./api/videoApi";
 export * from "./api/liveObjectDetectionApi";
 export * from "./api/preflightApi";
 export { resolveTelemetryWebSocketUrl } from "./realtime/resolveWsUrl";
-export { buildMissionTimeline, stateChipColor, formatTs, opsChipColor } from "./lib/missionTimeline";
-export type { TimelineEntry } from "./lib/missionTimeline";
+export { buildMissionTimeline, stateChipColor, formatTs, opsChipColor } from "./utils/missionTimeline";
+export type { TimelineEntry } from "./utils/missionTimeline";
 
 export { useMissionRuntime, default as useMissionRuntimeDefault } from "./hooks/useMissionRuntime";
 export { useMissionWebsocketRuntime } from "./hooks/useMissionWebsocketRuntime";
