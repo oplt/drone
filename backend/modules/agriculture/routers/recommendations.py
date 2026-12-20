@@ -12,7 +12,7 @@ from backend.modules.agriculture.recommendation_service import (
 )
 from backend.modules.governance.action_service import action_to_out
 from backend.modules.governance.schemas import GovernedActionOut
-from backend.modules.identity.dependencies import OrgUser, require_org_write
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_write
 
 router = APIRouter()
 

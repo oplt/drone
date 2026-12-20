@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from backend.modules.patrol.planning.geometry import coords_close
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 
 def repeat_patrol_loops(waypoints: Sequence[Coordinate], loops: int) -> list[Coordinate]:

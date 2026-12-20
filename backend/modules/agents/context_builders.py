@@ -6,8 +6,8 @@ from sqlalchemy import false, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.authz.visibility import org_or_owner_visibility
-from backend.modules.missions.flight_models import Flight
-from backend.modules.missions.runtime_models import MissionRuntime
+from backend.modules.flight.missions.flight_models import Flight
+from backend.modules.flight.missions.runtime_models import MissionRuntime
 from backend.modules.patrol.models import PatrolDetection, PatrolIncident
 from backend.modules.property_patrol.models import PropertyPatrolIncident, PropertyPatrolSite
 

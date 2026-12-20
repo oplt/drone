@@ -9,8 +9,8 @@ from backend.modules.patrol.geo import point_in_polygon
 from backend.modules.patrol.planning.event_response import generate_event_triggered_patrol_plan
 from backend.modules.patrol.planning.ml_binding import patrol_ml_runtime_payload
 from backend.modules.patrol.vision.runtime import ml_runtime
-from backend.modules.vehicle_runtime.orchestrator import Orchestrator
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.orchestrator import Orchestrator
+from backend.modules.flight.runtime.types import Coordinate
 
 logger = logging.getLogger(__name__)
 

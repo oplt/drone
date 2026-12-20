@@ -19,7 +19,7 @@ from backend.modules.agriculture.temporal_models import (
     AgricultureModelQualityReport,
     AgricultureModelVersion,
 )
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
 
 router = APIRouter(prefix="/agriculture", tags=["agriculture-model-governance"])
 

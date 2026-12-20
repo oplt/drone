@@ -13,8 +13,8 @@ from backend.modules.analytics.overview_helpers import (
     ensure_aware,
     haversine_km,
 )
-from backend.modules.missions.flight_models import Flight, FlightEvent
-from backend.modules.telemetry.models import TelemetryRecord
+from backend.modules.flight.missions.flight_models import Flight, FlightEvent
+from backend.modules.flight.telemetry.models import TelemetryRecord
 
 
 async def build_analytics_overview(db: AsyncSession, org_id: int) -> dict[str, Any]:

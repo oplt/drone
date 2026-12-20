@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getToken } from "../../session";
-import { useTelemetryStream } from "../../mission-runtime";
+import { getToken } from "../../platform/session";
+import { useTelemetryStream } from "../../flight/runtime";
 import { frontendLogger } from "../../../shared/logging";
 import {
   acknowledgeAlert as acknowledgeAlertApi,

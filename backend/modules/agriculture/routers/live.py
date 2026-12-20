@@ -23,12 +23,12 @@ from backend.modules.agriculture.schemas import (
 )
 from backend.modules.agriculture.service import agriculture_service
 from backend.modules.agriculture.live import LiveFrame
-from backend.modules.identity.dependencies import OrgUser, require_mission_exec, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_mission_exec, require_org_user
 from backend.observability.instruments import observed_span
 from backend.modules.agriculture.runtime_service import append_event, replay_events
-from backend.modules.missions.api.runtime_dto import get_runtime_for_user
-from backend.modules.missions.service.command_applicator import apply_mission_command
-from backend.modules.vehicle_runtime.factory import get_orchestrator
+from backend.modules.flight.missions.api.runtime_dto import get_runtime_for_user
+from backend.modules.flight.missions.service.command_applicator import apply_mission_command
+from backend.modules.flight.runtime.factory import get_orchestrator
 from backend.infrastructure.runtime.blocking import run_blocking
 
 from backend.modules.agriculture.routers import common as _common

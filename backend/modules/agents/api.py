@@ -23,7 +23,7 @@ from backend.modules.agents.schemas import (
     MissionAgentId,
 )
 from backend.modules.agents.service import mission_agent_service
-from backend.modules.identity.dependencies import require_user
+from backend.modules.platform.identity.dependencies import require_user
 
 router = APIRouter(prefix="/api/ai/agents", tags=["agents"])
 

@@ -19,7 +19,7 @@ from backend.modules.agriculture.models import (
 )
 from backend.modules.agriculture.stand import summarize_stands
 from backend.modules.agriculture.weed_density import build_weed_density
-from backend.modules.fields.models import Field
+from backend.modules.agriculture.fields.models import Field
 
 
 @dataclass(frozen=True, slots=True)

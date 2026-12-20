@@ -7,7 +7,7 @@ from typing import Any
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.modules.missions.flight_models import Flight, FlightEvent
+from backend.modules.flight.missions.flight_models import Flight, FlightEvent
 from backend.modules.patrol.models import (
     PatrolDetection,
 )

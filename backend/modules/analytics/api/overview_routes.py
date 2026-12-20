@@ -11,7 +11,7 @@ from backend.modules.analytics.api.analytics_route_deps import get_redis_client
 from backend.modules.analytics.api.analytics_route_schemas import AnalyticsOverviewResponse
 from backend.modules.analytics.cache import get_cached_overview, set_cached_overview
 from backend.modules.analytics.service.overview import build_analytics_overview
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 
 router = APIRouter(tags=["analytics"])
 

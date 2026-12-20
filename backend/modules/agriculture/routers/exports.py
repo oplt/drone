@@ -27,7 +27,7 @@ from backend.modules.agriculture.schemas import ExportIn, ExportOut
 from backend.modules.agriculture.stage_operations import stage_input_checksum
 from backend.modules.compute.quota_service import assert_usage_quota, enforce_metered_api_quota
 from backend.modules.governance.policy import Capability, require_capability
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 
 router = APIRouter()
 

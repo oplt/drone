@@ -21,7 +21,7 @@ test.describe("agriculture flight foundation", () => {
     });
     await page.goto("/dashboard/field");
     await expect(page).toHaveURL(/\/dashboard\/field/);
-    await expect(page.getByText(/Field Operations|Missing Google Maps API Key/i)).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByText(/Field Operations/i)).toBeVisible({ timeout: 60_000 });
   });
 
   test("opens dedicated agriculture field information architecture", async ({ page }) => {

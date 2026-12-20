@@ -1,10 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from 'vite-plugin-svgr'
-import cesium from "vite-plugin-cesium";
 
 export default defineConfig({
-  plugins: [react(), svgr(), cesium()],
+  plugins: [react(), svgr()],
   build: {
     rollupOptions: {
       output: {
@@ -13,13 +12,9 @@ export default defineConfig({
           if (id.includes("react-konva") || id.includes("/konva/")) {
             return "vendor-annotation";
           }
-          if (id.includes("cesium")) return "vendor-cesium";
           if (id.includes("three") || id.includes("@react-three")) return "vendor-3d";
-          if (id.includes("maplibre") || id.includes("leaflet")) return "vendor-maps";
+          if (id.includes("maplibre")) return "vendor-maps";
           if (id.includes("@mui") || id.includes("@emotion")) return "vendor-mui";
-          if (id.includes("@react-google-maps") || id.includes("@googlemaps")) {
-            return "vendor-google-maps";
-          }
           return "vendor";
         },
       },
@@ -61,6 +56,10 @@ export default defineConfig({
         changeOrigin: true,
       },
       "/mapping": {
+        target: "http://localhost:8000",
+        changeOrigin: true,
+      },
+      "/irrigation-assets": {
         target: "http://localhost:8000",
         changeOrigin: true,
       },

@@ -26,8 +26,8 @@ from backend.modules.agriculture.schemas import (
     AgriculturePlanOut,
 )
 from backend.modules.agriculture.service import agriculture_service, utc
-from backend.modules.identity.dependencies import OrgUser, require_org_user
-from backend.modules.fields.service import field_service
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
+from backend.modules.agriculture.fields.service import field_service
 from backend.modules.agriculture.workflow_models import (
     AgricultureMissionPlan,
 )

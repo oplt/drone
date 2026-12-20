@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from backend.modules.deliverables.models import ExportJob
 from backend.modules.deliverables.repository import ExportJobRepository
-from backend.modules.identity.models import User
-from backend.modules.missions.repository import mission_runtime_repo
+from backend.modules.platform.identity.models import User
+from backend.modules.flight.missions.repository import mission_runtime_repo
 
 
 class MissionExportService:

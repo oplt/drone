@@ -173,9 +173,9 @@ from backend.modules.compute.quota_service import (
     enforce_metered_api_quota,
 )
 from backend.modules.governance.policy import Capability, require_capability
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
-from backend.modules.identity.models import User
-from backend.modules.video_analysis.contracts import video_analysis_port
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.models import User
+from backend.modules.vision.inference.contracts import video_analysis_port
 from backend.observability.instruments import observed_span
 from backend.shared.json_responses import orjson_response
 

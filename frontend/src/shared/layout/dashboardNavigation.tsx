@@ -128,6 +128,12 @@ export const dashboardNavigationSections: DashboardNavSection[] = [
     label: "Administration",
     entries: [
       {
+        text: "System overview",
+        icon: <HomeRoundedIcon />,
+        path: "/dashboard/system-overview",
+        capability: "admin.system",
+      },
+      {
         text: "System",
         icon: <QueryStatsRoundedIcon />,
         path: "/dashboard/observability",

@@ -21,7 +21,7 @@ import {
   type AccountProfile,
   type TwoFactorSetup,
   type TwoFactorVerifyPayload,
-} from "../../../modules/session/api/accountApi";
+} from "../../platform/session/api/accountApi";
 import { AccountPasswordField } from "./AccountPasswordField";
 
 export function AccountTwoFASection({

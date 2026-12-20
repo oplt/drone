@@ -10,12 +10,12 @@ from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
-from backend.modules.missions.application import mission_application
-from backend.modules.missions.service.mission_builder import flight_profile_for_payload
-from backend.modules.missions.launch_service import mission_launch_service
-from backend.modules.missions.schemas.mission_create import MissionCreateIn
-from backend.modules.missions.schemas.mission_types import MissionType
-from backend.modules.missions.service.mission_start import (
+from backend.modules.flight.missions.application import mission_application
+from backend.modules.flight.missions.service.mission_builder import flight_profile_for_payload
+from backend.modules.flight.missions.launch_service import mission_launch_service
+from backend.modules.flight.missions.schemas.mission_create import MissionCreateIn
+from backend.modules.flight.missions.schemas.mission_types import MissionType
+from backend.modules.flight.missions.service.mission_start import (
     ALLOW_WARN_PREFLIGHT_START,
     _ensure_drone_ready_for_preflight,
     preflight_allows_start,
@@ -43,9 +43,9 @@ from backend.modules.patrol.sensor_config_service import (
     sensor_registry_from_sensor,
     validate_geofence_polygon,
 )
-from backend.modules.vehicle_runtime.types import Coordinate
-from backend.modules.vehicle_runtime.factory import get_orchestrator
-from backend.modules.preflight.checks.schemas import CheckStatus
+from backend.modules.flight.runtime.types import Coordinate
+from backend.modules.flight.runtime.factory import get_orchestrator
+from backend.modules.flight.preflight.checks.schemas import CheckStatus
 
 logger = logging.getLogger(__name__)
 
@@ -516,7 +516,7 @@ async def dispatch_sensor_trigger(
             },
         )
 
-        from backend.modules.missions.service.mission_execution import execute_mission
+        from backend.modules.flight.missions.service.mission_execution import execute_mission
 
         task = asyncio.create_task(
             execute_mission(

@@ -22,8 +22,8 @@ from backend.modules.agriculture.models import (
     AgricultureAnalysisVideoJob,
     AgricultureFlight,
 )
-from backend.modules.identity.models import User
-from backend.modules.video_analysis.contracts import video_analysis_port
+from backend.modules.platform.identity.models import User
+from backend.modules.vision.inference.contracts import video_analysis_port
 
 __all__ = [
     "AgricultureAnalysisOrchestration",

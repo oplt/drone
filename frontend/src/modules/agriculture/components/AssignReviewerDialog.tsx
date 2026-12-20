@@ -1,6 +1,6 @@
 import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from "@mui/material";
 import { useState } from "react";
-import { useCurrentUser } from "../../session/hooks/useCurrentUser";
+import { useCurrentUser } from "../../platform/session/hooks/useCurrentUser";
 
 export function AssignReviewerDialog({
   open,

@@ -20,8 +20,8 @@ from backend.core.database.base import Base
 
 if TYPE_CHECKING:
     from backend.modules.alerts.models import OperationalAlert
-    from backend.modules.missions.flight_models import Flight
-    from backend.modules.telemetry.models import TelemetryRecord
+    from backend.modules.flight.missions.flight_models import Flight
+    from backend.modules.flight.telemetry.models import TelemetryRecord
 
 
 class PatrolDetection(Base):

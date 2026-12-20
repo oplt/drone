@@ -16,7 +16,7 @@ vi.mock("../hooks", () => ({
   useAgricultureProfile: () => ({ data: { metadata: {} } }),
   useAgricultureSolutionPacks: () => ({ data: [] }),
 }));
-vi.mock("../../mission-runtime/hooks/useMissionRuntime", () => ({
+vi.mock("../../flight/runtime/hooks/useMissionRuntime", () => ({
   useMissionRuntime: () => ({
     connection: "online",
     telemetry: null,
@@ -32,7 +32,7 @@ vi.mock("./FlightQualityPanel", () => ({ FlightQualityPanel: () => <div>Capture 
 vi.mock("./AgricultureMediaInventoryPanel", () => ({ AgricultureMediaInventoryPanel: () => <div>Media inventory</div> }));
 vi.mock("./AgricultureUploadPanel", () => ({ AgricultureUploadPanel: () => <div>Media upload</div> }));
 vi.mock("./AnalysisRunProgress", () => ({ AnalysisRunProgress: () => <div>Analysis progress</div> }));
-vi.mock("../../mission-runtime/components/MissionCommandPanel", () => ({ MissionCommandPanel: () => <div>Mission commands</div> }));
+vi.mock("../../flight/runtime/components/MissionCommandPanel", () => ({ MissionCommandPanel: () => <div>Mission commands</div> }));
 
 describe("AgricultureLiveStatusPanel", () => {
   it("keeps the flight surface focused on capture, quality, and analysis progress", async () => {

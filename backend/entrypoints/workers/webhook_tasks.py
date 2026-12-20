@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.modules.integrations.webhooks.jobs import WebhookDeliveryJob, WebhookRetryRequired
+from backend.modules.platform.integrations.webhooks.jobs import WebhookDeliveryJob, WebhookRetryRequired
 
 _worker_loop = WorkerLoopState()
 

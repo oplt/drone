@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import PageLayout, { PageSection } from "../../../shared/layout/PageLayout";
 import useAnalyticsOverview from "../../../modules/dashboard";
-import useTelemetryWebSocket from "../../../modules/mission-runtime";
+import useTelemetryWebSocket from "../../flight/runtime";
 
 const SessionsChart = lazy(() => import("../components/SessionsChart"));
 const PageViewsBarChart = lazy(() => import("../components/PageViewsBarChart"));

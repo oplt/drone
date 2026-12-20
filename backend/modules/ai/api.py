@@ -15,8 +15,8 @@ from backend.modules.ai.schemas import (
     LLMSettingsUpdate,
 )
 from backend.modules.ai.service import PROVIDERS, AISettingsService, llm_error_payload
-from backend.modules.settings.repository import SettingsRepository
-from backend.modules.settings.service import get_runtime_settings
+from backend.modules.platform.settings.repository import SettingsRepository
+from backend.modules.platform.settings.service import get_runtime_settings
 
 router = APIRouter(prefix="/api/ai/llm", tags=["ai"])
 

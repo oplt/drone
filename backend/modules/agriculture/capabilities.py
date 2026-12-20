@@ -18,8 +18,8 @@ from backend.modules.agriculture.inference_profiles import (
     resolve_inference_profile,
 )
 from backend.modules.agriculture.models import AgricultureCapabilityRelease
-from backend.modules.vision_models.contracts import VisionModelRelease
-from backend.modules.vision_models.release_read_port import (
+from backend.modules.vision.models.contracts import VisionModelRelease
+from backend.modules.vision.models.release_read_port import (
     list_production_model_releases,
 )
 

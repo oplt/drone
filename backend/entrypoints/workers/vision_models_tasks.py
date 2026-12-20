@@ -12,10 +12,10 @@ from backend.entrypoints.workers.celery_app import celery_app
 from backend.modules.compute.quota_service import ComputeQuotaExceeded
 from backend.modules.compute.scheduler_service import GpuCapacityUnavailable
 from backend.modules.compute.worker_runtime import managed_gpu_lease, training_org_id
-from backend.modules.vision_models.config import vision_settings
-from backend.modules.vision_models.models import TrainingRun
-from backend.modules.vision_models.repository import VisionRepository
-from backend.modules.vision_models.service.training_service import (
+from backend.modules.vision.models.config import vision_settings
+from backend.modules.vision.models.models import TrainingRun
+from backend.modules.vision.models.repository import VisionRepository
+from backend.modules.vision.models.service.training_service import (
     VisionTrainingService,
     reconcile_stale_training_runs,
 )

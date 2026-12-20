@@ -23,7 +23,7 @@ vi.mock("../alerts", () => ({
   useAssignAgricultureAlert: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-vi.mock("../../session/hooks/useCurrentUser", () => ({
+vi.mock("../../platform/session/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     user: { id: 17, email: "reviewer@example.com", first_name: "Ari" },
     isLoading: false,

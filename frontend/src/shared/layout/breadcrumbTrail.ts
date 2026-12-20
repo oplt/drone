@@ -15,6 +15,7 @@ export const BREADCRUMB_LABELS: Record<string, string> = {
   datasets: "Datasets",
   label: "Labeling",
   observability: "Observability",
+  "system-overview": "System overview",
   controlled: "Live Operations",
   admin: "Admin",
   missions: "Missions",

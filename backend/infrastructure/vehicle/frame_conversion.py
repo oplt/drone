@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from backend.modules.vehicle_runtime.types import EnuCoordinate, LocalCoordinate
+from backend.modules.flight.runtime.types import EnuCoordinate, LocalCoordinate
 
 
 def normalize_angle_rad(value: float) -> float:

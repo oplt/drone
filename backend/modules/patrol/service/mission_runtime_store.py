@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from backend.modules.missions.repository import mission_runtime_repo
+from backend.modules.flight.missions.repository import mission_runtime_repo
 
 
 @dataclass(frozen=True)

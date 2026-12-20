@@ -2,7 +2,6 @@ x-backend-environment: &backend-environment
   DATABASE_URL: "postgresql+asyncpg://drone:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/drone"
   JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
   SETTINGS_VAULT_KEY: ${SETTINGS_VAULT_KEY:?set SETTINGS_VAULT_KEY}
-  GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:?set GOOGLE_MAPS_API_KEY}
   RASPBERRY_PASSWORD: ${RASPBERRY_PASSWORD:?set RASPBERRY_PASSWORD}
   DRONE_CONN: ${DRONE_CONN:-udp:127.0.0.1:14550}
   DRONE_CONN_MAVPROXY: ${DRONE_CONN_MAVPROXY:-udp:127.0.0.1:14551}
@@ -263,9 +262,7 @@ services:
       dockerfile: frontend/Dockerfile
       args:
         VITE_API_BASE_URL: http://localhost:8000
-        VITE_GOOGLE_MAPS_JAVASCRIPT_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
-        VITE_GOOGLE_MAPS_MAP_ID: ${GOOGLE_MAPS_MAP_ID:-}
-        VITE_CESIUM_ION_TOKEN: ${CESIUM_ION_TOKEN:-}
+        VITE_MAPLIBRE_STYLE_URL: ${VITE_MAPLIBRE_STYLE_URL:-https://demotiles.maplibre.org/style.json}
     depends_on:
       api:
         condition: service_healthy

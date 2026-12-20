@@ -31,7 +31,7 @@ from backend.modules.agriculture.solution_packs import (
     merge_pack_metadata,
     pack_to_out,
 )
-from backend.modules.identity.dependencies import (
+from backend.modules.platform.identity.dependencies import (
     OrgUser,
     require_org_user,
     require_org_write,

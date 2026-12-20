@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 
 from backend.core.database.session import get_db
 from backend.modules.governance.policy import Capability, require_capability
-from backend.modules.identity.dependencies import OrgUser
+from backend.modules.platform.identity.dependencies import OrgUser
 from backend.modules.observability.schemas import (
     ObservabilityContextOptions,
     ObservabilityLinks,

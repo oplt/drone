@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from pymavlink import mavutil
 
-from backend.modules.missions.flight_profile import explicit_sim_home_fallback_enabled
+from backend.modules.flight.missions.flight_profile import explicit_sim_home_fallback_enabled
 
 logger = logging.getLogger(__name__)
 

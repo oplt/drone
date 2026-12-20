@@ -20,8 +20,8 @@ from backend.modules.compute.scheduler_service import (
     release_gpu_lease,
     renew_gpu_lease,
 )
-from backend.modules.video_analysis.models import VideoAnalysisJob
-from backend.modules.vision_models.models import TrainingRun, VisionProject
+from backend.modules.vision.inference.models import VideoAnalysisJob
+from backend.modules.vision.models.models import TrainingRun, VisionProject
 
 
 @dataclass(frozen=True)

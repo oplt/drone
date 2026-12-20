@@ -37,7 +37,7 @@ test.describe("controlled flight mission path", () => {
     await page.goto("/dashboard/controlled");
     await expect(page).toHaveURL(/\/dashboard\/controlled/);
     await expect(
-      page.getByText(/Controlled Flight|Missing Google Maps API Key/i),
+      page.getByText(/Controlled Flight/i),
     ).toBeVisible({ timeout: 60_000 });
   });
 });

@@ -5,7 +5,7 @@ from typing import Any
 from fastapi import APIRouter, Depends
 
 from backend.modules.agriculture.storage_operations import local_restore_drill, storage_readiness
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
 
 from backend.modules.agriculture.routers.common import (
     AGRICULTURE_SCHEMA_VERSION,

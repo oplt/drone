@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { dashboardKeys } from "../../../app/config/queryKeys";
-import { useCurrentUser } from "../../session/hooks/useCurrentUser";
+import { useCurrentUser } from "../../platform/session/hooks/useCurrentUser";
 import { ApiError } from "../../../shared/api/apiError";
 import { fetchAnalyticsOverview } from "../api/dashboardApi";
 import type { AnalyticsOverview } from "../types";

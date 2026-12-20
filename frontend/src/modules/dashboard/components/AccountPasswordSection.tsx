@@ -10,7 +10,7 @@ import { PageSection } from "../../../shared/layout/PageLayout";
 import {
   updatePassword,
   type PasswordUpdatePayload,
-} from "../../../modules/session/api/accountApi";
+} from "../../platform/session/api/accountApi";
 import { AccountPasswordField } from "./AccountPasswordField";
 
 function validatePasswordChange({

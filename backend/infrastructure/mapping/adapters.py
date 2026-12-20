@@ -3,10 +3,10 @@ from __future__ import annotations
 from backend.infrastructure.photogrammetry.ingest import DroneSyncIngestService
 from backend.infrastructure.photogrammetry.storage import StorageService
 from backend.infrastructure.photogrammetry.webodm_client import WebODMClient
-from backend.modules.mapping.job import MappingProcessingJob
-from backend.modules.mapping.service.workflow import PhotogrammetryService
-from backend.modules.settings.repository import SettingsRepository
-from backend.modules.settings.service import get_runtime_settings
+from backend.modules.imagery.mapping.job import MappingProcessingJob
+from backend.modules.imagery.mapping.service.workflow import PhotogrammetryService
+from backend.modules.platform.settings.repository import SettingsRepository
+from backend.modules.platform.settings.service import get_runtime_settings
 
 
 def build_photogrammetry_service() -> PhotogrammetryService:

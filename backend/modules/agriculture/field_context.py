@@ -13,8 +13,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from backend.core.database.session import get_db
 from backend.modules.agriculture.field_context_models import AgricultureFieldBoundaryRevision, AgricultureFieldZone
 from backend.modules.agriculture.models import new_id
-from backend.modules.fields.service import field_service
-from backend.modules.identity.dependencies import OrgUser, require_mission_exec, require_org_user
+from backend.modules.agriculture.fields.service import field_service
+from backend.modules.platform.identity.dependencies import OrgUser, require_mission_exec, require_org_user
 
 router = APIRouter(prefix="/agriculture", tags=["agriculture-field-context"])
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 
 @dataclass(frozen=True)

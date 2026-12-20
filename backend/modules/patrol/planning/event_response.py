@@ -11,7 +11,7 @@ from backend.core.geometry.projection import (
 from backend.modules.patrol.geo import generate_orbit_offsets_m, max_orbit_radius_inside_polygon
 from backend.modules.patrol.planning.geometry import route_length_for_coords
 from backend.modules.patrol.planning.models import PrivatePatrolPlan
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 
 def generate_event_triggered_patrol_plan(

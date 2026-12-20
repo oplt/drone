@@ -1,5 +1,5 @@
 import { Alert, Chip, Divider, Stack, Typography } from "@mui/material";
-import type { TelemetrySnapshot } from "../../mission-runtime/types/runtime";
+import type { TelemetrySnapshot } from "../../flight/runtime/types/runtime";
 import type { AgricultureMissionProfile } from "../types";
 
 function nested(value: Record<string, unknown>, paths: string[]): unknown {

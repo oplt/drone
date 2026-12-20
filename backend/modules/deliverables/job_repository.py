@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.modules.fields.models import Field
+from backend.modules.agriculture.fields.models import Field
 
 from .models import FieldDeliverable
 

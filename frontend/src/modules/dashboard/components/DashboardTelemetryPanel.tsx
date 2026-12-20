@@ -6,7 +6,7 @@ import { PageSection } from "../../../shared/layout/PageLayout";
 import {
   TelemetryReadout,
   TelemetryReadoutRow,
-} from "../../mission-runtime/components/TelemetryReadout";
+} from "../../flight/runtime/components/TelemetryReadout";
 
 type DashboardTelemetryPanelProps = {
   isConnected: boolean;

@@ -1,4 +1,4 @@
-PYTHON ?= $(if $(wildcard $(CURDIR)/.venv/bin/python),$(CURDIR)/.venv/bin/python,python3)
+PYTHON ?= $(if $(wildcard $(CURDIR)/backend/.venv/bin/python),$(CURDIR)/backend/.venv/bin/python,python3)
 APP_PYTHON ?= $(PYTHON)
 APP_HOST ?= localhost
 APP_PORT ?= 8000
@@ -6,9 +6,9 @@ FRONTEND_HOST ?= localhost
 FRONTEND_PORT ?= 5173
 REDIS_PORT ?= 6380
 OPEN_BROWSER ?= 1
-RUN_MIGRATIONS ?= 1
+RUN_MIGRATIONS ?= 0
 SIM_MODE ?= 1
-HONCHO ?= $(if $(wildcard $(CURDIR)/.venv/bin/honcho),$(CURDIR)/.venv/bin/honcho,honcho)
+HONCHO ?= $(if $(wildcard $(CURDIR)/backend/.venv/bin/honcho),$(CURDIR)/backend/.venv/bin/honcho,honcho)
 BACKEND_ENV ?= $(CURDIR)/backend/.env
 MAPLE_ENABLED ?= 0
 MAPLE_ENDPOINT ?= http://127.0.0.1:4400
@@ -83,7 +83,7 @@ export APP_ENV
 export DRONE_AUTOPILOT
 export DRONE_SIMULATOR
 
-DEV_PROCS := redis backend frontend
+DEV_PROCS := redis backend frontend default_worker agriculture_worker photogrammetry_worker
 ifeq ($(OPEN_BROWSER),1)
 DEV_PROCS += browser
 endif

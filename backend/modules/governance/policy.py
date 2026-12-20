@@ -7,8 +7,8 @@ from typing import Any
 
 from fastapi import Depends, HTTPException
 
-from backend.modules.identity.dependencies import OrgUser, require_org_user
-from backend.modules.identity.models import UserRole
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.models import UserRole
 
 
 class Capability(StrEnum):

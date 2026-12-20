@@ -6,7 +6,7 @@ from backend.modules.agents.schemas import (
     AgentPhase,
     MissionAgentId,
 )
-from backend.modules.missions.schemas.mission_types import MissionType
+from backend.modules.flight.missions.schemas.mission_types import MissionType
 
 _REGISTRY: dict[MissionAgentId, AgentDefinition] = {}
 

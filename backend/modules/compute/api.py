@@ -26,9 +26,9 @@ from backend.modules.compute.schemas import (
     GpuStatusIn,
 )
 from backend.modules.compute.usage_read_service import usage_snapshots
-from backend.modules.identity.dependencies import require_admin, require_user
-from backend.modules.identity.models import User
-from backend.modules.organizations.models import Organization
+from backend.modules.platform.identity.dependencies import require_admin, require_user
+from backend.modules.platform.identity.models import User
+from backend.modules.platform.organizations.models import Organization
 
 tenant_router = APIRouter(prefix="/compute", tags=["compute"])
 admin_router = APIRouter(

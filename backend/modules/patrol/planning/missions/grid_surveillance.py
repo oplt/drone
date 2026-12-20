@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 from backend.core.types.geo import coord_from_home
-from backend.modules.missions.flight_models import FlightStatus
+from backend.modules.flight.missions.flight_models import FlightStatus
 from backend.modules.patrol.ai_tasks import PATROL_AI_TASKS
 from backend.modules.patrol.planning.geometry import (
     coords_close,
@@ -28,8 +28,8 @@ from backend.modules.patrol.planning.types import (
     MAX_PRIVATE_PATROL_PATH_POINTS,
     PatrolTask,
 )
-from backend.modules.vehicle_runtime.orchestrator import Orchestrator
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.orchestrator import Orchestrator
+from backend.modules.flight.runtime.types import Coordinate
 
 logger = logging.getLogger(__name__)
 

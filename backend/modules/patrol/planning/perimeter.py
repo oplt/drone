@@ -26,7 +26,7 @@ from backend.modules.patrol.planning.geometry import (
 )
 from backend.modules.patrol.planning.models import PrivatePatrolPlan
 from backend.modules.patrol.planning.types import MAX_PRIVATE_PATROL_PATH_POINTS, PatrolDirection
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 logger = logging.getLogger(__name__)
 

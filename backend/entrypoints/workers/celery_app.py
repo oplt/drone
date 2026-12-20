@@ -5,7 +5,7 @@ from celery.signals import worker_shutdown
 from kombu import Queue
 
 from backend.core.config.runtime import settings
-from backend.modules.vision_models.config import vision_settings
+from backend.modules.vision.models.config import vision_settings
 
 CELERY_BROKER_URL = settings.celery_broker_url
 CELERY_RESULT_BACKEND = settings.celery_result_backend

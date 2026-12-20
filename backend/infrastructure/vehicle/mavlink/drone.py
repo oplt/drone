@@ -10,7 +10,7 @@ from backend.infrastructure.vehicle.mavlink.overlay import MavlinkOverlayMixin
 from backend.infrastructure.vehicle.mavlink.takeoff import MavlinkTakeoffMixin
 from backend.infrastructure.vehicle.mavlink.telemetry import MavlinkTelemetryMixin
 from backend.infrastructure.vehicle.mavlink.waypoint_follow import MavlinkWaypointFollowMixin
-from backend.modules.vehicle_runtime.vehicle_port import DroneClient
+from backend.modules.flight.runtime.vehicle_port import DroneClient
 
 
 class MavlinkDrone(

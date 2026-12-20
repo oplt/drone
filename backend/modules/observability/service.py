@@ -9,8 +9,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import RuntimeSettings, settings
-from backend.modules.fleet.models import DeviceReadiness
-from backend.modules.missions.runtime_models import MissionRuntime
+from backend.modules.flight.fleet.models import DeviceReadiness
+from backend.modules.flight.missions.runtime_models import MissionRuntime
 from backend.modules.observability.schemas import (
     ContextOption,
     ObservabilityContextOptions,

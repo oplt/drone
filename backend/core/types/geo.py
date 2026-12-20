@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 EARTH_RADIUS_KM = 6371.0088
 

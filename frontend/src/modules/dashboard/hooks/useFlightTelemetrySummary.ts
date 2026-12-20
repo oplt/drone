@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { httpRequest } from "../../../shared/api/httpClient";
-import { getToken } from "../../session";
+import { getToken } from "../../platform/session";
 
 export type TelemetryBucket = {
   ts: string;

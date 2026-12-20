@@ -55,7 +55,6 @@ module = [
     "dronekit.*",
     "flask.*",
     "geoalchemy2.*",
-    "googlemaps.*",
     "jose.*",
     "kombu.*",
     "paho.*",

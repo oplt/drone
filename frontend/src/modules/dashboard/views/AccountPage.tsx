@@ -2,8 +2,8 @@ import Alert from "@mui/material/Alert";
 import Stack from "@mui/material/Stack";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { getToken } from "../../../modules/session";
-import { fetchAccountProfile, type AccountProfile } from "../../../modules/session/api/accountApi";
+import { getToken } from "../../platform/session";
+import { fetchAccountProfile, type AccountProfile } from "../../platform/session/api/accountApi";
 import PageLayout from "../../../shared/layout/PageLayout";
 import { AccountInfoSection } from "../components/AccountInfoSection";
 import { AccountLoadingSkeleton } from "../components/AccountLoadingSkeleton";

@@ -15,7 +15,7 @@ from backend.modules.agriculture.intervention_service import (
 )
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.temporal_models import AgricultureReviewAudit
-from backend.modules.fields.service import field_service
+from backend.modules.agriculture.fields.service import field_service
 from backend.modules.governance.policy import Capability, decide_capability
 from backend.observability.audit import emit_audit_event
 

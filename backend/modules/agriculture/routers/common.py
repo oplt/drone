@@ -27,8 +27,8 @@ from backend.modules.agriculture.schemas import (
 from backend.modules.agriculture.storage import agriculture_storage
 from backend.modules.agriculture.live import LiveAgricultureProcessor as LiveAgricultureProcessor
 from backend.modules.agriculture.live import decode_rgb_frame as decode_rgb_frame
-from backend.modules.identity.dependencies import OrgUser, require_org_user
-from backend.modules.fields.service import field_service
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
+from backend.modules.agriculture.fields.service import field_service
 from backend.modules.agriculture.workflow_models import (
     AgricultureMissionPlan,
     AgriculturePreflightSnapshot,

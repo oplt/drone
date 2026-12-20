@@ -27,7 +27,7 @@ from backend.modules.agriculture.schemas import (
 )
 from backend.modules.agriculture.service import agriculture_service
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
 from backend.observability.instruments import observed_span
 
 from backend.modules.agriculture.routers import common as _common

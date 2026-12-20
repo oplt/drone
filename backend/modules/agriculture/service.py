@@ -55,12 +55,12 @@ from backend.modules.agriculture.schemas import (
     TelemetryBatchIn,
 )
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.fields.models import Field
-from backend.modules.video_analysis.contracts import (
+from backend.modules.agriculture.fields.models import Field
+from backend.modules.vision.inference.contracts import (
     VideoSourceRef,
     video_analysis_port,
 )
-from backend.modules.irrigation.models import AnomalyZone
+from backend.modules.agriculture.irrigation.models import AnomalyZone
 from backend.infrastructure.runtime.blocking import run_blocking
 
 

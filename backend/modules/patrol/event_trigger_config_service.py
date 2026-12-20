@@ -9,8 +9,8 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from backend.modules.fields.models import Field
-from backend.modules.identity.models import User
+from backend.modules.agriculture.fields.models import Field
+from backend.modules.platform.identity.models import User
 from backend.modules.patrol.ai_tasks import PATROL_AI_TASKS
 from backend.modules.patrol.config_models import PatrolEventTriggerConfig
 from backend.modules.patrol.geo import normalize_polygon_lonlat

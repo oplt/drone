@@ -16,7 +16,7 @@ from backend.core.errors.request_limits import UploadBodyLimitMiddleware
 from backend.infrastructure.ai.gateway import ai_gateway
 from backend.infrastructure.cache.redis import close_redis_client
 from backend.infrastructure.camera.runtime import shared_video_runtime
-from backend.modules.admin.api import router as admin_router
+from backend.modules.platform.admin.api import router as admin_router
 from backend.modules.agents.api import router as agents_router
 from backend.modules.agriculture.api import router as agriculture_router
 from backend.modules.agriculture.field_context import router as agriculture_field_context_router
@@ -29,29 +29,29 @@ from backend.modules.compliance.api import router as compliance_router
 from backend.modules.deliverables.share_api import (
     router as deliverables_share_router,
 )
-from backend.modules.fields.api import router as fields_router
-from backend.modules.fleet.api import router as fleet_router
-from backend.modules.geofences.api import router as geofence_router
+from backend.modules.agriculture.fields.api import router as fields_router
+from backend.modules.flight.fleet.api import router as fleet_router
+from backend.modules.flight.geofences.api import router as geofence_router
 from backend.modules.governance.workflow_api import router as governance_workflow_router
-from backend.modules.identity.api import router as auth_router
-from backend.modules.identity.api_keys import router as apikeys_router
-from backend.modules.integrations.api import router as integrations_router
-from backend.modules.integrations.webhooks.api import router as webhooks_router
-from backend.modules.irrigation.api import router as irrigation_router
-from backend.modules.irrigation.asset_api import router as irrigation_asset_router
-from backend.modules.mapping.api import router as mapping_router
-from backend.modules.media.api import router as video_router
-from backend.modules.missions.api.routes import router as missions_router
+from backend.modules.platform.identity.api import router as auth_router
+from backend.modules.platform.identity.api_keys import router as apikeys_router
+from backend.modules.platform.integrations.api import router as integrations_router
+from backend.modules.platform.integrations.webhooks.api import router as webhooks_router
+from backend.modules.agriculture.irrigation.api import router as irrigation_router
+from backend.modules.agriculture.irrigation.asset_api import router as irrigation_asset_router
+from backend.modules.imagery.mapping.api import router as mapping_router
+from backend.modules.imagery.media.api import router as video_router
+from backend.modules.flight.missions.api.routes import router as missions_router
 from backend.modules.observability.api import router as observability_router
-from backend.modules.settings.api import router as settings_router
-from backend.modules.settings.repository import SettingsRepository
-from backend.modules.settings.service import get_runtime_settings
-from backend.modules.telemetry.api import router as telemetry_control_router
-from backend.modules.telemetry.api import runtime_router
-from backend.modules.telemetry.websocket_api import router as websockets_router
-from backend.modules.vehicle_runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
-from backend.modules.video_analysis.api import router as video_analysis_router
-from backend.modules.vision_models.api import router as vision_models_router
+from backend.modules.platform.settings.api import router as settings_router
+from backend.modules.platform.settings.repository import SettingsRepository
+from backend.modules.platform.settings.service import get_runtime_settings
+from backend.modules.flight.telemetry.api import router as telemetry_control_router
+from backend.modules.flight.telemetry.api import runtime_router
+from backend.modules.flight.telemetry.websocket_api import router as websockets_router
+from backend.modules.flight.runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
+from backend.modules.vision.inference.api import router as video_analysis_router
+from backend.modules.vision.models.api import router as vision_models_router
 from backend.observability.correlation import CorrelationMiddleware
 from backend.observability.event_loop_lag import event_loop_lag_monitor
 from backend.observability.metrics import setup_metrics

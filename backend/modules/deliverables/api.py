@@ -23,9 +23,9 @@ from sqlalchemy import select
 from backend.core.database.session import Session
 from backend.infrastructure.jobs import enqueue_task
 from backend.modules.deliverables.models import FieldDeliverable
-from backend.modules.fields.models import Field
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
-from backend.modules.organizations.service import ownership_clause
+from backend.modules.agriculture.fields.models import Field
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.organizations.service import ownership_clause
 
 logger = logging.getLogger(__name__)
 

@@ -15,7 +15,7 @@ from backend.modules.governance.action_models import (
     AgentToolCall,
 )
 from backend.modules.governance.audit_service import record_operational_audit
-from backend.modules.identity.dependencies import OrgUser
+from backend.modules.platform.identity.dependencies import OrgUser
 
 
 def build_agent_comparison(items: list[AgentEvaluationItem]) -> dict[str, Any]:

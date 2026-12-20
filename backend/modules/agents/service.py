@@ -23,7 +23,7 @@ from backend.modules.agents.schemas import (
     MissionAgentId,
 )
 from backend.modules.ai.service import AISettingsService, default_llm_settings
-from backend.modules.settings.repository import SettingsRepository
+from backend.modules.platform.settings.repository import SettingsRepository
 from backend.observability import prometheus_metrics
 
 logger = logging.getLogger(__name__)

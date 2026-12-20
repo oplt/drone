@@ -4,7 +4,7 @@ import logging
 
 from backend.core.database.session import Session
 from backend.infrastructure.deliverables import DeliverableStorage
-from backend.modules.integrations.webhooks.service import WebhookDispatchService
+from backend.modules.platform.integrations.webhooks.service import WebhookDispatchService
 
 from .job_repository import DeliverableJobRepository
 from .ports import DeliverableStoragePort

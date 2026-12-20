@@ -1,7 +1,7 @@
 import { Navigate } from "react-router-dom";
 import type { ReactNode } from "react";
 import { PageLoader } from "../../shared/ui";
-import { useSession } from "../../modules/session";
+import { useSession } from "../../modules/platform/session";
 
 type GuestRouteProps = {
   children: ReactNode;

@@ -3,7 +3,7 @@ from __future__ import annotations
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.modules.vision_models.prelabel_service import fail_prelabel_job, run_prelabel_job
+from backend.modules.vision.models.prelabel_service import fail_prelabel_job, run_prelabel_job
 
 _worker_loop = WorkerLoopState()
 

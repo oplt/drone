@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.modules.governance.action_models import GovernedAction
 from backend.modules.governance.action_service import create_action
-from backend.modules.identity.dependencies import OrgUser
+from backend.modules.platform.identity.dependencies import OrgUser
 from backend.modules.property_patrol.models import (
     PropertyPatrolIncident,
     PropertyPatrolSensorEvent,

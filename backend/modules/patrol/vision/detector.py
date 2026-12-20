@@ -3,10 +3,10 @@ from __future__ import annotations
 import logging
 
 from backend.modules.patrol.vision.models import Detection, FramePacket
-from backend.modules.video_analysis.model_storage import ensure_model_file
-from backend.modules.video_analysis.schemas import BUILTIN_MODEL_NAMES, CUSTOM_MODEL_PREFIX
-from backend.modules.video_analysis.service.detector import _device_name, load_yolo_model
-from backend.modules.video_analysis.model_storage import resolve_model_artifact
+from backend.modules.vision.inference.model_storage import ensure_model_file
+from backend.modules.vision.inference.schemas import BUILTIN_MODEL_NAMES, CUSTOM_MODEL_PREFIX
+from backend.modules.vision.inference.service.detector import _device_name, load_yolo_model
+from backend.modules.vision.inference.model_storage import resolve_model_artifact
 
 log = logging.getLogger(__name__)
 DEFAULT_ALLOWED_LABELS = frozenset(

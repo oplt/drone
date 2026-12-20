@@ -3,7 +3,7 @@ import Tooltip from "@mui/material/Tooltip";
 import {
   useTelemetryLinkStatus,
   type TelemetryLinkStatus,
-} from "../../modules/mission-runtime/hooks/useTelemetryLinkStatus";
+} from "../../modules/flight/runtime/hooks/useTelemetryLinkStatus";
 
 type TelemetryLinkChipProps = {
   size?: "small" | "medium";

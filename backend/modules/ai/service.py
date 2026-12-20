@@ -39,7 +39,7 @@ from backend.modules.ai.schemas import (
     LLMTaskDefault,
     LLMTaskName,
 )
-from backend.modules.settings.repository import MASK, SettingsRepository
+from backend.modules.platform.settings.repository import MASK, SettingsRepository
 
 PROVIDERS: dict[str, LLMProviderDescriptor] = {
     "openai": LLMProviderDescriptor(

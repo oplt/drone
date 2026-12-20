@@ -26,7 +26,7 @@ from backend.modules.governance.schemas import (
     EvaluationItemCreateIn,
     EvaluationReviewIn,
 )
-from backend.modules.identity.dependencies import OrgUser
+from backend.modules.platform.identity.dependencies import OrgUser
 
 router = APIRouter()
 

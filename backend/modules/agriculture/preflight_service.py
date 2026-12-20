@@ -17,11 +17,11 @@ from backend.modules.agriculture.capabilities import (
     validate_capability_ids,
 )
 from backend.modules.agriculture.workflow_models import AgricultureMissionPlan, AgriculturePreflightSnapshot
-from backend.modules.identity.dependencies import OrgUser
-from backend.modules.missions.schemas.mission_types import Waypoint
-from backend.modules.preflight.checks.service import PreflightOrchestrator
-from backend.modules.vehicle_runtime.factory import get_orchestrator
-from backend.modules.missions.service.mission_start import _ensure_drone_ready_for_preflight
+from backend.modules.platform.identity.dependencies import OrgUser
+from backend.modules.flight.missions.schemas.mission_types import Waypoint
+from backend.modules.flight.preflight.checks.service import PreflightOrchestrator
+from backend.modules.flight.runtime.factory import get_orchestrator
+from backend.modules.flight.missions.service.mission_start import _ensure_drone_ready_for_preflight
 
 EVALUATOR_VERSION = "agriculture-preflight.v2"
 CHECK_LABELS = {

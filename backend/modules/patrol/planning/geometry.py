@@ -15,7 +15,7 @@ from backend.core.geometry.projection import (
 from backend.core.geometry.projection import (
     polygon_centroid_lonlat as _shared_polygon_centroid_lonlat,
 )
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 
 def ensure_closed_ring(

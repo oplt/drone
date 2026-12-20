@@ -36,7 +36,6 @@ def validate_production_security(settings: Any, bootstrap: Any | None = None) ->
         "WAREHOUSE_LIVE_MAP_INGEST_TOKEN": getattr(
             settings, "warehouse_live_map_ingest_token", ""
         ),
-        "GOOGLE_MAPS_API_KEY": getattr(settings, "google_maps_api_key", ""),
         "RASPBERRY_PASSWORD": getattr(settings, "raspberry_password", ""),
         "PHOTOGRAMMETRY_ASSET_SIGNING_SECRET": getattr(
             settings, "PHOTOGRAMMETRY_ASSET_SIGNING_SECRET", ""

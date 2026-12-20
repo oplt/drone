@@ -21,7 +21,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.core.database.base import Base
 
 if TYPE_CHECKING:
-    from backend.modules.fields.models import Field
+    from backend.modules.agriculture.fields.models import Field
 
 
 class PatrolSite(Base):

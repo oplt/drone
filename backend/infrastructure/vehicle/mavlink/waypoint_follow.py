@@ -4,8 +4,8 @@ import logging
 
 from backend.infrastructure.vehicle.mavlink._client_refs import client_module
 from backend.infrastructure.vehicle.mavlink.config import WaypointFollowerConfig, logger
-from backend.modules.vehicle_runtime.types import Coordinate
-from backend.modules.vehicle_runtime.vehicle_port import MissionAbortRequested
+from backend.modules.flight.runtime.types import Coordinate
+from backend.modules.flight.runtime.vehicle_port import MissionAbortRequested
 
 
 class MavlinkWaypointFollowMixin:

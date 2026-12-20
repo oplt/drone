@@ -28,7 +28,7 @@ from backend.infrastructure.messaging.websocket_publisher import telemetry_manag
 from backend.modules.alerts.recipient_parsing import parse_delimited_tokens
 from backend.modules.alerts.repository import AlertRepository
 from backend.modules.automation.outbox_repository import OutboxRepository
-from backend.modules.geofences.models import Geofence
+from backend.modules.flight.geofences.models import Geofence
 from backend.modules.patrol.service.mission_runtime_store import mission_runtime_store
 
 logger = logging.getLogger(__name__)

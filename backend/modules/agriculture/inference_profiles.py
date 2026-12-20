@@ -6,11 +6,11 @@ from collections.abc import Mapping
 from typing import Any, Literal, cast
 
 from backend.core.config.runtime import settings
-from backend.modules.video_analysis.schemas import (
+from backend.modules.vision.inference.schemas import (
     AnalyzeVideoRequest,
     VideoInferenceProfile,
 )
-from backend.modules.vision_models.config import vision_settings
+from backend.modules.vision.models.config import vision_settings
 
 PROFILE_SCHEMA_VERSION = "agriculture-inference-profile.v1"
 

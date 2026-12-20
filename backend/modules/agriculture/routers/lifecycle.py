@@ -10,7 +10,7 @@ from backend.core.database.session import get_db
 from backend.modules.agriculture.lifecycle import ANALYSIS_EVENT_DOMAIN
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 from backend.modules.workflow_events.service import workflow_event_stream
 
 router = APIRouter()

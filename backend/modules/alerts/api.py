@@ -22,7 +22,7 @@ from backend.modules.alerts.schemas import (
     AlertListResponse,
     OperationalAlertOut,
 )
-from backend.modules.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
 from backend.modules.patrol.service.mission_runtime_store import mission_runtime_store
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])

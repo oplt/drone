@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from backend.infrastructure.vehicle.mavlink.config import logger
-from backend.modules.vehicle_runtime.types import Telemetry
+from backend.modules.flight.runtime.types import Telemetry
 
 
 class MavlinkTelemetryMixin:

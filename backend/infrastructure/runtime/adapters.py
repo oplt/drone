@@ -9,7 +9,7 @@ from pymavlink import mavutil
 from backend.core.config.runtime import env_truthy, settings
 from backend.infrastructure.camera.runtime import shared_video_runtime
 from backend.infrastructure.camera.stream_client import DroneVideoStream
-from backend.infrastructure.maps.google_maps_client import GoogleMapsClient
+from backend.infrastructure.maps.map_client import MapClient
 from backend.infrastructure.messaging.mqtt_client import MqttClient
 from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
 from backend.infrastructure.vehicle.mavlink_client import MavlinkDrone
@@ -19,8 +19,8 @@ class MavlinkVehicleAdapter(MavlinkDrone):
     """Vehicle-control adapter exposed to the runtime composition root."""
 
 
-class MapAdapter(GoogleMapsClient):
-    """Map/elevation adapter exposed through the runtime map port."""
+class MapAdapter(MapClient):
+    """Route interpolation adapter exposed through the runtime map port."""
 
 
 class MqttPublisherAdapter(MqttClient):

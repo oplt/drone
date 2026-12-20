@@ -10,8 +10,7 @@ from backend.entrypoints.workers.celery_app import celery_app
 from backend.modules.compute.quota_service import ComputeQuotaExceeded
 from backend.modules.compute.scheduler_service import GpuCapacityUnavailable
 from backend.modules.compute.worker_runtime import managed_gpu_lease, video_job_org_id
-from backend.modules.video_analysis.repository import VideoAnalysisRepository
-from backend.modules.video_analysis.service.pipeline import run_video_analysis_job
+from backend.modules.vision.inference.repository import VideoAnalysisRepository
 
 logger = logging.getLogger(__name__)
 setup_logging()
@@ -30,6 +29,10 @@ _worker_loop = WorkerLoopState()
     soft_time_limit=VIDEO_ANALYSIS_SOFT_TIME_LIMIT_SECONDS,
 )
 def process_video_analysis_job(self, job_id: str) -> dict[str, str]:
+    # Keep the optional vision runtime inside the inference task so API/beat
+    # processes can register tasks without the GPU worker dependencies.
+    from backend.modules.vision.inference.service.pipeline import run_video_analysis_job
+
     logger.info("Starting video analysis task job_id=%s", job_id)
     try:
         owner = str(self.request.id)

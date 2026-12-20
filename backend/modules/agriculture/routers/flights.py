@@ -19,7 +19,7 @@ from backend.modules.agriculture.schemas import (
     AgricultureFlightOut,
 )
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.routers.common import (

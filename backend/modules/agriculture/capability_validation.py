@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from backend.modules.vision_models.contracts import VisionModelRelease
+from backend.modules.vision.models.contracts import VisionModelRelease
 
 
 def specialized_release_failures(

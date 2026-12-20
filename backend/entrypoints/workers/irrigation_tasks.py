@@ -3,11 +3,11 @@ from __future__ import annotations
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.modules.irrigation.worker_service import (
+from backend.modules.agriculture.irrigation.worker_service import (
     IrrigationJobRetry,
     run_irrigation_monitor_tick,
 )
-from backend.modules.irrigation.worker_service import (
+from backend.modules.agriculture.irrigation.worker_service import (
     process_irrigation_job as process_irrigation_job_service,
 )
 from backend.shared.worker_idempotency import (

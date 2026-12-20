@@ -302,7 +302,6 @@ class RuntimeSettings(BaseSettings):
 
     database_url: str
 
-    google_maps_api_key: str
     llm_provider: str = "ollama"
     llm_api_base: str = ""
     llm_api_key: str = ""

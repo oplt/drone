@@ -9,7 +9,7 @@ from backend.infrastructure.camera.runtime import shared_video_runtime
 from backend.modules.patrol.planning.models import PatrolMLBinding
 from backend.modules.patrol.vision.config import ml_settings
 from backend.modules.patrol.vision.runtime import ml_runtime
-from backend.modules.vehicle_runtime.orchestrator import Orchestrator
+from backend.modules.flight.runtime.orchestrator import Orchestrator
 
 logger = logging.getLogger(__name__)
 

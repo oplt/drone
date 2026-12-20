@@ -13,7 +13,7 @@ def _client_config_from_profile(profile: LLMProfile) -> LLMProviderConfig:
     import re
 
     from backend.modules.ai.service import PROVIDERS
-    from backend.modules.settings.repository import MASK
+    from backend.modules.platform.settings.repository import MASK
 
     model = profile.model
     if not model and profile.provider == "llama_cpp" and profile.llama_config.model_path:

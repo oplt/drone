@@ -22,7 +22,7 @@ from backend.modules.agriculture.p5_models import AgricultureGovernanceAudit
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.governance.policy import Capability, require_capability
-from backend.modules.identity.dependencies import OrgUser, require_org_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 
 router = APIRouter()
 

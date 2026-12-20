@@ -5,8 +5,8 @@ from __future__ import annotations
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.modules.governance.audit_service import record_operational_audit
-from backend.modules.identity.models import User
-from backend.modules.vision_models.active_learning_service import (
+from backend.modules.platform.identity.models import User
+from backend.modules.vision.models.active_learning_service import (
     score_active_learning_observation,
 )
 

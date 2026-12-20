@@ -8,8 +8,8 @@ from pymavlink import mavutil
 from backend.infrastructure.vehicle.frame_conversion import enu_to_local_ned
 from backend.infrastructure.vehicle.mavlink._client_refs import client_module
 from backend.infrastructure.vehicle.mavlink.config import logger
-from backend.modules.vehicle_runtime.types import EnuCoordinate, LocalCoordinate
-from backend.modules.vehicle_runtime.vehicle_port import MissionAbortRequested
+from backend.modules.flight.runtime.types import EnuCoordinate, LocalCoordinate
+from backend.modules.flight.runtime.vehicle_port import MissionAbortRequested
 from backend.observability.instruments import structured_error
 from backend.observability.metrics import add as metric_add
 from backend.observability.metrics import record as metric_record

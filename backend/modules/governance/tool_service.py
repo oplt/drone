@@ -22,8 +22,8 @@ from backend.modules.governance.action_service import (
 from backend.modules.governance.audit_service import record_operational_audit
 from backend.modules.governance.schemas import ToolCallOut
 from backend.modules.governance.tool_policy import decide_tool_policy
-from backend.modules.identity.dependencies import OrgUser
-from backend.modules.integrations.webhooks.service import webhook_dispatch_service
+from backend.modules.platform.identity.dependencies import OrgUser
+from backend.modules.platform.integrations.webhooks.service import webhook_dispatch_service
 
 _MAX_ARGUMENT_BYTES = 32_000
 

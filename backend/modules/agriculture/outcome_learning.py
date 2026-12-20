@@ -219,7 +219,7 @@ async def refresh_learning_feedback(
     field_id: int,
     org_user: Any,
 ) -> dict[str, Any]:
-    from backend.modules.vision_models.active_learning_service import (
+    from backend.modules.vision.models.active_learning_service import (
         score_active_learning_observation,
     )
 

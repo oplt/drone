@@ -20,9 +20,9 @@ from backend.modules.agriculture.schemas import (
     AgriculturePreflightOut,
 )
 from backend.modules.agriculture.service import agriculture_service
-from backend.modules.identity.dependencies import OrgUser, require_org_user
-from backend.modules.missions.schemas.mission_create import MissionCreateIn, MissionCreateOut
-from backend.modules.missions.service.mission_start import start_mission_for_user
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
+from backend.modules.flight.missions.schemas.mission_create import MissionCreateIn, MissionCreateOut
+from backend.modules.flight.missions.service.mission_start import start_mission_for_user
 from backend.modules.agriculture.workflow import create_plan, snapshot_is_usable, update_plan_grid
 from backend.modules.agriculture.preflight_service import evaluate_server_preflight
 from backend.modules.agriculture.workflow_models import (

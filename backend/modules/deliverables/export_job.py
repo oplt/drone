@@ -18,12 +18,12 @@ async def run_mission_export(flight_id: str, user_id: int, org_id: int | None, j
     from backend.core.config.runtime import settings
     from backend.core.database.session import Session
     from backend.modules.deliverables.models import ExportJob
-    from backend.modules.integrations.webhooks.service import WebhookDispatchService
-    from backend.modules.missions.command_models import OperatorCommand
-    from backend.modules.missions.flight_models import Flight, FlightEvent
-    from backend.modules.missions.runtime_models import MissionRuntime
-    from backend.modules.preflight.models import PreflightRun
-    from backend.modules.telemetry.models import TelemetryRecord
+    from backend.modules.platform.integrations.webhooks.service import WebhookDispatchService
+    from backend.modules.flight.missions.command_models import OperatorCommand
+    from backend.modules.flight.missions.flight_models import Flight, FlightEvent
+    from backend.modules.flight.missions.runtime_models import MissionRuntime
+    from backend.modules.flight.preflight.models import PreflightRun
+    from backend.modules.flight.telemetry.models import TelemetryRecord
 
     async with Session() as db:
         export_job = await db.get(ExportJob, job_id)

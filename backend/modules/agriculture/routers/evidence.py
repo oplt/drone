@@ -16,8 +16,8 @@ from backend.modules.agriculture.models import (
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.identity.dependencies import OrgUser, require_org_user
-from backend.modules.video_analysis.contracts import video_analysis_port
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
+from backend.modules.vision.inference.contracts import video_analysis_port
 
 router = APIRouter()
 

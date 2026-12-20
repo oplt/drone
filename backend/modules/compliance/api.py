@@ -17,10 +17,10 @@ from sqlalchemy import func, select
 
 from backend.core.database.session import Session
 from backend.modules.compliance.models import ComplianceRecord
-from backend.modules.identity.dependencies import require_user
-from backend.modules.missions.flight_models import FlightEvent
-from backend.modules.missions.runtime_models import MissionRuntime
-from backend.modules.preflight.models import PreflightRun
+from backend.modules.platform.identity.dependencies import require_user
+from backend.modules.flight.missions.flight_models import FlightEvent
+from backend.modules.flight.missions.runtime_models import MissionRuntime
+from backend.modules.flight.preflight.models import PreflightRun
 
 logger = logging.getLogger(__name__)
 

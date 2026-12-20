@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 from backend.core.database.session import Session
 from backend.modules.alerts.notification_job import AlertNotificationJob
-from backend.modules.integrations.webhooks.service import WebhookDispatchService
+from backend.modules.platform.integrations.webhooks.service import WebhookDispatchService
 
 from .outbox_repository import OutboxRepository
 

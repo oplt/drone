@@ -30,7 +30,7 @@ from backend.modules.governance.tool_service import (
     report_tool_result,
     tool_to_out,
 )
-from backend.modules.identity.dependencies import (
+from backend.modules.platform.identity.dependencies import (
     OrgUser,
     require_org_user,
     require_org_write,

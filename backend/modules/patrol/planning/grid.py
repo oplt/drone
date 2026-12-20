@@ -4,9 +4,9 @@ from collections.abc import Sequence
 from typing import Literal
 
 from backend.core.geometry.algorithm_runtime import profiled_geometry_plan
-from backend.modules.missions.planning.grid import GridPlanner, _validate_plan_limits
+from backend.modules.flight.missions.planning.grid import GridPlanner, _validate_plan_limits
 from backend.modules.patrol.planning.models import PrivatePatrolPlan
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 
 
 @profiled_geometry_plan("grid_surveillance_plan")

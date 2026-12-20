@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import Chip from "@mui/material/Chip";
 
 import { PageSection } from "../../../shared/layout/PageLayout";
-import type { AccountProfile } from "../../../modules/session/api/accountApi";
+import type { AccountProfile } from "../../platform/session/api/accountApi";
 
 export function AccountInfoSection({ user }: { user: AccountProfile }) {
   return (

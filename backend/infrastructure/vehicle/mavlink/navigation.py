@@ -6,7 +6,7 @@ from dronekit import LocationGlobalRelative, VehicleMode
 
 from backend.infrastructure.vehicle.mavlink._client_refs import client_module
 from backend.infrastructure.vehicle.mavlink.config import logger
-from backend.modules.vehicle_runtime.types import Coordinate
+from backend.modules.flight.runtime.types import Coordinate
 from backend.observability.instruments import structured_error
 from backend.observability.metrics import add as metric_add
 from backend.observability.metrics import record as metric_record

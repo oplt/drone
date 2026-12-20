@@ -13,24 +13,32 @@ async function stubOpsApis(page: import("@playwright/test").Page) {
       }),
     });
   });
-  await page.route("**/alerts**", async (route) => {
+  await page.route("**/api/alerts**", async (route) => {
     await route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify([
-        {
-          id: 1,
-          title: "Link degraded",
-          message: "Packet age high",
-          severity: "critical",
-          status: "open",
-          last_triggered_at: "2026-08-01T12:00:00Z",
-        },
-      ]),
+      body: JSON.stringify(
+        route.request().url().includes("open-count")
+          ? { open_count: 1 }
+          : [
+              {
+                id: 1,
+                title: "Link degraded",
+                message: "Packet age high",
+                severity: "critical",
+                status: "open",
+                last_triggered_at: "2026-08-01T12:00:00Z",
+              },
+            ],
+      ),
     });
   });
   await page.route("**/api/**", async (route) => {
     const url = route.request().url();
+    if (!new URL(url).pathname.startsWith("/api/")) {
+      await route.continue();
+      return;
+    }
     if (
       url.includes("/flights") ||
       url.includes("/missions") ||
@@ -42,7 +50,13 @@ async function stubOpsApis(page: import("@playwright/test").Page) {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify(url.includes("/overview") ? {} : []),
+        body: JSON.stringify(
+          url.includes("/agriculture/fields/overview")
+            ? []
+            : url.includes("/overview")
+              ? {}
+              : [],
+        ),
       });
       return;
     }
@@ -56,9 +70,15 @@ test.describe("ops primary journey smoke", () => {
     await stubOpsApis(page);
   });
 
-  test("dashboard alerts → task map → fleet telemetry", async ({ page }) => {
+  test("field overview → operations → fleet telemetry", async ({ page }) => {
+    test.setTimeout(90_000);
     await page.goto("/dashboard");
-    await expect(page.getByText(/Live command overview|Needs attention/i)).toBeVisible({
+    await expect(page.getByRole("heading", { name: "Agriculture fields" })).toBeVisible({
+      timeout: 60_000,
+    });
+
+    await page.goto("/dashboard/system-overview");
+    await expect(page.getByRole("heading", { name: "Live command overview" })).toBeVisible({
       timeout: 60_000,
     });
     await expect(page.getByText(/Alerts|Link degraded|No open alerts/i).first()).toBeVisible();
@@ -66,7 +86,7 @@ test.describe("ops primary journey smoke", () => {
     await page.goto("/dashboard/controlled");
     await expect(page).toHaveURL(/\/dashboard\/controlled/);
     await expect(
-      page.getByText(/Controlled Flight|Map layers|Missing Google Maps API Key/i).first(),
+      page.getByText(/Controlled Flight|Map layers/i).first(),
     ).toBeVisible({ timeout: 60_000 });
 
     await page.goto("/dashboard/fleet");

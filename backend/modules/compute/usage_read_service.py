@@ -22,8 +22,8 @@ from backend.modules.compute.models import (
 from backend.modules.compute.quota_service import QuotaValues
 from backend.modules.compute.schemas import ComputeUsageOut
 from backend.modules.deliverables.models import ExportJob
-from backend.modules.organizations.models import Organization
-from backend.modules.video_analysis.models import VideoAnalysisJob
+from backend.modules.platform.organizations.models import Organization
+from backend.modules.vision.inference.models import VideoAnalysisJob
 
 
 def _quota(row: OrganizationComputeQuota | None) -> QuotaValues:

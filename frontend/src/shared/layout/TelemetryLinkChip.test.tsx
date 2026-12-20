@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, act } from "@testing-library/react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import TelemetryLinkChip from "./TelemetryLinkChip";
-import type { TelemetryLinkStatus } from "../../modules/mission-runtime/hooks/useTelemetryLinkStatus";
+import type { TelemetryLinkStatus } from "../../modules/flight/runtime/hooks/useTelemetryLinkStatus";
 
 const linkStatus = vi.hoisted(() => ({
   current: {
@@ -15,7 +15,7 @@ const linkStatus = vi.hoisted(() => ({
   } as TelemetryLinkStatus,
 }));
 
-vi.mock("../../modules/mission-runtime/hooks/useTelemetryLinkStatus", () => ({
+vi.mock("../../modules/flight/runtime/hooks/useTelemetryLinkStatus", () => ({
   useTelemetryLinkStatus: () => linkStatus.current,
 }));
 

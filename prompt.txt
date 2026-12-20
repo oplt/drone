@@ -1,61 +1,82 @@
-# Agriculture-only platform refactoring — Phase 0
-Act as a senior Python, React, AI, computer vision, GIS and drone software architect.
-Objective: Transform the existing general-purpose drone operations platform into a lean, production-oriented precision agriculture platform.
+You are a senior software architect working directly in the local checkout of the `oplt/drone` repository.
 
-## Constraints
-- Do not introduce new features, frameworks or unnecessary abstractions.
-- Do not rewrite functionality that already works.
-- Do not rewrite historical Alembic migrations.
-- Do not remove flight safety, authorization, tenant isolation, provenance or model governance mechanisms.
-- Do not connect LLM recommendations directly to physical actuation.
+Your task is to inspect the repository’s current architecture and reorganize its directory structure into a clear, maintainable layout that supports continued development of the drone agriculture application.
 
-## Task 1 — Baseline analysis
+Work from the repository’s current state. Do not assume its previous structure or features. Do not perform Git operations or ask me to set up a branch. Make changes in the local working tree.
 
-Inspect the complete repository.
+## Goals
 
-Record:
+1. Understand the current application before changing its structure.
+2. Identify the main components, their responsibilities, and how they depend on each other.
+3. Propose a target directory tree that is easier to navigate and extend.
+4. Reorganize files into that tree, updating imports, references, configuration, scripts, and documentation affected by moves.
+5. Preserve existing behavior and keep the application runnable.
 
-- Backend and frontend module dependencies.
-- Router registrations.
-- Application startup and shutdown hooks.
-- Celery tasks, queues and schedules.
-- Database models and foreign-key dependencies.
-- Frontend routes, navigation and capability flags.
-- Shared AI, vision, camera and mapping utilities.
-- Environment variables and Docker services.
-- Python and Node dependency usage.
-- Existing test coverage and test failures.
+## Required workflow
 
-## Task 2 — Removal candidates
+### 1. Inspect first
 
-Analyze:
+- Read all applicable `AGENTS.md` files and project documentation.
+- Inspect the full repository tree, including hidden configuration files.
+- Identify the languages, frameworks, build tools, runtime entry points, tests, and deployment setup.
+- Trace the main application flows and dependencies between modules.
+- Identify generated files, vendored code, datasets, model assets, simulation assets, and other large or externally managed files.
+- Check for uncommitted changes and treat existing user changes as authoritative. Do not overwrite or discard them.
+- Do not move files until you understand their role and all references to them.
 
-- Warehouse operations.
-- Indoor warehouse mapping.
-- Warehouse ROS/Gazebo bridge.
-- Private patrol.
-- Property patrol.
-- Generic automation.
-- Non-agricultural AI agents.
-- Standalone generic video analysis UI.
-- Livestock workflows.
-- Redundant mapping libraries.
+### 2. Document the current architecture
 
-For each candidate, identify exact file paths, incoming dependencies, shared functionality, database implications and safe removal order.
+Before making structural edits, summarize:
 
-Classify files as KEEP, DELETE, EXTRACT, CONSOLIDATE or DEFER.
+- The application’s major components and what each does.
+- The current entry points and important execution flows.
+- The main dependency boundaries.
+- Structural problems in the current tree, with specific examples.
+- Any files whose purpose or ownership is uncertain.
 
-## Task 3 — Protect agricultural functionality
+### 3. Design the target structure
 
-Preserve the complete operational workflow:
+Propose a practical target tree based on the actual repository. Keep it proportional to the application; do not add empty or speculative layers.
 
-Field → mission planning → preflight → flight → media capture → quality validation → georeferencing → AI inference → spatial aggregation → evidence review → recommendations → reporting.
+The structure should make it clear where to find:
 
-Preserve calibrated sensor fusion, repeat-flight comparability and model provenance.
+- Application code and domain logic.
+- Agriculture features and workflows.
+- Drone and flight-control integrations.
+- Hardware, sensors, and device adapters.
+- Simulation tools and scenarios.
+- Frontend, backend, and shared code, if those exist.
+- Configuration, scripts, tests, documentation, and deployment assets.
+- Data, model artifacts, and generated outputs, where present.
 
-## Task 4 — Baseline validation
+Do not force these names if the repository’s actual architecture calls for different boundaries. Explain any intentional deviations.
 
-Run the existing relevant backend and frontend tests, architecture guards, lint checks, type checks and production builds.
+### 4. Reorganize safely
 
-Record failures without hiding them or modifying tests to manufacture passing results.
+- Move files only when their destination and ownership are clear.
+- Keep files with external or generated ownership in place unless there is a concrete reason to move them.
+- Preserve public interfaces, runtime behavior, configuration semantics, and supported workflows.
+- Update every affected import, path, command, test, build configuration, CI workflow, container file, and documentation reference.
+- Avoid broad rewrites or unrelated feature changes.
+- Do not delete code just because it appears unused. Verify references and explain any removal.
+- Keep compatibility shims only when a real caller needs them; explain their purpose and removal criteria.
+- Do not introduce new dependencies without a clear need.
 
+### 5. Verify the result
+
+Run the repository’s existing relevant checks after the moves, such as formatting, linting, type checks, tests, builds, or startup commands. Do not invent a test framework or silently skip checks.
+
+If a check cannot run, report the exact command and the reason it could not run. Fix failures caused by the reorganization.
+
+## Deliverables
+
+When finished, report:
+
+1. A concise summary of the original architecture.
+2. The final directory tree, showing meaningful directories and files.
+3. The structural issues corrected.
+4. The important file moves and reference updates.
+5. Verification commands run and their results.
+6. Remaining uncertainties, compatibility shims, or follow-up work.
+
+Start by inspecting the repository. Do not begin moving files until you have completed the architecture review and can explain the proposed target tree.

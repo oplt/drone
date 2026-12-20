@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAlertCenter } from "../../alerts";
-import { deriveTelemetry, useTelemetryWebSocket } from "../../mission-runtime";
+import { deriveTelemetry, useTelemetryWebSocket } from "../../flight/runtime";
 import type { DashboardStatCard } from "../types";
 import type { DashboardAlertItem } from "../utils/dashboardAlerts";
 import {

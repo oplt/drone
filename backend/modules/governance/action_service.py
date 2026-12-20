@@ -17,7 +17,7 @@ from backend.modules.governance.action_models import (
 )
 from backend.modules.governance.audit_service import record_operational_audit
 from backend.modules.governance.schemas import GovernedActionOut
-from backend.modules.identity.dependencies import OrgUser
+from backend.modules.platform.identity.dependencies import OrgUser
 
 
 def canonical_checksum(value: object) -> str:

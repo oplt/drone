@@ -6,8 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from backend.core.database.session import Session
 from backend.modules.analytics.api.analytics_route_deps import VALID_TELEMETRY_SUMMARY_RESOLUTIONS
-from backend.modules.identity.dependencies import require_user
-from backend.modules.telemetry.repository import TelemetryRepository
+from backend.modules.platform.identity.dependencies import require_user
+from backend.modules.flight.telemetry.repository import TelemetryRepository
 
 router = APIRouter(tags=["analytics"])
 

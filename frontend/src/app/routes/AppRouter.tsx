@@ -1,13 +1,12 @@
-import { lazy, Suspense } from "react";
 import type { ReactElement } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
-import type { HomeProps } from "../../modules/session/views/LandingPage";
+import type { HomeProps } from "../../modules/platform/session/views/LandingPage";
 import { GuestRoute } from "./GuestRoute";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { lazyWithStaleChunkReload, renderLazyRoute } from "./routeLoaders";
 
 const LandingPage = lazyWithStaleChunkReload<HomeProps>(
-  () => import("../../modules/session/views/LandingPage"),
+  () => import("../../modules/platform/session/views/LandingPage"),
 );
 const DashboardShell = lazyWithStaleChunkReload(
   () => import("../../modules/dashboard/views/DashboardShell"),
@@ -16,7 +15,7 @@ const DashboardHome = lazyWithStaleChunkReload(
   () => import("../../modules/dashboard/views/DashboardHomePage"),
 );
 const AdminSettingsPage = lazyWithStaleChunkReload(
-  () => import("../../modules/settings/views/AdminSettingsPage"),
+  () => import("../../modules/platform/settings/views/AdminSettingsPage"),
 );
 const AccountPage = lazyWithStaleChunkReload(
   () => import("../../modules/dashboard/views/AccountPage"),
@@ -24,15 +23,15 @@ const AccountPage = lazyWithStaleChunkReload(
 const InsightsPage = lazyWithStaleChunkReload(
   () => import("../../modules/dashboard/views/InsightsPage"),
 );
-const FleetPage = lazyWithStaleChunkReload(() => import("../../modules/fleet"));
+const FleetPage = lazyWithStaleChunkReload(() => import("../../modules/flight/fleet"));
 const ControlledFlightPage = lazyWithStaleChunkReload(
-  () => import("../../modules/controlled-flight"),
+  () => import("../../modules/flight/live"),
 );
 const PhotoGrammetryPage = lazyWithStaleChunkReload(
-  () => import("../../modules/photogrammetry"),
+  () => import("../../modules/imagery/photogrammetry"),
 );
 const FieldPage = lazyWithStaleChunkReload(
-  () => import("../../modules/field-survey"),
+  () => import("../../modules/agriculture/surveys"),
 );
 const AgricultureFieldListPage = lazyWithStaleChunkReload(
   () => import("../../modules/agriculture/views/AgricultureFieldListPage"),
@@ -56,29 +55,18 @@ const AgricultureLabelingWorkspace = lazyWithStaleChunkReload(
   () => import("../../modules/agriculture/views/LabelingWorkspace"),
 );
 const MissionTimeline = lazyWithStaleChunkReload(
-  () => import("../../modules/mission-history"),
+  () => import("../../modules/flight/history"),
 );
-const AdminPage = lazyWithStaleChunkReload(() => import("../../modules/admin"));
+const AdminPage = lazyWithStaleChunkReload(() => import("../../modules/platform/admin"));
 const ObservabilityPage = lazyWithStaleChunkReload(
-  () => import("../../modules/observability"),
+  () => import("../../modules/platform/admin/observability"),
 );
 const GovernancePage = lazyWithStaleChunkReload(
   () => import("../../modules/governance"),
 );
-const MapProviders = lazy(() => import("../providers/MapProviders"));
 
 function renderMapRoute(element: ReactElement) {
-  return (
-    <Suspense
-      fallback={
-        <div role="status" aria-live="polite" aria-busy="true">
-          Loading map services…
-        </div>
-      }
-    >
-      <MapProviders>{renderLazyRoute(element)}</MapProviders>
-    </Suspense>
-  );
+  return renderLazyRoute(element);
 }
 
 /** Legacy debrief URL → ops shell route with console chrome. */
@@ -128,7 +116,8 @@ export function AppRouter() {
             </ProtectedRoute>
           }
         >
-          <Route index element={renderLazyRoute(<DashboardHome />)} />
+          <Route index element={renderMapRoute(<AgricultureFieldListPage />)} />
+          <Route path="system-overview" element={renderLazyRoute(<DashboardHome />)} />
           <Route
             path="missions"
             element={<Navigate to="/dashboard/field" replace />}
