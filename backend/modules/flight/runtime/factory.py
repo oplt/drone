@@ -7,13 +7,13 @@ import socket
 from uuid import uuid4
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.runtime import (
+from backend.modules.flight.runtime.adapters import (
     MapAdapter,
     MavlinkVehicleAdapter,
     MqttPublisherAdapter,
     RuntimeAdapterBundle,
 )
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.flight.telemetry.repository import TelemetryRepository
 from backend.modules.flight.runtime.orchestrator import Orchestrator
 

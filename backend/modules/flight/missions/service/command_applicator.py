@@ -21,7 +21,7 @@ from backend.core.events import (
     next_runtime_sequence,
     utc_now,
 )
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.flight.missions.api.runtime_dto import (
     MissionCommand,
     MissionCommandOut,

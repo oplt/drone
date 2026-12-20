@@ -5,11 +5,11 @@ from typing import Any
 from sqlalchemy import false, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.core.authz.visibility import org_or_owner_visibility
+from backend.core.authz import org_or_owner_visibility
 from backend.modules.flight.missions.flight_models import Flight
 from backend.modules.flight.missions.runtime_models import MissionRuntime
 from backend.modules.patrol.models import PatrolDetection, PatrolIncident
-from backend.modules.property_patrol.models import PropertyPatrolIncident, PropertyPatrolSite
+from backend.modules.patrol.property.models import PropertyPatrolIncident, PropertyPatrolSite
 
 
 async def build_patrol_incident_context(
@@ -25,9 +25,7 @@ async def build_patrol_incident_context(
         .where(PatrolIncident.id == incident_id)
     )
     if user_id is not None:
-        statement = statement.where(
-            Flight.org_id == org_id if org_id is not None else false()
-        )
+        statement = statement.where(Flight.org_id == org_id if org_id is not None else false())
     incident = await db.scalar(statement)
     if incident is None:
         raise ValueError(f"Patrol incident {incident_id} not found")

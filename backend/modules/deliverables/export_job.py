@@ -210,7 +210,7 @@ async def run_mission_export(flight_id: str, user_id: int, org_id: int | None, j
             expires_at: datetime | None = None
 
             if settings.storage_backend == "s3":
-                from backend.infrastructure.storage import ObjectStorageClient
+                from backend.modules.platform.storage import ObjectStorageClient
 
                 org_prefix = f"orgs/{org_id}" if org_id else "orgs/shared"
                 object_key = f"{org_prefix}/exports/{flight_id}.zip"

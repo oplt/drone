@@ -10,7 +10,7 @@ from backend.core.config.runtime import env_truthy, settings, setup_logging
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.infrastructure.mapping import build_mapping_job
+from backend.entrypoints.workers.photogrammetry_factory import build_mapping_job
 
 logger = logging.getLogger(__name__)
 setup_logging()

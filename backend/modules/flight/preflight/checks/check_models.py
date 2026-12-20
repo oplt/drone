@@ -7,7 +7,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
-from backend.infrastructure.cache.local import BoundedTTLCache
+from backend.core.cache.local import BoundedTTLCache
 
 from .async_invocation import call_maybe_async
 from .cache import DistanceCache, TerrainCache, optimized_distance

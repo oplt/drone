@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { visionKeys } from "../hooks/useVisionModels";
-import type { ModelEvaluation, VisionModelVersion } from "../visionTypes";
+import type { ModelEvaluation, VisionModelVersion } from "../workflows/vision/visionTypes";
 import { EvaluationDashboard } from "./EvaluationDashboard";
 
 vi.mock("@mui/x-charts/BarChart", () => ({

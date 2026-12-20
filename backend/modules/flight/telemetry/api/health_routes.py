@@ -6,7 +6,7 @@ from typing import Any
 
 from fastapi import APIRouter, Depends
 
-from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 from backend.modules.platform.identity.dependencies import require_user
 from backend.modules.platform.identity.models import User
 from backend.modules.flight.missions.repository import mission_runtime_repo

@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from "react";
 import { Alert, Box, Button, CircularProgress, Paper, Stack, Typography } from "@mui/material";
 import type { NavigateFunction } from "react-router-dom";
 import type { useLabelingPersistence } from "../hooks/useLabelingPersistence";
-import type { VisionImage } from "../visionTypes";
-import { resolveVisionMediaUrl } from "../visionApi";
+import type { VisionImage } from "../workflows/vision/visionTypes";
+import { resolveVisionMediaUrl } from "../workflows/vision/visionApi";
 import { AgricultureAccessibilityBoundary } from "./AgricultureAccessibilityBoundary";
 
 type Labeling = Pick<

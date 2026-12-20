@@ -9,7 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from geoalchemy2 import Geometry
 
 from backend.core.database.base import Base
-from backend.modules.agriculture.analytics_models import AgricultureAnalyticsProfileColumns
+from backend.modules.agriculture.analytics.analytics_models import AgricultureAnalyticsProfileColumns
 
 
 def new_id() -> str:

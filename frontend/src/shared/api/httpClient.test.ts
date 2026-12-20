@@ -1,7 +1,11 @@
 import { http, HttpResponse } from "msw";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "./apiError";
-import { httpRequest, resolveApiUrl, shouldAttachBearerToken } from "./httpClient";
+import {
+  httpRequest,
+  resolveApiUrl,
+  shouldAttachBearerToken,
+} from "./httpClient";
 import { server } from "../../test/msw/server";
 import { clearAppLogsForTests, getAppLogs } from "../logging";
 
@@ -38,6 +42,23 @@ describe("httpClient", () => {
     await expect(
       httpRequest("/analytics/overview", { skipUnauthorizedRedirect: true }),
     ).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it("clears a stale session marker when access refresh fails", async () => {
+    document.cookie = "session_present=1; path=/";
+    server.use(
+      http.get("*/tasks/flight/status", () =>
+        HttpResponse.json({ detail: "Unauthenticated" }, { status: 401 }),
+      ),
+      http.post("*/auth/refresh", () =>
+        HttpResponse.json({ detail: "Unauthenticated" }, { status: 401 }),
+      ),
+    );
+
+    await expect(
+      httpRequest("/tasks/flight/status", { skipUnauthorizedRedirect: true }),
+    ).rejects.toMatchObject({ status: 401 });
+    expect(document.cookie).not.toContain("session_present=1");
   });
 
   it("does not treat session_present marker as Bearer auth", () => {
@@ -204,14 +225,19 @@ describe("httpClient", () => {
     server.use(
       http.get("*/telemetry/status", ({ request }) => {
         seenPaths.push(new URL(request.url).pathname);
-        if (seenPaths.filter((path) => path === "/telemetry/status").length === 1) {
+        if (
+          seenPaths.filter((path) => path === "/telemetry/status").length === 1
+        ) {
           return new HttpResponse(null, { status: 401 });
         }
         return HttpResponse.json({ ok: true });
       }),
       http.get("*/warehouse/preflight", ({ request }) => {
         seenPaths.push(new URL(request.url).pathname);
-        if (seenPaths.filter((path) => path === "/warehouse/preflight").length === 1) {
+        if (
+          seenPaths.filter((path) => path === "/warehouse/preflight").length ===
+          1
+        ) {
           return new HttpResponse(null, { status: 401 });
         }
         return HttpResponse.json({ ready_to_fly: true });

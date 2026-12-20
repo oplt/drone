@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from backend.infrastructure.jobs import enqueue_task
-from backend.infrastructure.jobs.celery_queue import QueueEnqueueError
+from backend.modules.platform.jobs import enqueue_task
+from backend.modules.platform.jobs.celery_queue import QueueEnqueueError
 from backend.modules.vision.models.config import vision_settings
 
 

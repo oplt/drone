@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.camera.runtime import shared_video_runtime
+from backend.modules.flight.camera.runtime import shared_video_runtime
 from backend.modules.patrol.planning.models import PatrolMLBinding
 from backend.modules.patrol.vision.config import ml_settings
 from backend.modules.patrol.vision.runtime import ml_runtime

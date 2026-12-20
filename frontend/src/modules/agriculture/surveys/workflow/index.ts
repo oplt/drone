@@ -10,7 +10,6 @@ export { MissionWorkflowShell } from "./components/MissionWorkflowShell";
 export { TaskControlFrame } from "./components/TaskControlFrame";
 export { MissionMapFrameFooter } from "./components/MissionMapFrameFooter";
 export { MissionSurveyCameraSection } from "./components/MissionSurveyCameraSection";
-export { MapDrawToolsOverlay } from "./components/MapDrawToolsOverlay";
 export { MissionMapLegend } from "./components/MissionMapLegend";
 export type { MissionMapLegendItem } from "./components/MissionMapLegend";
 export { MapShapeActionPopover } from "./components/MapShapeActionPopover";

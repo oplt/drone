@@ -27,5 +27,6 @@ export async function fetchGridPreview(
     },
     token,
     signal,
+    suppressErrorLogStatuses: [400, 422],
   });
 }

@@ -8,7 +8,7 @@ from typing import Any
 
 import httpx
 
-from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 from backend.modules.patrol.vision.models import AnomalyEvent
 
 log = logging.getLogger(__name__)

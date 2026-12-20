@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import { ActionIconButton } from "../../shared/ui/ActionIconButton";
+import { ActionIconButton } from "../ui/ActionIconButton";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
 import Divider from "@mui/material/Divider";
@@ -11,13 +11,13 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import BugReportRoundedIcon from "@mui/icons-material/BugReportRounded";
 import NotificationsRoundedIcon from "@mui/icons-material/NotificationsRounded";
-import ColorModeIconDropdown from "../../shared/theme/ColorModeIconDropdown";
-import ConsoleToolbar from "../../shared/layout/ConsoleToolbar";
-import MenuButton from "../../shared/layout/MenuButton";
-import TelemetryLinkChip from "../../shared/layout/TelemetryLinkChip";
-import { useSystemLogs } from "../../shared/layout/systemLogsContext";
+import ColorModeIconDropdown from "../theme/ColorModeIconDropdown";
+import ConsoleToolbar from "./ConsoleToolbar";
+import MenuButton from "./MenuButton";
+import TelemetryLinkChip from "./TelemetryLinkChip";
+import { useSystemLogs } from "./systemLogsContext";
 import { useAlertCenter, type AlertItem } from "../../modules/alerts";
-import { useConfirm } from "../../shared/ui/ConfirmContext";
+import { useConfirm } from "../ui/ConfirmContext";
 
 const severityColor = (severity: string): "error" | "warning" | "info" | "default" => {
   const normalized = String(severity || "").toLowerCase();

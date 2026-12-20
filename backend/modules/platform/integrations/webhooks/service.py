@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 
 from backend.core.database.session import Session
 from backend.modules.automation.models import OutboxEvent
-from backend.modules.automation.outbox_repository import OutboxRepository
+from backend.modules.automation.repository import OutboxRepository
 
 from .repository import WebhookRepository
 

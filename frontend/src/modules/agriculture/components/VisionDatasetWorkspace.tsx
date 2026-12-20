@@ -14,7 +14,7 @@ import {
   useCreateVisionDataset,
   useVisionImages,
 } from "../hooks/useVisionModels";
-import type { VisionDataset } from "../visionTypes";
+import type { VisionDataset } from "../workflows/vision/visionTypes";
 import {
   VisionImageUploadCard,
   VisionVideoCurationCard,

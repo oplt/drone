@@ -1,6 +1,6 @@
 import { httpRequest } from "../../../../shared/api/httpClient";
 import { ApiError } from "../../../../shared/api/apiError";
-import { clearSessionMarker } from "../sessionCookies";
+import { clearSessionMarker } from "../../../../shared/api/sessionMarker";
 import type {
   LoginRequest,
   LoginResponse,
@@ -40,7 +40,9 @@ export async function updateCurrentUser(
   });
 }
 
-export async function fetchCurrentUser(signal?: AbortSignal): Promise<SessionUser> {
+export async function fetchCurrentUser(
+  signal?: AbortSignal,
+): Promise<SessionUser> {
   try {
     return await getCurrentUser(signal);
   } catch (error) {

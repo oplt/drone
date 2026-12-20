@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from backend.modules.agriculture.fusion import compute_vegetation_index, validate_spectral_inputs
+from backend.modules.agriculture.fusion.fusion import compute_vegetation_index, validate_spectral_inputs
 from backend.modules.agriculture.p5_policy import build_shapefile_zip
 
 FIXTURE_ROOT = (

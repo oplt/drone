@@ -2,12 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
 
-
-@dataclass
-class Coordinate:
-    lat: float
-    lon: float
-    alt: float = 30.0  # default altitude meters
+from backend.core.geometry.coordinates import Coordinate as Coordinate
 
 
 @dataclass
@@ -34,7 +29,6 @@ class Telemetry:
     alt: float
     heading: float
     groundspeed: float
-    # armed: bool
     mode: str
     battery_voltage: float | None = None  # Volts
     battery_current: float | None = None  # Amps (+discharge)

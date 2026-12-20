@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from backend.core.logging.paths import legacy_runtime_log_roots, runtime_log_root
+from backend.core.logging.runtime_files import legacy_runtime_log_roots, runtime_log_root
 
 TEXT_LOG_SUFFIXES = {".log", ".txt", ".json", ".jsonl", ".out", ".err"}
 MAX_FILES_DEFAULT = 80

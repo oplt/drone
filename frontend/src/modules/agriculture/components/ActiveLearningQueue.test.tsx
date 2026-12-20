@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { visionKeys } from "../hooks/useVisionModels";
-import type { ActiveLearningCandidate, VisionProject } from "../visionTypes";
+import type { ActiveLearningCandidate, VisionProject } from "../workflows/vision/visionTypes";
 import { ActiveLearningQueue } from "./ActiveLearningQueue";
 
 const project: VisionProject = {

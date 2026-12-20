@@ -3,7 +3,7 @@ from __future__ import annotations
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.modules.deliverables.job import DeliverableGenerationJob
+from backend.modules.deliverables.service import DeliverableGenerationJob
 
 _worker_loop = WorkerLoopState()
 

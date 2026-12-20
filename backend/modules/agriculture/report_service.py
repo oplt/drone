@@ -7,7 +7,7 @@ import json
 from datetime import UTC, datetime
 from typing import Any
 
-from backend.modules.agriculture.export_governance import VERIFIED_REVIEW_STATES
+from backend.modules.agriculture.governance.export_governance import VERIFIED_REVIEW_STATES
 from backend.modules.agriculture.finding_provenance import assemble_finding_provenance
 
 REPORT_TEMPLATE_VERSION = "1.0"

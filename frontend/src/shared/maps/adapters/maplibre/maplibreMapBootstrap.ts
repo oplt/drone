@@ -2,6 +2,7 @@ import type { Map as MapLibreMapInstance } from "maplibre-gl";
 import maplibregl from "maplibre-gl";
 import type { MutableRefObject } from "react";
 import type { useFlatMapDrawing } from "../../hooks/useFlatMapDrawing";
+import { MAP_STYLE_URL } from "../../config/mapStyle";
 import {
   overlayFillLayerId,
   type FlatDrawMode,
@@ -37,7 +38,7 @@ export function bootstrapMapLibre({
     container: hostElement,
     center: [center.lng, center.lat],
     zoom,
-    style: import.meta.env.VITE_MAPLIBRE_STYLE_URL || "https://demotiles.maplibre.org/style.json",
+    style: MAP_STYLE_URL,
   });
 
   map.addControl(

@@ -8,8 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import Session
 from backend.core.logging.diagnostics import build_diagnostics_bundle, list_latest_runtime_logs
-from backend.core.logging.paths import runtime_log_root
-from backend.infrastructure.jobs import enqueue_task
+from backend.core.logging.runtime_files import runtime_log_root
+from backend.modules.platform.jobs import enqueue_task
 from backend.modules.compute.api import admin_router as compute_admin_router
 from backend.modules.deliverables.models import ExportJob
 from backend.modules.governance.api import router as governance_admin_router

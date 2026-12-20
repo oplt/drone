@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.camera.stream_client import open_video_capture
+from backend.modules.flight.camera.stream_client import open_video_capture
 from backend.modules.patrol.vision.models import FramePacket
 
 # Reuse the survey-camera MJPEG worker instead of opening a second UDP/RTSP client.
@@ -79,7 +79,7 @@ class SharedVideoStreamReader:
             except Exception:
                 return None
 
-        from backend.infrastructure.camera.runtime import shared_video_runtime
+        from backend.modules.flight.camera.runtime import shared_video_runtime
 
         try:
             seq, jpeg = shared_video_runtime.read_jpeg_frame_sync(

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from enum import IntEnum
 from typing import Any
 
-from backend.core.types.geo import haversine_km
+from backend.core.geometry.coordinates import haversine_km
 
 from .base_helpers import PreflightCheckHelpers
 from .context import PreflightContext

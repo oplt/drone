@@ -11,7 +11,7 @@ import {
   TextField,
 } from "@mui/material";
 import { useCreateVisionProject } from "../hooks/useVisionModels";
-import type { CreateVisionProjectInput } from "../visionApi";
+import type { CreateVisionProjectInput } from "../workflows/vision/visionApi";
 
 const CAPABILITIES: Array<{ id: CreateVisionProjectInput["capability_id"]; label: string }> = [
   { id: "object_detection", label: "Custom object detection" },

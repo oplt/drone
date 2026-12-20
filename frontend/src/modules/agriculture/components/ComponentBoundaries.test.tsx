@@ -17,7 +17,7 @@ import {
   ObservationMap,
   ObservationReviewDrawer,
   SensorCalibrationPanel,
-} from "../index";
+} from "..";
 import { AgricultureAccessibilityBoundary } from "./AgricultureAccessibilityBoundary";
 import { agricultureAccessibilityStyles } from "./accessibilityStyles";
 

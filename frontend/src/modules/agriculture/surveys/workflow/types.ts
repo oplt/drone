@@ -1,6 +1,6 @@
-import type { DrawMode, MapDrawToolMode } from "../../../../shared/maps";
+import type { DrawMode } from "../../../../shared/maps";
 export type Waypoint = { lat: number; lon: number; alt: number };
-export type { DrawMode, MapDrawToolMode };
+export type { DrawMode };
 
 export interface MissionStatus {
   flight_id?: string;

@@ -8,16 +8,16 @@ from celery.signals import worker_shutdown
 from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
-from backend.modules.agents.idempotency import derive_agent_idempotency_key
-from backend.modules.agents.llm import close_ai_gateway
-from backend.modules.agents.schemas import AgentContext, MissionAgentId
-from backend.modules.agents.worker_service import execute_agent
-from backend.shared.worker_idempotency import (
+from backend.entrypoints.workers.idempotency import (
     WorkerTaskClaim,
     claim_worker_task,
     complete_worker_task,
     release_worker_task,
 )
+from backend.modules.agents.idempotency import derive_agent_idempotency_key
+from backend.modules.agents.llm import close_ai_gateway
+from backend.modules.agents.schemas import AgentContext, MissionAgentId
+from backend.modules.agents.worker_service import execute_agent
 
 logger = logging.getLogger(__name__)
 

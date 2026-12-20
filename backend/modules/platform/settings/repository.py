@@ -7,8 +7,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from backend.core.database.session import Session
-from backend.core.security.secrets import Vault
 from backend.modules.platform.settings.models import SettingsRow, VaultSecret
+from backend.modules.platform.settings.vault import Vault
 
 logger = logging.getLogger(__name__)
 

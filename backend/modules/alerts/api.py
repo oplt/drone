@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
@@ -14,16 +13,20 @@ from backend.core.events import (
     utc_now,
 )
 from backend.core.pagination import PageMeta
-from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
 from backend.modules.alerts.repository import AlertRepository
 from backend.modules.alerts.schemas import (
-    AlertCountResponse,
     AlertAssignmentIn,
+    AlertCountResponse,
     AlertListResponse,
     OperationalAlertOut,
 )
-from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
 from backend.modules.patrol.service.mission_runtime_store import mission_runtime_store
+from backend.modules.platform.identity.dependencies import (
+    OrgUser,
+    require_org_user,
+    require_org_write,
+)
+from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
 router = APIRouter(prefix="/api/alerts", tags=["alerts"])
 repo = AlertRepository()
@@ -136,11 +139,16 @@ async def assign_alert(
     org_user: OrgUser = Depends(require_org_write),
     db: AsyncSession = Depends(get_db),
 ):
-    alert = await db.scalar(select(OperationalAlert).where(OperationalAlert.id == alert_id, OperationalAlert.org_id == _org_id(org_user)))
+    alert = await repo.assign_by_id(
+        db,
+        org_id=_org_id(org_user),
+        alert_id=alert_id,
+        user_id=payload.assigned_to_user_id,
+        due_at=payload.due_at,
+    )
     if not alert:
         raise HTTPException(status_code=404, detail="Alert not found")
-    alert.assigned_to_user_id = payload.assigned_to_user_id
-    alert.due_at = payload.due_at
-    await db.commit(); await db.refresh(alert)
+    await db.commit()
+    await db.refresh(alert)
     await telemetry_manager.broadcast(await _alert_event_message(action="assigned", alert=alert))
     return alert

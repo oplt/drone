@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../../../shared/api/apiError";
 import type { AnnotationDraft } from "../components/AnnotationCanvas";
-import type { VisionImage } from "../visionTypes";
+import type { VisionImage } from "../workflows/vision/visionTypes";
 import { useLabelingPersistence } from "./useLabelingPersistence";
 
 const { saveMock } = vi.hoisted(() => ({ saveMock: vi.fn() }));

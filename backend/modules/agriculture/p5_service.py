@@ -11,12 +11,12 @@ from shapely.geometry import mapping
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.modules.agriculture.export_governance import filter_verified_report_features
-from backend.modules.agriculture.intervention_exports import (
+from backend.modules.agriculture.governance.export_governance import filter_verified_report_features
+from backend.modules.agriculture.interventions.intervention_exports import (
     build_intervention_zone_export,
     filter_intervention_zones_by_current_sources,
 )
-from backend.modules.agriculture.intervention_models import AgricultureInterventionZone
+from backend.modules.agriculture.interventions.intervention_models import AgricultureInterventionZone
 from backend.modules.agriculture.models import AgricultureAnalysisRun, AgricultureFlight, AgricultureObservation
 from backend.modules.agriculture.p4_models import AgricultureCropRisk
 from backend.modules.agriculture.p5_models import AgricultureAgronomyRule, AgricultureExportAccessAudit, AgricultureExportJob, AgricultureGovernanceAudit, AgricultureInspectionAction, AgriculturePrescriptionDraft, AgricultureReportSnapshot

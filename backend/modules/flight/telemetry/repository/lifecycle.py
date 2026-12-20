@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 from pydantic import BaseModel
 from sqlalchemy import insert, select
 
-from backend.infrastructure.cache.redis import get_redis_client
+from backend.core.cache.redis import get_redis_client
 from backend.modules.analytics.cache import invalidate_overview
 from backend.modules.flight.missions.flight_models import (
     Flight,

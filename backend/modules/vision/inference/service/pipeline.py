@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import Session
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.agriculture.georeferencing import NearestTelemetryMatcher
 from backend.modules.agriculture.ports.telemetry import (
     list_mission_telemetry_for_georef,

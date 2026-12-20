@@ -5,8 +5,8 @@ import logging
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from backend.core.types.geo import coord_from_home
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.geometry.coordinates import coord_from_home
+from backend.core.blocking import run_blocking
 from backend.modules.imagery.mapping.service.flight_capture import FlightCaptureSessionService
 from backend.modules.imagery.mapping.service.mission import make_photogrammetry_plan
 from backend.modules.flight.missions.flight_models import FlightStatus

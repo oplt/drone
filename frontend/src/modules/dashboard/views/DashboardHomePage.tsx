@@ -1,4 +1,4 @@
-import MainGrid from "../../../modules/dashboard/components/MainGrid";
+import MainGrid from "../components/MainGrid";
 
 export default function HomePage() {
   return <MainGrid />;

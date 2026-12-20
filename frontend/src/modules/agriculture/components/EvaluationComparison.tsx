@@ -1,11 +1,11 @@
 import { CompareArrows } from "@mui/icons-material";
 import { Box, Card, CardContent, Chip, MenuItem, Stack, TextField, Typography } from "@mui/material";
-import { metricSummary, percent } from "../evaluationDisplay";
+import { metricSummary, percent } from "../workflows/vision/evaluationDisplay";
 import {
   formatMetricDelta,
   visibleComparisonMetrics,
-} from "../evaluationMetricDeltas";
-import type { MetricSummary, VisionModelVersion } from "../visionTypes";
+} from "../workflows/vision/evaluationMetricDeltas";
+import type { MetricSummary, VisionModelVersion } from "../workflows/vision/visionTypes";
 
 export function EvaluationComparison({
   siblings,

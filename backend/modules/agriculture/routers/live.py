@@ -29,7 +29,7 @@ from backend.modules.agriculture.runtime_service import append_event, replay_eve
 from backend.modules.flight.missions.api.runtime_dto import get_runtime_for_user
 from backend.modules.flight.missions.service.command_applicator import apply_mission_command
 from backend.modules.flight.runtime.factory import get_orchestrator
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.routers.common import (

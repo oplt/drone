@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend.infrastructure.jobs import enqueue_task
+from backend.modules.platform.jobs import enqueue_task
 from backend.modules.deliverables.service import mission_export_service
 from backend.modules.platform.identity.dependencies import require_user
 

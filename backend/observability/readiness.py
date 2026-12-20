@@ -31,7 +31,7 @@ async def _object_storage_ready() -> tuple[bool, str | None]:
         )
         return all(root.exists() and root.is_dir() for root in roots), None
     try:
-        from backend.infrastructure.storage import ObjectStorageClient
+        from backend.modules.platform.storage import ObjectStorageClient
 
         await asyncio.wait_for(
             ObjectStorageClient().check_bucket(),
@@ -55,7 +55,7 @@ async def _optional_service_readiness() -> dict[str, dict[str, Any]]:
     }
 
     try:
-        from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+        from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
         snapshot = telemetry_manager.runtime_snapshot()
         checks["mavlink"] = {

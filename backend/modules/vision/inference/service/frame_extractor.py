@@ -1,6 +1,6 @@
 """Compatibility exports for shared media frame decoding."""
 
-from backend.shared.media_frames import (
+from backend.modules.vision.frame_io.frames import (
     ExtractedFrame,
     VideoMetadata,
     async_iter_frames,

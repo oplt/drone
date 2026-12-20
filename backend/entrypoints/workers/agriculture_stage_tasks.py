@@ -14,9 +14,9 @@ from backend.modules.agriculture.dependency_events import (
     reconcile_waiting_dependencies,
     resume_runs_for_video_job,
 )
-from backend.modules.agriculture.stage_checkpoints import checkpoint_stage
-from backend.modules.agriculture.stage_executor import execute_stage, queue_for_stage
-from backend.modules.agriculture.stage_failures import record_stage_failure
+from backend.modules.agriculture.analysis.stage_checkpoints import checkpoint_stage
+from backend.modules.agriculture.analysis.stage_executor import execute_stage, queue_for_stage
+from backend.modules.agriculture.analysis.stage_failures import record_stage_failure
 from backend.modules.compute.worker_runtime import agriculture_run_org_id, managed_gpu_lease
 from backend.observability import prometheus_metrics
 from backend.observability.instruments import observed_span

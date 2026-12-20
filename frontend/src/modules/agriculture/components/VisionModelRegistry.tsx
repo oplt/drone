@@ -9,7 +9,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import type { VisionModelVersion } from "../visionTypes";
+import type { VisionModelVersion } from "../workflows/vision/visionTypes";
 
 export function VisionModelRegistry({
   versions,

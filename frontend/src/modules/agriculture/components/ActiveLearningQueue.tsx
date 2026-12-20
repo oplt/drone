@@ -8,8 +8,8 @@ import {
   useMaterializeActiveLearningCandidates, useVisionDatasets,
   useScoreActiveLearningRun,
 } from "../hooks/useVisionModels";
-import { resolveVisionMediaUrl, type ActiveLearningFilters } from "../visionApi";
-import type { VisionProject } from "../visionTypes";
+import { resolveVisionMediaUrl, type ActiveLearningFilters } from "../workflows/vision/visionApi";
+import type { VisionProject } from "../workflows/vision/visionTypes";
 
 const reasonOptions = [
   "low_confidence", "reviewer_rejection", "relabel_correction", "rare_class",

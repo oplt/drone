@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { visionKeys } from "../hooks/useVisionModels";
-import type { VisionDataset, VisionTrainingRun } from "../visionTypes";
+import type { VisionDataset, VisionTrainingRun } from "../workflows/vision/visionTypes";
 import { VisionTrainingWorkspace } from "./VisionTrainingWorkspace";
 
 const dataset: VisionDataset = {

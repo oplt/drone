@@ -204,7 +204,7 @@ def setup_logging(
     log_format: str = "json",
 ) -> None:
     """Centralized logging configuration with environment variable support"""
-    from backend.core.logging.paths import runtime_log_dir
+    from backend.core.logging.runtime_files import runtime_log_dir
 
     level = _normalize_log_level(log_level)
     log_dir = (log_file.parent if log_file else runtime_log_dir("backend")).resolve()

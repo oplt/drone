@@ -8,7 +8,10 @@ import type {
 } from "../types";
 import { useMissionStatusPolling } from "./useMissionStatusPolling";
 import { useTelemetryStream } from "./useTelemetryStream";
-import { parseAgricultureEvent, type AgricultureEvent } from "../../../agriculture/runtime";
+import {
+  parseAgricultureEvent,
+  type AgricultureEvent,
+} from "../../../agriculture/runtime";
 
 export function useMissionRuntime<TStatus extends MissionStatusPayload>({
   onError,
@@ -17,12 +20,16 @@ export function useMissionRuntime<TStatus extends MissionStatusPayload>({
   onError: (message: string) => void;
   alwaysConnect?: boolean;
 }): MissionRuntimeFacade<TStatus> {
-  const [pendingFlightId, setPendingFlightIdState] = useState<string | null>(null);
+  const [pendingFlightId, setPendingFlightIdState] = useState<string | null>(
+    null,
+  );
   const pendingFlightClearTimerRef = useRef<number | null>(null);
   const [latestLifecycleMessage, setLatestLifecycleMessage] =
     useState<MissionLifecycleEvent | null>(null);
-  const [agricultureEvent, setAgricultureEvent] = useState<AgricultureEvent | null>(null);
-  const [agricultureEventSequenceGap, setAgricultureEventSequenceGap] = useState(false);
+  const [agricultureEvent, setAgricultureEvent] =
+    useState<AgricultureEvent | null>(null);
+  const [agricultureEventSequenceGap, setAgricultureEventSequenceGap] =
+    useState(false);
   const lastAgricultureSequence = useRef<number | null>(null);
 
   const { status: missionStatus, activeFlightId: polledActiveFlightId } =
@@ -44,19 +51,21 @@ export function useMissionRuntime<TStatus extends MissionStatusPayload>({
 
     if (flightId) {
       pendingFlightClearTimerRef.current = window.setTimeout(() => {
-        setPendingFlightIdState((current) => (current === flightId ? null : current));
+        setPendingFlightIdState((current) =>
+          current === flightId ? null : current,
+        );
         pendingFlightClearTimerRef.current = null;
       }, 30_000);
     }
   }, []);
 
   const wsEnabled = alwaysConnect
-    ? sessionPresent
+    ? sessionPresent && Boolean(missionStatus)
     : Boolean(
         sessionPresent &&
-          (missionStatus?.orchestrator?.drone_connected ||
-            missionStatus?.telemetry?.running ||
-            activeFlightId),
+        (missionStatus?.orchestrator?.drone_connected ||
+          missionStatus?.telemetry?.running ||
+          activeFlightId),
       );
 
   const {
@@ -69,13 +78,24 @@ export function useMissionRuntime<TStatus extends MissionStatusPayload>({
   } = useTelemetryStream({
     enabled: wsEnabled,
     onMessage: (message) => {
-      if (message && typeof message === "object" && "type" in message && message.type === "mission_lifecycle") {
+      if (
+        message &&
+        typeof message === "object" &&
+        "type" in message &&
+        message.type === "mission_lifecycle"
+      ) {
         setLatestLifecycleMessage(message as MissionLifecycleEvent);
       }
       const event = parseAgricultureEvent(message);
       if (event) {
-        if (typeof event.sequence === "number" && lastAgricultureSequence.current != null && event.sequence > lastAgricultureSequence.current + 1) setAgricultureEventSequenceGap(true);
-        if (typeof event.sequence === "number") lastAgricultureSequence.current = event.sequence;
+        if (
+          typeof event.sequence === "number" &&
+          lastAgricultureSequence.current != null &&
+          event.sequence > lastAgricultureSequence.current + 1
+        )
+          setAgricultureEventSequenceGap(true);
+        if (typeof event.sequence === "number")
+          lastAgricultureSequence.current = event.sequence;
         setAgricultureEvent(event);
       }
     },
@@ -91,7 +111,7 @@ export function useMissionRuntime<TStatus extends MissionStatusPayload>({
 
   const droneConnected = Boolean(
     missionStatus?.orchestrator?.drone_connected ||
-      missionStatus?.telemetry?.source_connected,
+    missionStatus?.telemetry?.source_connected,
   );
 
   useEffect(

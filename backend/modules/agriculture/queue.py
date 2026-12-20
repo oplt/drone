@@ -4,7 +4,7 @@ import logging
 import time
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.jobs import enqueue_task
+from backend.modules.platform.jobs import enqueue_task
 
 logger = logging.getLogger(__name__)
 

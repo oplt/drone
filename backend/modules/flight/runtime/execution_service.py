@@ -10,7 +10,7 @@ from backend.core.events import (
     FlightEventSeverityV1,
     MissionLifecyclePayloadV1,
 )
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.core.logging import emit_app_log
 from backend.modules.flight.missions.flight_models import FlightStatus
 from backend.modules.flight.telemetry.repository import TelemetryBatcher

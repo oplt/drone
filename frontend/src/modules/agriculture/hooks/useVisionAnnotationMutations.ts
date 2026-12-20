@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { saveVisionAnnotations, setVisionImageSelected } from "../visionApi";
-import type { AnnotationInput, VisionImage, VisionImagePage } from "../visionTypes";
+import { saveVisionAnnotations, setVisionImageSelected } from "../workflows/vision/visionApi";
+import type { AnnotationInput, VisionImage, VisionImagePage } from "../workflows/vision/visionTypes";
 import { visionKeys } from "./visionQueryKeys";
 
 type SaveVariables = {

@@ -7,7 +7,8 @@ vi.mock("../../../shared/maps", () => ({
   MissionMapViewport: ({ mapLibreMapProps }: { mapLibreMapProps?: { focusRequestToken?: number } }) => (
     <div data-testid="map-viewport" data-focus-token={mapLibreMapProps?.focusRequestToken ?? ""} />
   ),
-  RouteDrawControls: () => null,
+  MapDrawToolbar: () => null,
+  routeToolToDrawMode: (tool: string) => tool,
 }));
 
 describe("AgricultureGeometryMapEditor", () => {

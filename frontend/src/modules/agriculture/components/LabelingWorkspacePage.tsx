@@ -22,7 +22,7 @@ import {
   useVisionImages,
   useVisionProjects,
 } from "../hooks/useVisionModels";
-import { resolveVisionMediaUrl } from "../visionApi";
+import { resolveVisionMediaUrl } from "../workflows/vision/visionApi";
 import { AgricultureAccessibilityBoundary } from "./AgricultureAccessibilityBoundary";
 import { ModelAssistedPrelabelControls } from "./ModelAssistedPrelabelControls";
 

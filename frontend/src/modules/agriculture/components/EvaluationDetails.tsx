@@ -10,9 +10,9 @@ import {
   TableRow,
   Typography,
 } from "@mui/material";
-import type { ModelEvaluation } from "../visionTypes";
-import { percent } from "../evaluationDisplay";
-import { resolveVisionMediaUrl } from "../visionApi";
+import type { ModelEvaluation } from "../workflows/vision/visionTypes";
+import { percent } from "../workflows/vision/evaluationDisplay";
+import { resolveVisionMediaUrl } from "../workflows/vision/visionApi";
 
 export function EvaluationDetails({ data }: { data: ModelEvaluation }) {
   const previews = data.artifacts.filter((artifact) => artifact.name.startsWith("val_batch"));

@@ -16,7 +16,7 @@ import {
   ObservationMap,
   ObservationReviewDrawer,
   SensorCalibrationPanel,
-} from "../index";
+} from "..";
 import type { AgricultureFieldProfile as Profile, AgricultureSensorStatus } from "../types";
 import { server } from "../../../test/msw/server";
 

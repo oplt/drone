@@ -4,7 +4,7 @@ import type {
   AnnotationDraft,
   AnnotationTool,
 } from "../components/AnnotationCanvas";
-import type { VisionClass } from "../visionTypes";
+import type { VisionClass } from "../workflows/vision/visionTypes";
 
 export function isTypingTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;

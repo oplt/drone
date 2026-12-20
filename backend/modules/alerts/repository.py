@@ -124,6 +124,27 @@ class AlertRepository:
             await db.flush()
         return alert
 
+    async def assign_by_id(
+        self,
+        db: AsyncSession,
+        *,
+        org_id: int,
+        alert_id: int,
+        user_id: int | None,
+        due_at: datetime | None,
+    ) -> OperationalAlert | None:
+        alert = await db.scalar(
+            select(OperationalAlert).where(
+                OperationalAlert.id == alert_id, OperationalAlert.org_id == org_id
+            )
+        )
+        if alert is None:
+            return None
+        alert.assigned_to_user_id = user_id
+        alert.due_at = due_at
+        await db.flush()
+        return alert
+
     async def record_delivery(
         self,
         db: AsyncSession,

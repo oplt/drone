@@ -18,7 +18,7 @@ from backend.modules.agents.service import mission_agent_service
 from backend.modules.flight.missions.flight_models import Flight
 from backend.modules.flight.missions.runtime_models import MissionRuntime
 from backend.modules.patrol.models import PatrolIncident
-from backend.modules.property_patrol.models import (
+from backend.modules.patrol.property.models import (
     PropertyPatrolIncident,
     PropertyPatrolSite,
     PropertyPatrolTemplate,

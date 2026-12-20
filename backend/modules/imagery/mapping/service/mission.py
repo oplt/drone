@@ -4,7 +4,7 @@ import math
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from backend.core.types.geo import haversine_km
+from backend.core.geometry.coordinates import haversine_km
 from backend.modules.flight.missions.planning.grid import GridPlanner
 from backend.modules.flight.runtime.types import Coordinate
 

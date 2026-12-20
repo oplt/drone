@@ -8,7 +8,7 @@ from uuid import uuid4
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.core.api_errors import DomainApiError
+from backend.core.errors.api import DomainApiError
 from backend.core.rate_limit import enforce_rate_limit
 from backend.modules.compute.config import compute_settings
 from backend.modules.compute.metrics import compute_quota_denials

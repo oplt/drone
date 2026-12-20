@@ -7,7 +7,7 @@ import {
   imageBoxToCanvasBox,
   type CanvasTransform,
   type ImageBox,
-} from "../visionGeometry";
+} from "../workflows/vision/visionGeometry";
 import type { AnnotationDraft } from "./annotationCanvasTypes";
 
 type AnnotationShapeProps = {

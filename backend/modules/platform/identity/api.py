@@ -5,13 +5,13 @@ import secrets as _secrets
 
 from fastapi import APIRouter, Cookie, Depends, Header, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, EmailStr
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import Session, get_db
 from backend.modules.platform.identity.models import AuthAuditLog, User
+from backend.modules.platform.identity.schemas import AuthOut, LoginIn, SignUpIn, UserOut
 from backend.modules.platform.identity.service import (
     create_access_token,
     create_refresh_token,
@@ -22,7 +22,10 @@ from backend.modules.platform.identity.service import (
     verify_password,
 )
 from backend.modules.platform.organizations.models import Organization
-from backend.modules.platform.organizations.service import ensure_user_workspace, get_default_project
+from backend.modules.platform.organizations.service import (
+    ensure_user_workspace,
+    get_default_project,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -30,36 +33,6 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 # ---- Schemas ----
-class SignUpIn(BaseModel):
-    email: EmailStr
-    password: str
-    full_name: str | None = None
-
-
-class LoginIn(BaseModel):
-    email: EmailStr
-    password: str
-    remember_me: bool = False
-
-
-class UserOut(BaseModel):
-    id: int
-    email: EmailStr
-    first_name: str | None = None
-    last_name: str | None = None
-    role: str = "operator"
-    org_id: int | None = None
-    org_name: str | None = None
-    org_slug: str | None = None
-    default_project_id: int | None = None
-    default_project_name: str | None = None
-    default_project_slug: str | None = None
-
-
-class AuthOut(BaseModel):
-    user: UserOut
-
-
 # ---- Helpers ----
 async def _write_audit(
     db: AsyncSession,
@@ -349,7 +322,7 @@ async def oidc_google_callback(
         info = await google_oidc.exchange_code(code)
     except Exception as exc:
         logger.warning("OIDC exchange failed: %s", exc)
-        raise HTTPException(status_code=400, detail="OIDC exchange failed")
+        raise HTTPException(status_code=400, detail="OIDC exchange failed") from exc
 
     user = await get_or_create_sso_user(db, info)
     await ensure_user_workspace(db, user=user)

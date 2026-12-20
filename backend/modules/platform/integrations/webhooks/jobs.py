@@ -5,7 +5,7 @@ import logging
 from backend.core.config.runtime import settings
 from backend.core.retry import retry_delay_seconds
 from backend.core.database.session import Session
-from backend.infrastructure.webhooks import HttpWebhookSender
+from backend.modules.platform.integrations.webhooks.transport import HttpWebhookSender
 
 from .repository import WebhookRepository
 

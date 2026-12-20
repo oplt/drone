@@ -13,7 +13,7 @@ from sqlalchemy import select, text
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import Session
-from backend.infrastructure.photogrammetry.mesh_conversion import convert_outputs
+from backend.modules.imagery.photogrammetry.mesh_conversion import convert_outputs
 from backend.modules.platform.integrations.webhooks.service import WebhookDispatchService
 from backend.modules.imagery.mapping.models import Asset, FieldModel, MappingJob
 from backend.modules.imagery.mapping.ports import (

@@ -9,7 +9,7 @@ import {
   reviewModelRelease,
   scoreActiveLearningRun,
   type ActiveLearningFilters,
-} from "../visionApi";
+} from "../workflows/vision/visionApi";
 import { visionKeys } from "./visionQueryKeys";
 
 export const useVisionTrainingMetrics = (runId: string | null) =>

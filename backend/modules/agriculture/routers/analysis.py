@@ -14,11 +14,11 @@ from backend.core.config.runtime import settings
 from backend.core.database.session import get_db
 from backend.core.pagination import decode_offset_cursor, encode_offset_cursor
 from backend.modules.agriculture.active_learning_bridge import enqueue_review_for_active_learning
-from backend.modules.agriculture.analysis_orchestration import (
+from backend.modules.agriculture.analysis.analysis_orchestration import (
     AgricultureAnalysisReadinessError,
     agriculture_analysis_orchestration,
 )
-from backend.modules.agriculture.crop_insight_service import agriculture_crop_insight_service
+from backend.modules.agriculture.analysis.stage_operations import stage_input_checksum
 from backend.modules.agriculture.events import emit_agriculture_event
 from backend.modules.agriculture.finding_ops import (
     merge_observations,
@@ -30,10 +30,13 @@ from backend.modules.agriculture.finding_ranking import (
     RANKING_POLICY_VERSION,
     rank_findings,
 )
-from backend.modules.agriculture.fusion_service import agriculture_fusion_service
-from backend.modules.agriculture.governance import agriculture_governance_service
-from backend.modules.agriculture.governance_models import AgricultureAssistantRun
+from backend.modules.agriculture.fusion.fusion_service import agriculture_fusion_service
+from backend.modules.agriculture.governance.service import agriculture_governance_service
+from backend.modules.agriculture.governance.governance_models import AgricultureAssistantRun
 from backend.modules.agriculture.inference_reuse import serialize_analysis_run
+from backend.modules.agriculture.insights.crop_insight_service import (
+    agriculture_crop_insight_service,
+)
 from backend.modules.agriculture.lifecycle import append_analysis_status_event
 from backend.modules.agriculture.models import (
     AgricultureAnalysisLayer,
@@ -75,6 +78,7 @@ from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.routers.common import (
     AGRICULTURE_SCHEMA_VERSION,
+    orjson_response,
 )
 from backend.modules.agriculture.schemas import (
     AgricultureAnalysisReadinessOut,
@@ -152,10 +156,10 @@ from backend.modules.agriculture.sensor_models import (
 )
 from backend.modules.agriculture.service import agriculture_service, utc
 from backend.modules.agriculture.spatial import aggregate_features, web_mercator_tile_bounds
-from backend.modules.agriculture.stage_operations import stage_input_checksum
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.agriculture.temporal import agriculture_temporal_service, summarize_changes
-from backend.modules.agriculture.temporal_models import (
+from backend.modules.agriculture.temporal.analysis import summarize_changes
+from backend.modules.agriculture.temporal.service import agriculture_temporal_service
+from backend.modules.agriculture.temporal.models import (
     AgricultureDatasetExport,
     AgricultureDatasetItem,
     AgricultureFlightAlignment,
@@ -163,7 +167,7 @@ from backend.modules.agriculture.temporal_models import (
     AgricultureObservationFeedback,
     AgricultureReviewAudit,
 )
-from backend.modules.agriculture.temporal_schemas import (
+from backend.modules.agriculture.temporal.schemas import (
     AgricultureChangeOut,
     AgricultureComparisonOut,
 )
@@ -173,11 +177,14 @@ from backend.modules.compute.quota_service import (
     enforce_metered_api_quota,
 )
 from backend.modules.governance.policy import Capability, require_capability
-from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.platform.identity.dependencies import (
+    OrgUser,
+    require_org_user,
+    require_org_write,
+)
 from backend.modules.platform.identity.models import User
 from backend.modules.vision.inference.contracts import video_analysis_port
 from backend.observability.instruments import observed_span
-from backend.shared.json_responses import orjson_response
 
 router = APIRouter()
 

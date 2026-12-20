@@ -8,7 +8,7 @@ from threading import Lock
 
 from fastapi import HTTPException
 
-from backend.infrastructure.cache.redis import get_redis_client
+from backend.core.cache.redis import get_redis_client
 
 _LOCAL_COUNTS: dict[str, tuple[int, float]] = {}
 _LOCAL_LOCK = Lock()

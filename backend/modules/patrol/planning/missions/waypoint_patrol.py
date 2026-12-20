@@ -5,7 +5,7 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-from backend.core.types.geo import coord_from_home
+from backend.core.geometry.coordinates import coord_from_home
 from backend.modules.flight.missions.flight_models import FlightStatus
 from backend.modules.patrol.ai_tasks import PATROL_AI_TASKS
 from backend.modules.patrol.planning.geometry import (

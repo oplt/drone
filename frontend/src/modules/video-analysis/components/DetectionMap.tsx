@@ -3,6 +3,7 @@ import { Box, Card, CardContent, Typography } from "@mui/material";
 import maplibregl, { Map as MapLibreInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { VideoDetection } from "../types";
+import { MAP_STYLE_URL } from "../../../shared/maps/config/mapStyle";
 
 type Props = {
   detections: VideoDetection[];
@@ -36,7 +37,7 @@ export function DetectionMap({ detections, selected, onSelect }: Props) {
     const first = located[0];
     const map = new maplibregl.Map({
       container: elementRef.current,
-      style: "https://tiles.stadiamaps.com/styles/alidade_smooth.json",
+      style: MAP_STYLE_URL,
       center: [first.lon as number, first.lat as number],
       zoom: 14,
     });

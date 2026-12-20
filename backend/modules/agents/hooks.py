@@ -4,7 +4,7 @@ import logging
 from typing import Any
 
 from backend.modules.agents.registry import agents_for_mission_type
-from backend.infrastructure.jobs import enqueue_task
+from backend.modules.platform.jobs import enqueue_task
 from backend.modules.agents.schemas import AgentContext, AgentPhase, MissionAgentId
 
 logger = logging.getLogger(__name__)

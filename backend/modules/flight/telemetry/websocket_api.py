@@ -6,7 +6,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect, status
 from jose import JWTError, jwt
 
 from backend.core.database.session import Session
-from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 from backend.modules.platform.identity.dependencies import get_user_from_token
 from backend.modules.platform.identity.models import User
 from backend.observability.instruments import observed_span

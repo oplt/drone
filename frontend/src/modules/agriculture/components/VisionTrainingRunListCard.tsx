@@ -10,8 +10,8 @@ import {
   Typography,
 } from "@mui/material";
 import { Link as RouterLink } from "react-router-dom";
-import type { VisionTrainingRun } from "../visionTypes";
-import { buildVisionTrainingRunListPresentation } from "../trainingRunPresentation";
+import type { VisionTrainingRun } from "../workflows/vision/visionTypes";
+import { buildVisionTrainingRunListPresentation } from "../workflows/vision/trainingRunPresentation";
 
 export function VisionTrainingRunListCard({
   run,

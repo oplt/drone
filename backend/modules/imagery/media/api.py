@@ -6,7 +6,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
-from backend.infrastructure.camera.runtime import (
+from backend.modules.flight.camera.runtime import (
     drone_video_link_connected,
     shared_video_runtime,
 )

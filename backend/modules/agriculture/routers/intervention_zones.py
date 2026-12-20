@@ -7,14 +7,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
-from backend.modules.agriculture.intervention_models import AgricultureInterventionZone
-from backend.modules.agriculture.intervention_schemas import (
+from backend.modules.agriculture.interventions.intervention_models import AgricultureInterventionZone
+from backend.modules.agriculture.interventions.intervention_schemas import (
     InterventionZoneApprovalIn,
     InterventionZoneCreateIn,
     InterventionZoneOut,
     InterventionZoneUpdateIn,
 )
-from backend.modules.agriculture.intervention_service import (
+from backend.modules.agriculture.interventions.intervention_service import (
     InterventionZoneConflict,
     agriculture_intervention_zone_service,
 )

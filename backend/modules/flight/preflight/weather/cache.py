@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 from typing import TypeVar
 
-from backend.infrastructure.cache.local import BoundedTTLCache
+from backend.core.cache.local import BoundedTTLCache
 
 T = TypeVar("T")
 

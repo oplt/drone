@@ -18,8 +18,8 @@ import {
   useModelReleaseGate,
   useReviewModelRelease,
 } from "../hooks/useVisionModels";
-import type { VisionModelVersion } from "../visionTypes";
-import { percent } from "../evaluationDisplay";
+import type { VisionModelVersion } from "../workflows/vision/visionTypes";
+import { percent } from "../workflows/vision/evaluationDisplay";
 
 function DistributionChart({
   title,

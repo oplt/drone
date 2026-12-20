@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import { visionKeys } from "../hooks/useVisionModels";
-import type { VisionTrainingRun } from "../visionTypes";
+import type { VisionTrainingRun } from "../workflows/vision/visionTypes";
 import VisionTrainingRunPage from "./VisionTrainingRunPage";
 
 const failedRun: VisionTrainingRun = {

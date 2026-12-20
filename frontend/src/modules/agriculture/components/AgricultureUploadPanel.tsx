@@ -1,6 +1,6 @@
 import { Alert, Button, LinearProgress, Paper, Stack, Typography } from "@mui/material";
 import { useState } from "react";
-import { useAgricultureMediaUpload } from "../uploadWorkflow";
+import { useAgricultureMediaUpload } from "../workflows/flights/uploadWorkflow";
 
 export function AgricultureUploadPanel({ flightId }: { flightId: string }) {
   const [fileName, setFileName] = useState<string | null>(null);

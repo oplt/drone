@@ -1,0 +1,1 @@
+"""Property Patrol Mission domain."""

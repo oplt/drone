@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { sessionKeys } from "../../../../app/config/queryKeys";
 import { ApiError } from "../../../../shared/api/apiError";
 import * as sessionApi from "../api/sessionApi";
-import { clearSessionMarker } from "../sessionCookies";
+import { clearSessionMarker } from "../../../../shared/api/sessionMarker";
 
 export function useCurrentUser() {
   const query = useQuery({
@@ -16,7 +16,10 @@ export function useCurrentUser() {
     if (!(query.error instanceof ApiError)) return;
     if (query.error.status !== 401 && query.error.status !== 403) return;
     clearSessionMarker();
-    if (typeof window !== "undefined" && window.location.pathname !== "/signin") {
+    if (
+      typeof window !== "undefined" &&
+      window.location.pathname !== "/signin"
+    ) {
       window.location.replace("/signin");
     }
   }, [query.error]);

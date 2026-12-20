@@ -24,7 +24,7 @@ from backend.modules.agriculture.queue import (
 from backend.modules.agriculture.repository import agriculture_repository
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.agriculture.schemas import ExportIn, ExportOut
-from backend.modules.agriculture.stage_operations import stage_input_checksum
+from backend.modules.agriculture.analysis.stage_operations import stage_input_checksum
 from backend.modules.compute.quota_service import assert_usage_quota, enforce_metered_api_quota
 from backend.modules.governance.policy import Capability, require_capability
 from backend.modules.platform.identity.dependencies import OrgUser, require_org_user

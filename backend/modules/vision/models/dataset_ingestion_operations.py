@@ -10,7 +10,7 @@ import cv2
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.agriculture.georeferencing import NearestTelemetryMatcher
 from backend.modules.agriculture.ports.telemetry import (
     list_mission_telemetry_for_georef,

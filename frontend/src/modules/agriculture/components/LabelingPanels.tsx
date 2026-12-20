@@ -12,9 +12,9 @@ import {
   Typography,
 } from "@mui/material";
 import type { AnnotationDraft } from "./AnnotationCanvas";
-import type { VisionClass, VisionImage } from "../visionTypes";
-import { resolveVisionMediaUrl } from "../visionApi";
-import { classColor } from "../visionColors";
+import type { VisionClass, VisionImage } from "../workflows/vision/visionTypes";
+import { resolveVisionMediaUrl } from "../workflows/vision/visionApi";
+import { classColor } from "../workflows/vision/visionColors";
 
 function statusColor(status: VisionImage["annotation_status"]): string {
   if (status === "reviewed") return "success.main";

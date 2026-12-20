@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
-from backend.core.geometry.rings import ensure_closed_ring
+from backend.core.geometry.projection import ensure_closed_ring
 from backend.modules.flight.geofences.models import Geofence
 from backend.modules.flight.geofences.schemas import GeofenceCreateGeoJSON, GeofenceOut, GeofenceUpdate
 

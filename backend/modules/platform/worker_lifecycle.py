@@ -4,6 +4,6 @@ from __future__ import annotations
 
 
 def close_worker_cache_clients() -> None:
-    from backend.infrastructure.cache.redis import close_sync_redis_client
+    from backend.core.cache.redis import close_sync_redis_client
 
     close_sync_redis_client()

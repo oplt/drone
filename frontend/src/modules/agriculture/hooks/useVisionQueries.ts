@@ -8,7 +8,7 @@ import {
   listVisionModels,
   listVisionProjects,
   listVisionTrainingRuns,
-} from "../visionApi";
+} from "../workflows/vision/visionApi";
 import { visionKeys } from "./visionQueryKeys";
 import { useVisionTrainingEvents } from "./useLifecycleEvents";
 

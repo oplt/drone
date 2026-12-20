@@ -1,10 +1,9 @@
 import { useMemo, type ReactNode } from "react";
 import { Box, Button } from "@mui/material";
 import type { FieldFeature } from "../../../agriculture/fields";
-import { MissionMapViewport } from "../../../../shared/maps";
+import { MapDrawToolbar, MissionMapViewport } from "../../../../shared/maps";
 import { MissionVideoPanel } from "../../../flight/runtime";
 import {
-  MapDrawToolsOverlay,
   MissionMapBoundaryPrompt,
   MissionSurveyCameraSection,
 } from "../../../agriculture/surveys/workflow";
@@ -96,11 +95,11 @@ export function PhotogrammetryMapColumn({
             overlay={
               <>
                 <MissionMapBoundaryPrompt variant="field" boundary={vm.fieldBoundary} />
-                <MapDrawToolsOverlay
-                  drawMode={mission.drawMode}
-                  tools={["polygon", "rectangle", "select"]}
+                <MapDrawToolbar
+                  mode={mission.drawMode}
+                  tools={["polygon", "rectangle", "none"]}
                   deleteDisabled={mission.drawMode === "none" && !fieldBorder?.length && !mission.waypoints.length}
-                  onToolSelect={map.handleDrawingToolSelection}
+                  onModeChange={map.handleDrawingToolSelection}
                   onDelete={deleteDrawing}
                 />
                 <Button

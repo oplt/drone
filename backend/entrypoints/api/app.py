@@ -7,49 +7,53 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.core.api_errors import register_domain_api_error_handler
+from backend.core.cache.redis import close_redis_client
 from backend.core.config.production import validate_production_security
 from backend.core.config.runtime import bootstrap, settings, setup_logging
 from backend.core.database.session import close_db, engine, init_db
+from backend.core.errors.api import register_domain_api_error_handler
 from backend.core.errors.handlers import register_error_handlers
 from backend.core.errors.request_limits import UploadBodyLimitMiddleware
-from backend.infrastructure.ai.gateway import ai_gateway
-from backend.infrastructure.cache.redis import close_redis_client
-from backend.infrastructure.camera.runtime import shared_video_runtime
-from backend.modules.platform.admin.api import router as admin_router
 from backend.modules.agents.api import router as agents_router
 from backend.modules.agriculture.api import router as agriculture_router
-from backend.modules.agriculture.field_context import router as agriculture_field_context_router
-from backend.modules.agriculture.governance_api import router as agriculture_governance_router
-from backend.modules.ai.api import router as ai_router
+from backend.modules.agriculture.fields.api import router as fields_router
+from backend.modules.agriculture.fields.field_context import (
+    router as agriculture_field_context_router,
+)
+from backend.modules.agriculture.governance.governance_api import (
+    router as agriculture_governance_router,
+)
+from backend.modules.agriculture.irrigation.api import router as irrigation_router
+from backend.modules.agriculture.irrigation.asset_api import router as irrigation_asset_router
 from backend.modules.alerts.api import router as alerts_router
-from backend.modules.alerts.evaluation_service import alert_engine
+from backend.modules.alerts.service import alert_engine
 from backend.modules.analytics.api import router as analytics_router
-from backend.modules.compliance.api import router as compliance_router
 from backend.modules.deliverables.share_api import (
     router as deliverables_share_router,
 )
-from backend.modules.agriculture.fields.api import router as fields_router
+from backend.modules.flight.camera.runtime import shared_video_runtime
+from backend.modules.flight.compliance.api import router as compliance_router
 from backend.modules.flight.fleet.api import router as fleet_router
 from backend.modules.flight.geofences.api import router as geofence_router
+from backend.modules.flight.missions.api.routes import router as missions_router
+from backend.modules.flight.runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
+from backend.modules.flight.telemetry.api import router as telemetry_control_router
+from backend.modules.flight.telemetry.api import runtime_router
+from backend.modules.flight.telemetry.websocket_api import router as websockets_router
 from backend.modules.governance.workflow_api import router as governance_workflow_router
+from backend.modules.imagery.mapping.api import router as mapping_router
+from backend.modules.imagery.media.api import router as video_router
+from backend.modules.platform.admin.api import router as admin_router
 from backend.modules.platform.identity.api import router as auth_router
 from backend.modules.platform.identity.api_keys import router as apikeys_router
 from backend.modules.platform.integrations.api import router as integrations_router
 from backend.modules.platform.integrations.webhooks.api import router as webhooks_router
-from backend.modules.agriculture.irrigation.api import router as irrigation_router
-from backend.modules.agriculture.irrigation.asset_api import router as irrigation_asset_router
-from backend.modules.imagery.mapping.api import router as mapping_router
-from backend.modules.imagery.media.api import router as video_router
-from backend.modules.flight.missions.api.routes import router as missions_router
-from backend.modules.observability.api import router as observability_router
+from backend.modules.platform.llm.api import router as ai_router
+from backend.modules.platform.llm.gateway import ai_gateway
+from backend.modules.platform.monitoring.api import router as observability_router
 from backend.modules.platform.settings.api import router as settings_router
 from backend.modules.platform.settings.repository import SettingsRepository
 from backend.modules.platform.settings.service import get_runtime_settings
-from backend.modules.flight.telemetry.api import router as telemetry_control_router
-from backend.modules.flight.telemetry.api import runtime_router
-from backend.modules.flight.telemetry.websocket_api import router as websockets_router
-from backend.modules.flight.runtime.cleanup import start_cleanup_jobs, stop_cleanup_jobs
 from backend.modules.vision.inference.api import router as video_analysis_router
 from backend.modules.vision.models.api import router as vision_models_router
 from backend.observability.correlation import CorrelationMiddleware
@@ -96,7 +100,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await alert_engine.start()
     logger.info("Operational alert engine started")
 
-    from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+    from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
     await telemetry_manager.initialize()
 
@@ -113,7 +117,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     await alert_engine.stop()
     logger.info("Operational alert engine stopped")
 
-    from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+    from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
     await telemetry_manager.shutdown()
 
@@ -240,7 +244,7 @@ Path(settings.irrigation_storage_dir).resolve().mkdir(parents=True, exist_ok=Tru
 @app.get("/health")
 async def health_check() -> dict[str, Any]:
     """Health check endpoint"""
-    from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+    from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
     telemetry = telemetry_manager.runtime_snapshot()
     return {

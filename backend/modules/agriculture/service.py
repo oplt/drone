@@ -40,10 +40,10 @@ from backend.modules.agriculture.policy import agriculture_validator
 from backend.modules.agriculture.quality import aggregate_quality, analysis_suitability, compute_frame_quality, telemetry_quality_summary
 from backend.modules.agriculture.heuristics import infer_row_structure, segment_rgb_crop_soil_water
 from backend.modules.agriculture.heuristics import anomaly_signature
-from backend.modules.agriculture.analytics_service import agriculture_analytics_service
+from backend.modules.agriculture.analytics.analytics_service import agriculture_analytics_service
 from backend.modules.agriculture.rgb_products import evaluate_rgb_products, product_gate_summary
 from backend.modules.agriculture.contracts import irrigation_zone_to_observation
-from backend.modules.agriculture.analysis_orchestration import (
+from backend.modules.agriculture.analysis.analysis_orchestration import (
     agriculture_analysis_orchestration,
 )
 from backend.modules.agriculture.schemas import (
@@ -61,7 +61,7 @@ from backend.modules.vision.inference.contracts import (
     video_analysis_port,
 )
 from backend.modules.agriculture.irrigation.models import AnomalyZone
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 
 
 def utc(value: datetime) -> datetime:

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AnnotationDraft } from "../components/AnnotationCanvas";
-import type { VisionImage } from "../visionTypes";
+import type { VisionImage } from "../workflows/vision/visionTypes";
 import {
   clearImageDrafts,
   imageDrafts,

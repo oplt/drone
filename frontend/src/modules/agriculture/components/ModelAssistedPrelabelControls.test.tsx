@@ -5,7 +5,7 @@ import { ModelAssistedPrelabelControls } from "./ModelAssistedPrelabelControls";
 
 const createVisionPrelabels = vi.fn();
 
-vi.mock("../visionApi", () => ({
+vi.mock("../workflows/vision/visionApi", () => ({
   createVisionPrelabels: (...args: unknown[]) => createVisionPrelabels(...args),
   getVisionPrelabelJob: vi.fn(),
 }));

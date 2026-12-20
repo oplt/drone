@@ -17,14 +17,18 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
 from sqlalchemy import select
 
 from backend.core.database.session import Session
-from backend.infrastructure.jobs import enqueue_task
-from backend.modules.deliverables.models import FieldDeliverable
 from backend.modules.agriculture.fields.models import Field
-from backend.modules.platform.identity.dependencies import OrgUser, require_org_user, require_org_write
+from backend.modules.deliverables.models import FieldDeliverable
+from backend.modules.deliverables.schemas import DeliverableCreate
+from backend.modules.platform.identity.dependencies import (
+    OrgUser,
+    require_org_user,
+    require_org_write,
+)
+from backend.modules.platform.jobs import enqueue_task
 from backend.modules.platform.organizations.service import ownership_clause
 
 logger = logging.getLogger(__name__)
@@ -32,17 +36,11 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/fields", tags=["deliverables"])
 
 _VALID_TYPES = {"GEOJSON", "KML", "HTML_SUMMARY", "QA_CHECKLIST"}
-_SHARE_LINK_TTL_DAYS = 30
 
 
 # ---------------------------------------------------------------------------
 # Schemas
 # ---------------------------------------------------------------------------
-
-
-class DeliverableCreate(BaseModel):
-    type: str  # GEOJSON | KML | HTML_SUMMARY | QA_CHECKLIST
-    expires_in_days: int | None = _SHARE_LINK_TTL_DAYS
 
 
 # ---------------------------------------------------------------------------

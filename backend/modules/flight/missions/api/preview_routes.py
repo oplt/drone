@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import logging
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from backend.modules.flight.missions.planning.grid import (
@@ -12,6 +13,7 @@ from backend.modules.flight.missions.planning.grid import (
 )
 
 router = APIRouter()
+logger = logging.getLogger(__name__)
 
 
 class GridPreviewIn(BaseModel):
@@ -36,7 +38,7 @@ class GridPreviewOut(BaseModel):
 
 
 @router.post("/missions/grid-preview", response_model=GridPreviewOut)
-async def preview_grid(payload: GridPreviewIn) -> GridPreviewOut:
+async def preview_grid(payload: GridPreviewIn, request: Request) -> GridPreviewOut:
     try:
         polygon = [tuple(point) for point in payload.field_polygon_lonlat]
         angle = payload.grid_angle_deg if payload.grid_angle_deg is not None else 0.0
@@ -73,6 +75,19 @@ async def preview_grid(payload: GridPreviewIn) -> GridPreviewOut:
         )
         _validate_plan_limits(plan)
     except ValueError as exc:
+        logger.warning(
+            "Grid preview rejected request_id=%s reason=%s vertices=%s spacing_m=%s "
+            "angle_deg=%s inset_m=%s pattern=%s stride=%s phase_m=%s",
+            getattr(request.state, "request_id", None),
+            exc,
+            len(payload.field_polygon_lonlat),
+            payload.row_spacing_m,
+            payload.grid_angle_deg,
+            payload.safety_inset_m,
+            payload.pattern_mode,
+            payload.row_stride,
+            payload.row_phase_m,
+        )
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     return GridPreviewOut(

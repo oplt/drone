@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { mapDrawToolToShapeMode, type MapDrawToolMode } from "../../../../shared/maps";
+import type { DrawMode } from "../../../../shared/maps";
 import type { FlatDrawResult } from "../../../../shared/maps/adapters/MapLibreMap";
 import { createFlatBoundaryDrawBridge } from "../../../../shared/maps/utils/flatBoundaryDrawBridge";
 import { useMissionMapRuntime } from "../../../../shared/maps/hooks/useMissionMapRuntime";
@@ -76,9 +76,9 @@ export function usePhotogrammetryMap({
     setFieldFocusViewport({ ...viewport, ring, token: Date.now() });
   }, [setCenter, setMapZoom]);
 
-  const handleDrawingToolSelection = useCallback((toolMode: MapDrawToolMode) => {
+  const handleDrawingToolSelection = useCallback((toolMode: DrawMode) => {
     resetBoundaryDrawSession?.();
-    setDrawMode(mapDrawToolToShapeMode(toolMode));
+    setDrawMode(toolMode);
   }, [resetBoundaryDrawSession, setDrawMode]);
 
   const handleDrawComplete = useCallback((result: FlatDrawResult) => {

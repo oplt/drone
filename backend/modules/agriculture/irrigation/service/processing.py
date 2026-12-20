@@ -14,8 +14,8 @@ from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.cache.locks import distributed_lock
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.cache.redis import distributed_lock
+from backend.core.blocking import run_blocking
 from backend.modules.agriculture.irrigation.domain.analytics import analyze_irrigation
 from backend.modules.agriculture.irrigation.domain.compositor import build_field_composite
 from backend.modules.agriculture.irrigation.models import (

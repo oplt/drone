@@ -61,7 +61,7 @@ class WaypointsMission(BaseMission):
         if len(waypoints) < 2:
             raise ValueError("Need at least 2 waypoints (start & destination).")
 
-        from backend.core.types.geo import coord_from_home
+        from backend.core.geometry.coordinates import coord_from_home
 
         home_coord = coord_from_home(orch.drone.home_location)
 

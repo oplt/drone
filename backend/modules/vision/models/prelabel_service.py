@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from backend.core.database.session import Session
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.vision.inference.service.detector import YoloFrameDetector
 from backend.modules.vision.models.dataset_ingestion_operations import (
     DatasetIngestionOperations,

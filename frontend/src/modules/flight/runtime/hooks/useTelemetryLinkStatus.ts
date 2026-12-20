@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTelemetryStream } from "./useTelemetryStream";
+import { getSessionMarker } from "../../../platform/session";
 
 export type TelemetryLinkPhase = "live" | "stale" | "reconnecting" | "offline";
 
@@ -18,11 +19,14 @@ const STALE_AFTER_MS = 8_000;
  * Operator-facing link status derived from the shared telemetry websocket.
  * Never reports "live" without an open socket and a recent packet.
  */
-export function useTelemetryLinkStatus(options: { enabled?: boolean } = {}): TelemetryLinkStatus {
-  const enabled = options.enabled ?? true;
-  const { isConnected, reconnectAttempt, lastPacketAt, error } = useTelemetryStream({
-    enabled,
-  });
+export function useTelemetryLinkStatus(
+  options: { enabled?: boolean } = {},
+): TelemetryLinkStatus {
+  const enabled = (options.enabled ?? true) && Boolean(getSessionMarker());
+  const { isConnected, reconnectAttempt, lastPacketAt, error } =
+    useTelemetryStream({
+      enabled,
+    });
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -33,7 +37,9 @@ export function useTelemetryLinkStatus(options: { enabled?: boolean } = {}): Tel
 
   return useMemo(() => {
     const ageSec =
-      lastPacketAt != null ? Math.max(0, Math.round((now - lastPacketAt) / 1000)) : null;
+      lastPacketAt != null
+        ? Math.max(0, Math.round((now - lastPacketAt) / 1000))
+        : null;
     const packetFresh =
       lastPacketAt != null && now - lastPacketAt <= STALE_AFTER_MS;
 
@@ -73,7 +79,8 @@ export function useTelemetryLinkStatus(options: { enabled?: boolean } = {}): Tel
     if (!packetFresh) {
       return {
         phase: "stale" as const,
-        label: ageSec != null ? `Telemetry stale (${ageSec}s)` : "Telemetry stale",
+        label:
+          ageSec != null ? `Telemetry stale (${ageSec}s)` : "Telemetry stale",
         color: "warning" as const,
         ageSec,
         isConnected: true,

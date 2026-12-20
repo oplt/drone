@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.jobs import enqueue_task
+from backend.modules.platform.jobs import enqueue_task
 
 
 class IrrigationQueueError(RuntimeError):

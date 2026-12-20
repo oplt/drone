@@ -1,5 +1,5 @@
 import type { AnnotationDraft } from "../components/AnnotationCanvas";
-import type { VisionImage } from "../visionTypes";
+import type { VisionImage } from "../workflows/vision/visionTypes";
 
 const MAX_LOCAL_DRAFT_BYTES = 512 * 1024;
 

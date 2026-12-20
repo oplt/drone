@@ -10,7 +10,7 @@ export {
   getSessionMarker,
   readSessionMarker,
   setSessionMarker,
-} from "./sessionCookies";
+} from "../../../shared/api/sessionMarker";
 
 export {
   fetchCurrentUser,
@@ -42,10 +42,10 @@ export { useSession } from "./hooks/useSession";
 export { default as LandingPage } from "./views/LandingPage";
 
 /** @deprecated Use getSessionMarker(). */
-export { getSessionMarker as getToken } from "./sessionCookies";
+export { getSessionMarker as getToken } from "../../../shared/api/sessionMarker";
 
 /** @deprecated Use setSessionMarker(). */
-export { setSessionMarker as setToken } from "./sessionCookies";
+export { setSessionMarker as setToken } from "../../../shared/api/sessionMarker";
 
 /** @deprecated Use clearSessionMarker(). */
-export { clearSessionMarker as clearToken } from "./sessionCookies";
+export { clearSessionMarker as clearToken } from "../../../shared/api/sessionMarker";

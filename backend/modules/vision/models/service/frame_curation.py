@@ -7,7 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from backend.shared.media_frames import (
+from backend.modules.vision.frame_io.frames import (
     iter_frames,
     read_video_metadata,
 )

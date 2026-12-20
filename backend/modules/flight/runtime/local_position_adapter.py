@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
-from backend.infrastructure.vehicle.frame_conversion import enu_to_local_ned
+from backend.modules.flight.vehicle.frame_conversion import enu_to_local_ned
 from backend.modules.flight.runtime.types import EnuCoordinate, LocalCoordinate
 
 

@@ -27,8 +27,7 @@ import type {
   AgricultureMapLayerKey,
 } from "./agriculture-analysis-map/types";
 import { fitAgricultureMap } from "./agriculture-analysis-map/camera";
-
-const MAP_STYLE_URL = "https://tiles.stadiamaps.com/styles/alidade_smooth.json";
+import { MAP_STYLE_URL } from "../../../shared/maps/config/mapStyle";
 
 export function AgricultureAnalysisMap({
   observations,

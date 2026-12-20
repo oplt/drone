@@ -126,7 +126,7 @@ async def emit_app_log(
         flight_id=str(flight_id) if flight_id is not None else None,
     )
     try:
-        from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+        from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 
         await asyncio.wait_for(
             telemetry_manager.broadcast(event.websocket_message()),

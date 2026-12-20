@@ -1,5 +1,5 @@
 import { Alert, Stack } from "@mui/material";
-import type { VisionCurationSummary } from "../visionTypes";
+import type { VisionCurationSummary } from "../workflows/vision/visionTypes";
 
 export function VisionCurationQualityAlerts({
   summary,

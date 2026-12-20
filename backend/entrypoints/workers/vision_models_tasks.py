@@ -15,10 +15,10 @@ from backend.modules.compute.worker_runtime import managed_gpu_lease, training_o
 from backend.modules.vision.models.config import vision_settings
 from backend.modules.vision.models.models import TrainingRun
 from backend.modules.vision.models.repository import VisionRepository
-from backend.modules.vision.models.service.training_service import (
-    VisionTrainingService,
+from backend.modules.vision.models.service.training_reconciliation import (
     reconcile_stale_training_runs,
 )
+from backend.modules.vision.models.service.training_service import VisionTrainingService
 
 logger = logging.getLogger(__name__)
 setup_logging()

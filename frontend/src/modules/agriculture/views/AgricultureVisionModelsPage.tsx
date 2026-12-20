@@ -14,7 +14,7 @@ import { VisionModelRegistry } from "../components/VisionModelRegistry";
 import { VisionProjectCreateDialog } from "../components/VisionProjectCreateDialog";
 import { VisionTrainingWorkspace } from "../components/VisionTrainingWorkspace";
 import { useVisionDatasets, useVisionModels, useVisionProjects } from "../hooks/useVisionModels";
-import type { VisionModelVersion } from "../visionTypes";
+import type { VisionModelVersion } from "../workflows/vision/visionTypes";
 
 type WorkspaceTab = "dataset" | "needs-labeling" | "train" | "evaluation" | "models";
 

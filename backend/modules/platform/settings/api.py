@@ -7,12 +7,12 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
-from backend.modules.ai.schemas import LLMSettingsUpdate
-from backend.modules.ai.service import AISettingsService
+from backend.modules.flight.runtime.factory import reset_orchestrator
+from backend.modules.platform.llm.schemas import LLMSettingsUpdate
+from backend.modules.platform.llm.service import AISettingsService
 from backend.modules.platform.settings.repository import SettingsRepository
 from backend.modules.platform.settings.schemas import SettingsDoc
 from backend.modules.platform.settings.service import get_runtime_settings
-from backend.modules.flight.runtime.factory import reset_orchestrator
 
 router = APIRouter(prefix="/api/settings", tags=["settings"])
 

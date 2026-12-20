@@ -3,7 +3,7 @@ from pathlib import Path
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.platform.identity.models import User
 from backend.modules.vision.models.application_base import (
     VisionAnnotationConflict,
@@ -16,11 +16,11 @@ from backend.modules.vision.models.schemas import (
     AnnotationReplace,
     DatasetImageOut,
 )
-from backend.modules.vision.models.service.dataset_service import (
-    DatasetServiceError,
+from backend.modules.vision.models.service.dataset_exchange import (
     build_yolo_export,
     parse_yolo_annotation_zip,
 )
+from backend.modules.vision.models.service.dataset_service import DatasetServiceError
 from backend.modules.vision.models.service.storage import VisionStorageError
 
 
@@ -172,9 +172,7 @@ class AnnotationOperations:
         if payload.reviewed and any(
             annotation.proposal_state == "proposed" for annotation in image.annotations
         ):
-            raise VisionValidationError(
-                "Reviewed annotations cannot retain proposal-only labels"
-            )
+            raise VisionValidationError("Reviewed annotations cannot retain proposal-only labels")
         image.annotation_status = (
             "reviewed" if payload.reviewed else "labeled" if payload.annotations else "unlabeled"
         )

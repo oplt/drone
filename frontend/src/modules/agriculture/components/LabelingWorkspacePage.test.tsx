@@ -47,7 +47,7 @@ vi.mock("../hooks/useLabelingShortcuts", () => ({
   useLabelingShortcuts: () => undefined,
 }));
 
-vi.mock("../visionApi", () => ({
+vi.mock("../workflows/vision/visionApi", () => ({
   resolveVisionMediaUrl: (url: string) => url,
 }));
 

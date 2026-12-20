@@ -27,7 +27,7 @@ from shapely.validation import explain_validity
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
-from backend.core.geometry.rings import ensure_closed_ring
+from backend.core.geometry.projection import ensure_closed_ring
 from backend.modules.agriculture.fields.models import Field
 from backend.modules.agriculture.fields.schemas import FieldCreateGeoJSON, FieldOut, FieldUpdate
 from backend.modules.agriculture.fields.service import field_service

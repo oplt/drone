@@ -4,8 +4,8 @@ import math
 from collections.abc import Awaitable, Callable
 from typing import Any
 
-from backend.core.types.geo import haversine_km
-from backend.infrastructure.cache.local import BoundedTTLCache
+from backend.core.geometry.coordinates import haversine_km
+from backend.core.cache.local import BoundedTTLCache
 
 
 class TerrainCache:

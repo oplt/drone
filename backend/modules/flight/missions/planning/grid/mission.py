@@ -6,7 +6,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-from backend.core.types.geo import coord_from_home
+from backend.core.geometry.coordinates import coord_from_home
 from backend.modules.flight.missions.flight_models import FlightStatus
 from backend.modules.flight.missions.planning.grid.constants import (
     MAX_GRID_PATH_POINTS,

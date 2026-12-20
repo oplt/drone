@@ -5,7 +5,7 @@ import json
 import logging
 from typing import Any
 
-from backend.infrastructure.cache.redis import get_redis_client
+from backend.core.cache.redis import get_redis_client
 from backend.modules.flight.preflight.weather.cache import _weather_cache
 from backend.modules.flight.preflight.weather.kmi_rmi import enrich_with_kmi_rmi_observation
 from backend.modules.flight.preflight.weather.location import is_belgium_coordinates

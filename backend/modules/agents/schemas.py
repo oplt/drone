@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
-from backend.modules.ai.schemas import LLMTaskName
+from backend.modules.platform.llm.schemas import LLMTaskName
 
 
 class MissionAgentId(StrEnum):

@@ -10,15 +10,15 @@ import {
   Typography,
 } from "@mui/material";
 import { BarChart } from "@mui/x-charts/BarChart";
-import { EVALUATION_METRICS, percent } from "../evaluationDisplay";
+import { EVALUATION_METRICS, percent } from "../workflows/vision/evaluationDisplay";
 import {
   CORE_COMPARISON_METRICS,
   formatMetricDelta,
   OPTIONAL_COMPARISON_METRICS,
   type MetricComparisonSpec,
-} from "../evaluationMetricDeltas";
-import type { EvaluationArtifact, MetricSummary, ModelEvaluation } from "../visionTypes";
-import { resolveVisionMediaUrl } from "../visionApi";
+} from "../workflows/vision/evaluationMetricDeltas";
+import type { EvaluationArtifact, MetricSummary, ModelEvaluation } from "../workflows/vision/visionTypes";
+import { resolveVisionMediaUrl } from "../workflows/vision/visionApi";
 
 function DeltaIcon({ direction }: { direction: "better" | "worse" | "equal" | "missing" }) {
   if (direction === "better") return <TrendingUp fontSize="inherit" />;

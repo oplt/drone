@@ -46,7 +46,7 @@ from backend.core.geometry.projection import (
 from backend.core.geometry.projection import (
     xy_m_to_lonlat as _xy_m_to_lonlat,
 )
-from backend.core.types.geo import coord_from_home
+from backend.core.geometry.coordinates import coord_from_home
 from backend.modules.flight.missions.flight_models import FlightStatus
 from backend.modules.flight.missions.planning.terrain_follow import (
     apply_terrain_follow_to_path,

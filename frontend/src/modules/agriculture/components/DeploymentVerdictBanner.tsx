@@ -1,6 +1,6 @@
 import { Alert } from "@mui/material";
-import { summarizeDeploymentVerdict } from "../deploymentVerdict";
-import type { MetricSummary } from "../visionTypes";
+import { summarizeDeploymentVerdict } from "../workflows/vision/deploymentVerdict";
+import type { MetricSummary } from "../workflows/vision/visionTypes";
 
 export function DeploymentVerdictBanner({
   summary,

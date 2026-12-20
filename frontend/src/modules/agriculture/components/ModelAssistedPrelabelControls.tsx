@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Alert, Button, MenuItem, Stack, TextField, Typography } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
-import { createVisionPrelabels, getVisionPrelabelJob } from "../visionApi";
+import { createVisionPrelabels, getVisionPrelabelJob } from "../workflows/vision/visionApi";
 import { useVisionModels } from "../hooks/useVisionModels";
 
 const wait = (milliseconds: number) =>

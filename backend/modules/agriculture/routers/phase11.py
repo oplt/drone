@@ -12,7 +12,7 @@ from backend.modules.agriculture.closed_loop import (
     collect_closed_loop,
     execute_closed_loop_action,
 )
-from backend.modules.agriculture.field_sync import apply_sync_ops
+from backend.modules.agriculture.fields.field_sync import apply_sync_ops
 from backend.modules.agriculture.outcome_learning import (
     collect_field_learning_inputs,
     refresh_learning_feedback,

@@ -11,15 +11,15 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { percent } from "../evaluationDisplay";
-import type { VisionTrainingRun } from "../visionTypes";
+import { percent } from "../workflows/vision/evaluationDisplay";
+import type { VisionTrainingRun } from "../workflows/vision/visionTypes";
 import {
   buildVisionTrainingRunListPresentation,
   extractVisionTrainingRunMetrics,
   formatGpuUtilization,
   formatTrainingDurationSeconds,
   formatTrainingMetricNumber,
-} from "../trainingRunPresentation";
+} from "../workflows/vision/trainingRunPresentation";
 import { VisionTrainingCharts } from "./VisionTrainingCharts";
 
 function MetricTile({

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { AnnotationDraft } from "./AnnotationCanvas";
 import { LabelingFooter } from "./LabelingControls";
 import { LabelingClassPanel } from "./LabelingPanels";
-import type { VisionClass } from "../visionTypes";
+import type { VisionClass } from "../workflows/vision/visionTypes";
 
 const classes: VisionClass[] = [
   { id: "ripe", name: "ripe_tomato", class_index: 0 },

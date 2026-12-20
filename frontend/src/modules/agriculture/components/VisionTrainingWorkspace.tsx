@@ -15,7 +15,7 @@ import {
   useStartVisionTraining,
   useVisionTrainingRuns,
 } from "../hooks/useVisionModels";
-import type { VisionDataset } from "../visionTypes";
+import type { VisionDataset } from "../workflows/vision/visionTypes";
 import { VisionCurationQualityAlerts } from "./VisionCurationQualityAlerts";
 import { VisionTrainingRunListCard } from "./VisionTrainingRunListCard";
 

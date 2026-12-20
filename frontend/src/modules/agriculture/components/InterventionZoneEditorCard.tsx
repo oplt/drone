@@ -1,7 +1,7 @@
 import { Alert, Button, Chip, Divider, Stack, TextField, Typography } from "@mui/material";
 import { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
-import { editableZoneRing, ringZoneGeometry } from "../interventionZoneGeometry";
+import { editableZoneRing, ringZoneGeometry } from "../workflows/analysis/interventionZoneGeometry";
 import { useAgricultureInterventionZoneAudit, useReviewAgricultureInterventionZone, useUpdateAgricultureInterventionZone, type AgricultureInterventionZone } from "../workflows/interventionZones";
 import { AgricultureGeometryMapEditor } from "./AgricultureGeometryMapEditor";
 

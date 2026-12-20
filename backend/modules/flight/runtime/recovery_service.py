@@ -6,7 +6,7 @@ import time
 from contextlib import suppress
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.flight.preflight.checks.schemas import CheckStatus
 from backend.modules.flight.preflight.checks.service import PreflightOrchestrator
 from backend.modules.flight.runtime.types import Coordinate

@@ -4,13 +4,18 @@ from collections import OrderedDict
 from time import monotonic
 from typing import Any
 
+import orjson
 from fastapi import Depends, HTTPException
+from fastapi.responses import Response
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import get_db
 from backend.core.rate_limit import enforce_rate_limit as enforce_rate_limit
+from backend.modules.agriculture.fields.service import field_service
+from backend.modules.agriculture.live import LiveAgricultureProcessor as LiveAgricultureProcessor
+from backend.modules.agriculture.live import decode_rgb_frame as decode_rgb_frame
 from backend.modules.agriculture.models import (
     AgricultureFlight,
     AgricultureFrameLineage,
@@ -25,16 +30,13 @@ from backend.modules.agriculture.schemas import (
     AgriculturePreflightOut,
 )
 from backend.modules.agriculture.storage import agriculture_storage
-from backend.modules.agriculture.live import LiveAgricultureProcessor as LiveAgricultureProcessor
-from backend.modules.agriculture.live import decode_rgb_frame as decode_rgb_frame
-from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
-from backend.modules.agriculture.fields.service import field_service
 from backend.modules.agriculture.workflow_models import (
     AgricultureMissionPlan,
     AgriculturePreflightSnapshot,
 )
-from backend.observability.audit import emit_audit_event as emit_audit_event
+from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 from backend.observability import prometheus_metrics
+from backend.observability.audit import emit_audit_event as emit_audit_event
 
 AGRICULTURE_SCHEMA_VERSION = "agriculture.v1"
 
@@ -222,3 +224,17 @@ def _parse_spatial_bbox(value: str | None) -> tuple[float, float, float, float] 
     if len(result) != 4 or result[0] >= result[2] or result[1] >= result[3] or result[0] < -180 or result[2] > 180 or result[1] < -90 or result[3] > 90:
         raise HTTPException(status_code=422, detail="bbox must be a valid EPSG:4326 extent")
     return result
+
+
+def orjson_response(
+    content: Any,
+    *,
+    status_code: int = 200,
+    headers: dict[str, str] | None = None,
+) -> Response:
+    """Serialize large GeoJSON/list payloads with orjson."""
+    body = orjson.dumps(content, default=str)
+    response_headers = {"content-type": "application/json; charset=utf-8"}
+    if headers:
+        response_headers.update(headers)
+    return Response(content=body, status_code=status_code, headers=response_headers)

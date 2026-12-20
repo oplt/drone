@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { useVisionTrainingMetrics } from "../hooks/useVisionModels";
-import type { TrainingEpochMetric } from "../visionTypes";
+import type { TrainingEpochMetric } from "../workflows/vision/visionTypes";
 
 type NumericMetric = keyof Pick<
   TrainingEpochMetric,

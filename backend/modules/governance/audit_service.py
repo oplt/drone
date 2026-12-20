@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.modules.agents.models import AgentRun
 from backend.modules.agriculture.p5_models import AgricultureGovernanceAudit
-from backend.modules.agriculture.temporal_models import AgricultureReviewAudit
+from backend.modules.agriculture.temporal.models import AgricultureReviewAudit
 from backend.modules.governance.models import OperationalAuditEvent
 from backend.modules.governance.schemas import OperationalAuditOut
 from backend.modules.platform.identity.models import AuthAuditLog

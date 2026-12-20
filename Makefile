@@ -1,10 +1,10 @@
 .PHONY: start local-dev docker-dev prod-dev fix check backend-lint backend-typecheck backend-tests backend-integration-tests backend-test-env-up backend-test-env-down backend-guardrails backend-quality frontend-quality frontend-tests frontend-e2e install-hooks commit-ready
 .PHONY: kill-dev kill-ports kill-workers reset-dev reset-frontend-cache
-.PHONY: start-maple stop-maple observability-status start-observability-stack stop-observability-stack local-dev-no-observability
+.PHONY: start-maple stop-maple observability-status start-observability-stack stop-observability-stack
 
 
 PYTHON ?= python3
-BACKEND_QUALITY_PATHS := backend/modules backend/infrastructure backend/entrypoints backend/core
+BACKEND_QUALITY_PATHS := backend/modules backend/entrypoints backend/core
 
 start: local-dev
 
@@ -73,5 +73,5 @@ install-hooks:
 
 commit-ready: fix check
 
-kill-dev kill-ports kill-workers reset-dev reset-frontend-cache start-maple stop-maple observability-status start-observability-stack stop-observability-stack local-dev-no-observability:
+kill-dev kill-ports kill-workers reset-dev reset-frontend-cache start-maple stop-maple observability-status start-observability-stack stop-observability-stack:
 	$(MAKE) -f Makefile.local $@

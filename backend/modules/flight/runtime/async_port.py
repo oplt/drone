@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 
 from .types import Coordinate, EnuCoordinate, LocalCoordinate, Telemetry
 from .vehicle_port import DroneClient

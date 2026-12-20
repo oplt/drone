@@ -10,13 +10,13 @@
       "worker": "agriculture.stage.rgb_inference",
       "ui": "frontend/src/modules/agriculture/components/AgricultureReviewWorkspace.tsx",
       "tests": ["backend/tests/test_agriculture_p1.py", "frontend/src/modules/agriculture/components/AgricultureGeoJsonPreview.test.tsx"],
-      "acceptance": {"threshold_policy": "backend/modules/agriculture/release_governance.py", "approved_by": "agriculture-product-owner", "minimum_quality_score": 0.6, "minimum_georeference_rate": 0.8, "maximum_duplicate_ratio": 0.1, "per_crop_stage_sensor": true}
+      "acceptance": {"threshold_policy": "backend/modules/agriculture/governance/release_governance.py", "approved_by": "agriculture-product-owner", "minimum_quality_score": 0.6, "minimum_georeference_rate": 0.8, "maximum_duplicate_ratio": 0.1, "per_crop_stage_sensor": true}
     },
     "P1": {
       "availability": "research_blocked",
       "capabilities": ["temporal_change", "lodging", "multispectral_stress", "thermal_water_stress"],
       "contract": "backend/modules/agriculture/schemas.py",
-      "lineage": "backend/modules/agriculture/temporal_models.py",
+      "lineage": "backend/modules/agriculture/temporal/models.py",
       "worker": "agriculture.stage.temporal_comparison",
       "ui": "frontend/src/modules/agriculture/components/AgricultureTemporalWorkspace.tsx",
       "tests": ["backend/tests/test_agriculture_p2.py", "backend/tests/test_agriculture_p3.py", "backend/tests/test_exp001_research_suite.py"],

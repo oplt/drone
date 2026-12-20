@@ -12,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.config.runtime import settings
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.agriculture.fields.service import field_service
 from backend.modules.platform.identity.models import User
 from backend.modules.flight.missions.repository import mission_runtime_repo

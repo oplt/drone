@@ -5,7 +5,7 @@ from datetime import datetime
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.core.authz.visibility import (
+from backend.core.authz import (
     agriculture_flight_visibility,
     org_scoped_record_visible,
     profile_visible_to_user,
@@ -19,7 +19,7 @@ from backend.modules.agriculture.models import (
     AgricultureFlight,
     AgricultureTelemetrySample,
 )
-from backend.modules.agriculture.temporal_models import AgricultureFlightAlignment, AgricultureObservationChange, AgricultureObservationAnnotation, AgricultureObservationFeedback, AgricultureReviewAudit
+from backend.modules.agriculture.temporal.models import AgricultureFlightAlignment, AgricultureObservationChange, AgricultureObservationAnnotation, AgricultureObservationFeedback, AgricultureReviewAudit
 class AgricultureRepository:
     async def get_profile(self, db: AsyncSession, *, field_id: int, user) -> AgricultureFieldProfile | None:
         result = await db.execute(

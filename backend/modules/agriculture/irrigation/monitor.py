@@ -9,7 +9,7 @@ from sqlalchemy import select
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import Session
-from backend.infrastructure.cache.locks import distributed_lock
+from backend.core.cache.redis import distributed_lock
 from backend.modules.agriculture.irrigation.job_repository import IrrigationJobRepository
 from backend.modules.agriculture.irrigation.models import ProcessedFieldLayer
 from backend.modules.agriculture.irrigation.queue import enqueue_irrigation_processing

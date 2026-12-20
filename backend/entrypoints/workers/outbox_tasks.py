@@ -4,7 +4,7 @@ from backend.core.retry import retry_delay_seconds
 from backend.entrypoints.workers.async_loop import WorkerLoopState
 from backend.entrypoints.workers.celery_app import celery_app
 from backend.entrypoints.workers.webhook_tasks import deliver_webhook
-from backend.modules.automation.outbox_job import OutboxRelayJob
+from backend.modules.automation.service import OutboxRelayJob
 
 _worker_loop = WorkerLoopState()
 

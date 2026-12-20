@@ -1,5 +1,5 @@
-import type { VisionClass } from "../visionTypes";
-import type { ImageBox } from "../visionGeometry";
+import type { VisionClass } from "../workflows/vision/visionTypes";
+import type { ImageBox } from "../workflows/vision/visionGeometry";
 
 export type AnnotationDraft = ImageBox & {
   id: string;

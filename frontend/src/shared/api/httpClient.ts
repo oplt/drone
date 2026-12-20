@@ -1,4 +1,5 @@
 import { getApiBaseUrl, SIGN_IN_PATH } from "../../app/config/env";
+import { clearSessionMarker } from "./sessionMarker";
 import { emitAppLog } from "../logging";
 import { ApiError } from "./apiError";
 
@@ -56,7 +57,9 @@ function isAuthPath(url: string): boolean {
   }
 }
 
-function isRawBody(payload: unknown): payload is Blob | ArrayBuffer | Uint8Array {
+function isRawBody(
+  payload: unknown,
+): payload is Blob | ArrayBuffer | Uint8Array {
   return (
     (typeof Blob !== "undefined" && payload instanceof Blob) ||
     (typeof ArrayBuffer !== "undefined" && payload instanceof ArrayBuffer) ||
@@ -89,7 +92,9 @@ async function refreshAccessSession(): Promise<boolean> {
 }
 
 /** session_present is a UI marker ("1"), not a JWT — never send it as Bearer auth. */
-export function shouldAttachBearerToken(token: string | null | undefined): boolean {
+export function shouldAttachBearerToken(
+  token: string | null | undefined,
+): boolean {
   if (!token) return false;
   const trimmed = token.trim();
   if (!trimmed || trimmed === "1") return false;
@@ -162,7 +167,11 @@ async function performHttpRequestWithRetry<T>(
     try {
       return await performHttpRequest<T>(url, method, attemptOptions);
     } catch (error) {
-      if (error instanceof ApiError || isAbortError(error) || attempt >= retryCount) {
+      if (
+        error instanceof ApiError ||
+        isAbortError(error) ||
+        attempt >= retryCount
+      ) {
         if (!(error instanceof ApiError) && !isAbortError(error)) {
           emitAppLog({
             level: "error",
@@ -202,7 +211,12 @@ async function performHttpRequest<T>(
   const payload = options.body;
   const isFormData = payload instanceof FormData;
   const rawBody = isRawBody(payload);
-  if (payload != null && !isFormData && !rawBody && !headers.has("Content-Type")) {
+  if (
+    payload != null &&
+    !isFormData &&
+    !rawBody &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json");
   }
   if (options.token && shouldAttachBearerToken(options.token)) {
@@ -216,7 +230,7 @@ async function performHttpRequest<T>(
         ? payload
         : rawBody
           ? (payload as BodyInit)
-        : JSON.stringify(payload);
+          : JSON.stringify(payload);
 
   let response = await fetch(url, {
     method,
@@ -236,8 +250,9 @@ async function performHttpRequest<T>(
         signal: options.signal,
         body: requestBody,
       });
-    } else if (!options.skipUnauthorizedRedirect) {
-      redirectToSignIn();
+    } else {
+      clearSessionMarker();
+      if (!options.skipUnauthorizedRedirect) redirectToSignIn();
     }
   }
 
@@ -247,7 +262,8 @@ async function performHttpRequest<T>(
       emitAppLog({
         level: response.status >= 500 ? "error" : "warn",
         source: "api",
-        message: apiError.detail || apiError.message || "Backend request failed",
+        message:
+          apiError.detail || apiError.message || "Backend request failed",
         requestId: apiError.requestId ?? requestId,
         details: {
           method,

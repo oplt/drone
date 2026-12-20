@@ -6,8 +6,8 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.core.database.session import get_db
-from backend.modules.agriculture.field_evolution_build import agriculture_field_evolution_service
-from backend.modules.agriculture.field_evolution_schemas import FieldEvolutionOut
+from backend.modules.agriculture.fields.field_evolution_build import agriculture_field_evolution_service
+from backend.modules.agriculture.fields.field_evolution_schemas import FieldEvolutionOut
 from backend.modules.agriculture.routers import common as _common
 from backend.modules.platform.identity.dependencies import OrgUser, require_org_user
 

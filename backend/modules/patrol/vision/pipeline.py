@@ -218,7 +218,7 @@ class DroneAnomalyPipeline:
         }
 
         try:
-            from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+            from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
         except Exception:
             return telemetry
 

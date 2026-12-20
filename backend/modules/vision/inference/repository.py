@@ -9,7 +9,7 @@ from sqlalchemy.orm.attributes import set_committed_value
 from sqlalchemy.sql.elements import ColumnElement
 from sqlalchemy.sql.selectable import Select
 
-from backend.core.authz.visibility import org_or_owner_visibility, org_scoped_visibility
+from backend.core.authz import org_or_owner_visibility, org_scoped_visibility
 from backend.core.config.runtime import settings
 from backend.modules.platform.identity.models import User
 from backend.modules.vision.inference.models import (
@@ -18,7 +18,7 @@ from backend.modules.vision.inference.models import (
     VideoAsset,
     VideoDetection,
 )
-from backend.shared.storage_objects import reconcile_staged_storage_objects
+from backend.modules.vision.storage_objects import reconcile_staged_storage_objects
 
 
 class VideoAnalysisRepository:

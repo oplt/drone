@@ -1,4 +1,4 @@
-from backend.core.api_errors import DomainApiError, map_domain_exception
+from backend.core.errors.api import DomainApiError, map_domain_exception
 from backend.modules.vision.models.application import (
     VisionApplication,
 )

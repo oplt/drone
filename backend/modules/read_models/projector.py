@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from backend.infrastructure.cache.redis import get_redis_client
+from backend.core.cache.redis import get_redis_client
 
 
 class ReadModelProjector:

@@ -44,7 +44,7 @@ from sqlalchemy import delete, select
 
 from backend.core.config.runtime import settings
 from backend.core.database.session import Session
-from backend.core.logging.retention import cleanup_runtime_logs, runtime_log_retention_days
+from backend.core.logging.runtime_files import cleanup_runtime_logs, runtime_log_retention_days
 from backend.modules.flight.missions.command_repository import operator_command_repo
 from backend.modules.flight.missions.repository import mission_runtime_repo
 from backend.modules.flight.preflight.repository import preflight_run_repo

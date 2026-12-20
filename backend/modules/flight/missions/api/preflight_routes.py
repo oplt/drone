@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend.core.errors.public import public_error
+from backend.core.errors.api import public_error
 from backend.modules.platform.identity.dependencies import require_user
 from backend.modules.flight.missions.api.mission_route_schemas import (
     MissionCreateIn,

@@ -6,8 +6,8 @@ from sqlalchemy import Select, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from backend.core.authz.visibility import org_or_owner_visibility
-from backend.shared.storage_objects import reconcile_staged_storage_objects
+from backend.core.authz import org_or_owner_visibility
+from backend.modules.vision.storage_objects import reconcile_staged_storage_objects
 from backend.modules.platform.identity.models import User
 from backend.modules.vision.models.models import (
     DatasetImage,

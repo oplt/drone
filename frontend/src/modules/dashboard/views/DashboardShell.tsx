@@ -1,5 +1,5 @@
 import { Outlet, useNavigate } from "react-router-dom";
-import { AlertCenterProvider } from "../../../modules/alerts";
+import { AlertCenterProvider } from "../../alerts";
 import { useCurrentUser, logout } from "../../platform/session";
 import {
   chartsCustomizations,

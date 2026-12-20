@@ -7,7 +7,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.infrastructure.ai.base import LLMMessage
+from backend.modules.platform.llm.providers.base import LLMMessage
 from backend.modules.agents.llm import chat_with_task
 from backend.modules.agents.output_validation import ValidatedAgentOutput, validate_agent_output
 from backend.modules.agents.registry import get
@@ -22,7 +22,7 @@ from backend.modules.agents.schemas import (
     AgentResult,
     MissionAgentId,
 )
-from backend.modules.ai.service import AISettingsService, default_llm_settings
+from backend.modules.platform.llm.service import AISettingsService, default_llm_settings
 from backend.modules.platform.settings.repository import SettingsRepository
 from backend.observability import prometheus_metrics
 

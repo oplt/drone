@@ -25,7 +25,7 @@ from backend.modules.agriculture.models import (
 )
 from backend.modules.agriculture.p5_models import AgricultureExportJob
 from backend.modules.agriculture.repository import agriculture_repository
-from backend.modules.agriculture.stage_operations import stage_input_checksum
+from backend.modules.agriculture.analysis.stage_operations import stage_input_checksum
 from backend.modules.agriculture.storage import agriculture_storage
 from backend.modules.workflow_events.models import WorkflowEvent
 from backend.observability import prometheus_metrics

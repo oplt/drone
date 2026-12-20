@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Response
 
 from backend.core.config.runtime import settings
 from backend.core.rate_limit import enforce_rate_limit
-from backend.modules.agriculture.analysis_orchestration import agriculture_analysis_orchestration
+from backend.modules.agriculture.analysis.analysis_orchestration import agriculture_analysis_orchestration
 from backend.modules.agriculture.live import LiveAgricultureProcessor, decode_rgb_frame
 from backend.modules.agriculture.p5_service import agriculture_safety_service
 from backend.modules.agriculture.repository import agriculture_repository

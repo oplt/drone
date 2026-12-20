@@ -3,7 +3,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
 from fastapi.responses import FileResponse
 
-from backend.core.api_errors import map_domain_exception
+from backend.core.errors.api import map_domain_exception
 from backend.core.database.session import get_db
 from backend.core.config.runtime import settings
 from backend.core.rate_limit import enforce_rate_limit

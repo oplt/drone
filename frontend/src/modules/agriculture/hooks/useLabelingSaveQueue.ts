@@ -1,7 +1,7 @@
 import { useCallback, useRef } from "react";
 import { ApiError } from "../../../shared/api/apiError";
 import type { AnnotationDraft } from "../components/AnnotationCanvas";
-import type { AnnotationInput, VisionImage } from "../visionTypes";
+import type { AnnotationInput, VisionImage } from "../workflows/vision/visionTypes";
 import { clearImageDrafts, imageDrafts, storeImageDraft } from "./labelingDraftStorage";
 import type { useLabelingSession } from "./useLabelingSession";
 import { useSaveVisionAnnotations } from "./useVisionModels";

@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from backend.infrastructure.runtime.blocking import run_blocking
+from backend.core.blocking import run_blocking
 from backend.modules.vision.models.models import DatasetImage, DatasetVersion, VisionClass
 from backend.modules.vision.models.service.dataset_service import build_yolo_dataset
 from backend.modules.vision.models.service.storage import VisionStorage

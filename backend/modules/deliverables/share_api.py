@@ -53,7 +53,7 @@ async def get_deliverable_share(token: str):
             raise HTTPException(status_code=410, detail="Share link expired")
 
         if settings.storage_backend == "s3":
-            from backend.infrastructure.storage import ObjectStorageClient
+            from backend.modules.platform.storage import ObjectStorageClient
 
             try:
                 client = ObjectStorageClient()

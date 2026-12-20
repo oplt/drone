@@ -4,7 +4,7 @@ import {
   createVisionProject,
   extractVisionFrames,
   uploadVisionImages,
-} from "../visionApi";
+} from "../workflows/vision/visionApi";
 import { visionKeys } from "./visionQueryKeys";
 
 export function useCreateVisionProject() {

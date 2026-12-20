@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Sequence
+from typing import TypeVar
 
 
 def meters_per_deg_lat() -> float:
@@ -55,3 +56,20 @@ def polygon_centroid_lonlat(
     lon0 = sum(point[0] for point in pts) / len(pts)
     lat0 = sum(point[1] for point in pts) / len(pts)
     return lon0, lat0
+
+
+T = TypeVar("T")
+
+
+def ensure_closed_ring(
+    coords: Sequence[T],
+    *,
+    min_points: int = 3,
+    error_message: str = "Polygon needs at least 3 points",
+) -> list[T]:
+    if len(coords) < min_points:
+        raise ValueError(error_message)
+    out = list(coords)
+    if out[0] != out[-1]:
+        out.append(out[0])
+    return out

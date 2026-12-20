@@ -3,7 +3,7 @@ import {
   formatInferenceReuseHeadline,
   hasReusedInference,
   summarizeReuseDetail,
-} from "../inferenceReuseDisplay";
+} from "../workflows/vision/inferenceReuseDisplay";
 import type { InferenceReuseSummary } from "../workflows/analysis/types";
 
 export function AgricultureInferenceReuseNotice({

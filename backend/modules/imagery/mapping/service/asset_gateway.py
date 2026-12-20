@@ -83,7 +83,7 @@ class AssetGatewayService:
         from backend.core.config.runtime import settings
 
         if settings.storage_backend == "s3":
-            from backend.infrastructure.storage import ObjectStorageClient
+            from backend.modules.platform.storage import ObjectStorageClient
 
             object_key = asset_url
             if path:

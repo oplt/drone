@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import type { VisionImage } from "../visionTypes";
+import type { VisionImage } from "../workflows/vision/visionTypes";
 import { useLabelingSaveQueue } from "./useLabelingSaveQueue";
 import { useLabelingSession } from "./useLabelingSession";
 import { useUnsavedLabelingGuard } from "./useUnsavedLabelingGuard";

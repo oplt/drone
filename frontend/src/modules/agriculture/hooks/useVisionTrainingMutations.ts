@@ -4,8 +4,8 @@ import {
   cancelVisionTraining,
   deployModelVersion,
   startVisionTraining,
-} from "../visionApi";
-import type { VisionTrainingRun } from "../visionTypes";
+} from "../workflows/vision/visionApi";
+import type { VisionTrainingRun } from "../workflows/vision/visionTypes";
 import { visionKeys } from "./visionQueryKeys";
 
 export function useStartVisionTraining() {

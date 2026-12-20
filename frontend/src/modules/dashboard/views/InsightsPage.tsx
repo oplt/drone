@@ -9,7 +9,7 @@ import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import PageLayout, { PageSection } from "../../../shared/layout/PageLayout";
-import useAnalyticsOverview from "../../../modules/dashboard";
+import useAnalyticsOverview from "..";
 import useTelemetryWebSocket from "../../flight/runtime";
 
 const SessionsChart = lazy(() => import("../components/SessionsChart"));

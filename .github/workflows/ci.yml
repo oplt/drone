@@ -68,8 +68,11 @@ jobs:
 
       - name: Ruff check
         run: |
-          python -m ruff check backend/modules backend/infrastructure backend/entrypoints backend/core
+          python -m ruff check backend/modules backend/entrypoints backend/core
           python -m ruff check --select F821,F401 backend/modules/agriculture
+
+      - name: API and worker import smoke check
+        run: python -c 'from backend.entrypoints.api.app import app; from backend.entrypoints.workers.celery_app import celery_app; assert app and celery_app'
 
       - name: Alembic upgrade to head
         run: |

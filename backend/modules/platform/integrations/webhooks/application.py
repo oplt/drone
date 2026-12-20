@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from backend.infrastructure.jobs import CeleryQueue
+from backend.modules.platform.jobs import CeleryQueue
 from backend.modules.platform.integrations.webhooks.repository import WebhookRepository
 
 

@@ -15,8 +15,8 @@ import {
   useModelEvaluation,
   useModelReleaseGate,
 } from "../hooks/useVisionModels";
-import type { VisionModelVersion } from "../visionTypes";
-import { metricSummary } from "../evaluationDisplay";
+import type { VisionModelVersion } from "../workflows/vision/visionTypes";
+import { metricSummary } from "../workflows/vision/evaluationDisplay";
 import { EvaluationComparison } from "./EvaluationComparison";
 import { EvaluationDeployDialog } from "./EvaluationDeployDialog";
 import { EvaluationDetails } from "./EvaluationDetails";

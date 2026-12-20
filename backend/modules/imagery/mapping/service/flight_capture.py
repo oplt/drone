@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import shlex
 import shutil
 import time
@@ -10,12 +11,20 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from backend.core.blocking import blocking_process_runner, run_blocking
 from backend.core.config.runtime import settings
-from backend.core.tokens import safe_token
-from backend.infrastructure.runtime.blocking import blocking_process_runner, run_blocking
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}
 logger = logging.getLogger(__name__)
+
+
+_UNSAFE_TOKEN_CHARS = re.compile(r"[^A-Za-z0-9_.-]+")
+
+
+def safe_token(raw: object, *, fallback: str = "unknown") -> str:
+    token = _UNSAFE_TOKEN_CHARS.sub("_", str(raw or "")).strip("._-")
+    return token or fallback
+
 
 
 def _utc_now() -> datetime:

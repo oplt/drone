@@ -151,7 +151,7 @@ async def collect_field_learning_inputs(
 ) -> dict[str, Any]:
     from sqlalchemy import select
 
-    from backend.modules.agriculture.field_evolution_build import (
+    from backend.modules.agriculture.fields.field_evolution_build import (
         agriculture_field_evolution_service,
     )
     from backend.modules.agriculture.p5_models import AgricultureFieldOutcome

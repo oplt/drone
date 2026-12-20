@@ -1,5 +1,5 @@
 import { Box, Stack } from "@mui/material";
-import { MissionMapViewport, RouteDrawControls, type RouteDrawMode } from "../../../../shared/maps";
+import { MapDrawToolbar, MissionMapViewport, routeToolToDrawMode, type RouteDrawMode } from "../../../../shared/maps";
 import type { LatLng } from "../../../../shared/utils/extractLatLng";
 
 type ControlledFlightMapColumnProps = {
@@ -47,11 +47,12 @@ export function ControlledFlightMapColumn({
             },
           }}
           overlay={
-            <RouteDrawControls
+            <MapDrawToolbar
               mode={drawMode}
               onModeChange={onDrawModeChange}
-              onUndo={onUndo}
-              hasWaypoints={drawnPoints.length > 0}
+              resolveDrawMode={routeToolToDrawMode}
+              onDelete={onUndo}
+              deleteDisabled={drawnPoints.length === 0}
             />
           }
         />

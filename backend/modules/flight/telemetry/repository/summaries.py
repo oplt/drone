@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import (
     AsyncSession,
 )  # also used as type in _aggregate_for_resolution
 
-from backend.infrastructure.cache.redis import get_redis_client
+from backend.core.cache.redis import get_redis_client
 from backend.modules.analytics.cache import invalidate_overview
 from backend.modules.flight.missions.flight_models import (
     Flight,

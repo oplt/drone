@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from "@mui/material";
 import { useCallback, useState } from "react";
-import { MissionMapViewport, RouteDrawControls, type RouteDrawMode } from "../../../shared/maps";
+import { MapDrawToolbar, MissionMapViewport, routeToolToDrawMode, type RouteDrawMode } from "../../../shared/maps";
 import type { AgricultureLonLat } from "../geometry";
 
 type PickMode = "takeoff" | "landing" | null;
@@ -96,7 +96,7 @@ export function AgricultureGeometryMapEditor({
               if (result.type === "polygon") acceptPolygon(result.coordinates);
             },
           }}
-          overlay={<RouteDrawControls mode={mode} onModeChange={setMode} onUndo={undoLastVertex} deleteLabel="Undo last boundary point" hasWaypoints={hasVertices} />}
+          overlay={<MapDrawToolbar mode={mode} onModeChange={setMode} resolveDrawMode={routeToolToDrawMode} onDelete={undoLastVertex} deleteLabel="Undo last boundary point" deleteDisabled={!hasVertices} />}
         />
       </Box>
     </Stack>

@@ -4,9 +4,9 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from backend.infrastructure.ai.base import LLMMessage
-from backend.infrastructure.ai.gateway import ai_gateway
-from backend.modules.ai.schemas import LLMTaskName
+from backend.modules.platform.llm.providers.base import LLMMessage
+from backend.modules.platform.llm.gateway import ai_gateway
+from backend.modules.platform.llm.schemas import LLMTaskName
 
 
 async def close_ai_gateway() -> None:

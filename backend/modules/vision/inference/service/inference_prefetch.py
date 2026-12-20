@@ -60,7 +60,7 @@ async def _run_inference_batch(
     frames: list[Any],
     predict_batch,
 ) -> AsyncIterator[tuple[Any, list[Any] | None, Exception | None, float]]:
-    from backend.infrastructure.runtime.blocking import run_blocking
+    from backend.core.blocking import run_blocking
 
     started = time.monotonic()
     try:
@@ -86,7 +86,7 @@ async def _run_single_inference(
     frame: Any,
     predict,
 ) -> tuple[Any, list[Any] | None, Exception | None, float]:
-    from backend.infrastructure.runtime.blocking import run_blocking
+    from backend.core.blocking import run_blocking
 
     started = time.monotonic()
     try:

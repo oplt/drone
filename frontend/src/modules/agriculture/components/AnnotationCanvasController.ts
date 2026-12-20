@@ -16,7 +16,7 @@ import {
   zoomAroundPoint,
   type ImageBox,
   type Point,
-} from "../visionGeometry";
+} from "../workflows/vision/visionGeometry";
 import type {
   AnnotationCanvasHandle,
   AnnotationCanvasProps,

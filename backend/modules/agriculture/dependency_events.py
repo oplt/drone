@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from sqlalchemy import select
 
 from backend.core.database.session import Session
-from backend.modules.agriculture.analysis_orchestration import (
+from backend.modules.agriculture.analysis.analysis_orchestration import (
     agriculture_analysis_orchestration,
 )
 from backend.modules.agriculture.lifecycle import append_analysis_event
@@ -18,7 +18,7 @@ from backend.modules.agriculture.models import (
 )
 from backend.modules.agriculture.queue import agriculture_analysis_queue
 from backend.modules.agriculture.repository import agriculture_repository
-from backend.modules.agriculture.stage_operations import stage_input_checksum
+from backend.modules.agriculture.analysis.stage_operations import stage_input_checksum
 
 
 def _rgb_delivery(run: AgricultureAnalysisRun) -> tuple[str, float]:

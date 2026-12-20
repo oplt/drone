@@ -13,12 +13,12 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { metricSummary, percent } from "../evaluationDisplay";
+import { metricSummary, percent } from "../workflows/vision/evaluationDisplay";
 import type {
   ModelEvaluation,
   ReleaseGate,
   VisionModelVersion,
-} from "../visionTypes";
+} from "../workflows/vision/visionTypes";
 
 export function EvaluationDeployDialog({
   open,

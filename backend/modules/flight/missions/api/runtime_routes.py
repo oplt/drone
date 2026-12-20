@@ -6,7 +6,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
-from backend.infrastructure.messaging.websocket_publisher import telemetry_manager
+from backend.modules.platform.messaging.websocket_publisher import telemetry_manager
 from backend.modules.flight.missions.application import mission_application
 from backend.modules.flight.runtime.factory import get_orchestrator
 

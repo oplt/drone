@@ -2,8 +2,8 @@ import { forwardRef, useMemo } from "react";
 import { Box } from "@mui/material";
 import type { KonvaEventObject } from "konva/lib/Node";
 import { Image as KonvaImage, Layer, Rect, Stage, Transformer } from "react-konva";
-import { classColor } from "../visionColors";
-import { imageBoxToCanvasBox, imageOrigin, type ImageBox } from "../visionGeometry";
+import { classColor } from "../workflows/vision/visionColors";
+import { imageBoxToCanvasBox, imageOrigin, type ImageBox } from "../workflows/vision/visionGeometry";
 import { useAnnotationCanvasController } from "./AnnotationCanvasController";
 import { AnnotationShape } from "./AnnotationShape";
 import type {
